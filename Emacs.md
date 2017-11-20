@@ -1,4 +1,4 @@
-# GNU Emacs
+# Emacs
 
 Build `build/app` first.
 
