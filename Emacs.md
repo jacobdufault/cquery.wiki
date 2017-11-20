@@ -2,6 +2,11 @@
 
 Build `build/app` first.
 
+```bash
+$ ./waf configure
+$ ./waf build
+```
+
 Put `emacs/` to your `load-path` and evaluate:
 
 ```elisp
