@@ -19,6 +19,6 @@ bear make
 
 ## Editor configuration
 
-* [[GNU Emacs]]
+* [[Emacs]]
 * Vim and Neovim: <https://github.com/autozimu/LanguageClient-neovim/wiki/cquery>
 * Visual Studio Code
