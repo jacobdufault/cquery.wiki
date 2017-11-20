@@ -1,1 +1,24 @@
-Welcome to the cquery wiki!
+## Generate `compile_commands.json`
+
+### [CMake](https://cmake.org/)
+
+```zsh
+% mkdir build
+% (cd build; cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=YES ..)
+% ln -s build/compile_commands.json
+```
+
+### [Build EAR](https://github.com/rizsotto/Bear)
+
+Bear is a tool that generates a compilation database for clang tooling. It can be used for any project based on `Makefile`.
+
+```zsh
+bear make
+# generates compile_commands.json
+```
+
+## Editor configuration
+
+* [[Emacs|emacs]]
+* Vim and Neovim: <https://github.com/autozimu/LanguageClient-neovim/wiki/cquery>
+* Visual Studio Code
