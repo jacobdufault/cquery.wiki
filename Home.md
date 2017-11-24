@@ -17,6 +17,12 @@ bear make
 # generates compile_commands.json
 ```
 
+### [Ninja](https://ninja-build.org/)
+
+```zsh
+ninja -t compdb rule_names... > compile_commands.json
+```
+
 ## Editor configuration
 
 * [[Emacs]]
