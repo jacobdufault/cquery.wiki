@@ -10,8 +10,8 @@ $ ./waf build
 Put `emacs/` to your `load-path` and evaluate:
 
 ```elisp
-(require 'lsp-cquery)
-(setq cquery/root-dir (expand-file-name "~/your/cquery/"))
+(require 'cquery)
+(setq cquery-resource-dir (expand-file-name "~/your/cquery/clang_resource_dir/"))
 ```
 
 Call `(lsp-cquery-enable)` in your `c++-mode` buffers.
