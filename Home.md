@@ -28,3 +28,13 @@ ninja -t compdb rule_names... > compile_commands.json
 * [[Emacs]]
 * Vim and Neovim: <https://github.com/autozimu/LanguageClient-neovim/wiki/cquery>
 * Visual Studio Code
+
+## Diagnostics
+
+Dump JSON requests and responses:
+
+```zsh
+sudo sysdig -As999 --unbuffered -p '%evt.type %evt.buffer' "proc.pid=$(pgrep -fn build/app) and fd.type=pipe" | egrep -v '^Content|^$'
+```
+
+Passing the option `--log-stdin-stdout-to-stderr`.
