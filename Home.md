@@ -23,6 +23,19 @@ bear make
 ninja -t compdb rule_names... > compile_commands.json
 ```
 
+### [Waf](https://waf.io/)
+
+Load the `clang_compilation_database` tool in your wscript:
+
+```python
+def configure(conf):
+    conf.load('clang_compilation_database')
+```
+```
+./waf configure build
+ln -s build/compile_commands.json
+```
+
 ## Editor configuration
 
 * [[Emacs]]
