@@ -5,16 +5,18 @@ Build `build/app` first.
 ```bash
 $ ./waf configure
 $ ./waf build
+# If you want to install cquery to $PREFIX
+$ ./waf install
 ```
 
 Put `emacs/` to your `load-path` and evaluate:
 
 ```elisp
-;; the primitive way:
+;; The primitive way:
 (add-to-list 'load-path "~/your/cquery/emacs")
 (require 'cquery)
 
-;; or the use-package way:
+;; Or the use-package way:
 (use-package cquery
   :load-path
   "~/your/cquery/emacs"
