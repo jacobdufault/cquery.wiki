@@ -22,7 +22,7 @@ Put `emacs/` to your `load-path` and evaluate:
   "~/your/cquery/emacs"
   :config
   ;; put your config here
-  (setq cquery-executable ".../bin/cquery"))
+  (setq cquery-executable "/path/to/cquery_install_prefix/bin/cquery"))
 
 ```
 
