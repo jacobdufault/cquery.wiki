@@ -1,3 +1,33 @@
+## Build
+
+### Default (`--variant=release`)
+
+This should meet most users' need.
+
+```bash
+$ ./waf configure --prefix ~/.local/stow/cquery  # --prefix is optional, it specifies install directory
+$ ./waf build    # -g -O3, built build/release/bin/cquery
+$ ./waf install  # optional, copies the executable to $PREFIX/bin/cquery
+```
+
+### Debug (`--variant=debug`)
+
+Use this setting if you want to use gdb/lldb to debug cquery.
+
+```bash
+$ ./waf configure --variant=debug
+$ ./waf build --variant=debug  # -g -O0, built build/debug/bin/cquery
+```
+
+### System clang instead of bundled `clang+llvm-*-*-*`
+
+Default build (`--variant=release`) uses bundled clang+llvm. If you have clang installed on your system and do not want to see `build/release/lib/clang+llvm-4.0.0-x86_64-linux-gnu-ubuntu-14.04/` installed to your PREFIX:
+
+```bash
+# If you have `llvm-config-3.9` in your $PATH
+./waf configure --variant=system --use-system-clang --llvm-config=llvm-config-3.9
+```
+
 ## Generate `compile_commands.json`
 
 [Guillaume Papin(@Scarcasm)](https://github.com/sarcasm) has [a thorough article about compilation databases](https://sarcasm.github.io/notes/dev/compilation-database.html).
