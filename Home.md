@@ -19,6 +19,8 @@ $ ./waf configure --variant=debug
 $ ./waf build --variant=debug  # -g -O0, built build/debug/bin/cquery
 ```
 
+GCC sometimes emits better debug information, pass `--check-cxx-compiler=g++` if you want to use `g++` instead of `clang++` to build cquery.
+
 ### System clang instead of bundled `clang+llvm-*-*-*`
 
 Default build (`--variant=release`) uses bundled clang+llvm. If you have clang installed on your system and do not want to see `build/release/lib/clang+llvm-4.0.0-x86_64-linux-gnu-ubuntu-14.04/` installed to your PREFIX:
@@ -27,6 +29,14 @@ Default build (`--variant=release`) uses bundled clang+llvm. If you have clang i
 # If you have `llvm-config-3.9` in your $PATH
 ./waf configure --variant=system --use-system-clang --llvm-config=llvm-config-3.9
 ```
+
+Other bundled versions:
+
+```bash
+./waf configure --variant=clang5 --bundled-clang=5.0.0
+```
+
+5.0.0 is not recommended because a bug was introduced before 5.0.0 and the fix https://reviews.llvm.org/D37700 is not included in the 5.0.0 release. You may see bogus unterminated `#if` errors.
 
 ## Generate `compile_commands.json`
 
