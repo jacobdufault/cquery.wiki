@@ -26,7 +26,7 @@ Put `emacs/` to your `load-path` and evaluate:
 
 ```
 
-Call `(lsp-cquery-enable)` in your `c++-mode` buffers.
+Call `(lsp-cquery-enable)` in your `c-mode/c++-mode/objc-mode` buffers.
 
 `cquery` tries to find the suitable clang resource directory for you. If the heuristics does not work, you can specify one:
 ```elisp
