@@ -5,7 +5,7 @@
 # Build/Test cycle
 
 ```
-$ ./waf ; ./build/cquery --test-unit --test-index
+$ ./waf ; ./build/${variant}/cquery --test-unit --test-index
 ```
 
 # Extension Development / In-Editor Testing
