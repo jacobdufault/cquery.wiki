@@ -38,6 +38,25 @@ Other bundled versions:
 
 5.0.0 is not recommended because a bug was introduced before 5.0.0 and the fix https://reviews.llvm.org/D37700 is not included in the 5.0.0 release. You may see bogus unterminated `#if` errors.
 
+### Windows
+
+It is recommended to use Windows 10 (build >= 14972) and enable Developer Mode, as the build script will create several symbolic links during the build process. If creating symbolic link is not possible (most possibly due to lacking privilege), it will do a copy instead. 
+
+Install [Visual Studio 2017 Build Tools](https://www.visualstudio.com/downloads/#build-tools-for-visual-studio-2017), 
+Python and 7-Zip. `7z.exe` is expected to be in PATH. You may then simply:
+
+``` batch
+python waf configure
+python waf build
+```
+
+`waf install` is not possible on Windows, instead you could simply copy `build\release\bin\*`.
+
+To use system clang:
+``` batch
+python waf configure --use-system-clang --clang-prefix "C:\Program Files\LLVM\"
+```
+
 ## Generate `compile_commands.json`
 
 [Guillaume Papin(@Scarcasm)](https://github.com/sarcasm) has [a thorough article about compilation databases](https://sarcasm.github.io/notes/dev/compilation-database.html).
