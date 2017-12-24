@@ -21,6 +21,13 @@ $ ./waf build --variant=debug  # -g -O0, built build/debug/bin/cquery
 
 GCC sometimes emits better debug information, pass `--check-cxx-compiler=g++` if you want to use `g++` instead of `clang++` to build cquery.
 
+### Address sanitizer (`--variant=asan`)
+
+```bash
+$ ./waf configure --variant=asan
+$ ./waf build --variant=asan  # -g -O -fsanitize=address,undefined, built build/asan/bin/cquery
+```
+
 ### System clang instead of bundled `clang+llvm-*-*-*`
 
 Default build (`--variant=release`) uses bundled clang+llvm. If you have clang installed on your system and do not want to see `build/release/lib/clang+llvm-4.0.0-x86_64-linux-gnu-ubuntu-14.04/` installed to your PREFIX:
