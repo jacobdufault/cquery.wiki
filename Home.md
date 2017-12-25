@@ -121,6 +121,8 @@ sudo sysdig -As999 --unbuffered -p '%evt.type %evt.buffer' "proc.pid=$(pgrep -fn
 
 Passing the option `--log-stdin-stdout-to-stderr`.
 
+Insert `volatile static int z=0;while(!z);` for a poor man's breakpoint and run `gdb -p $(pgrep -fn cquery)` to attach to the cquery process. `p z=1` for continuing. 
+
 Some issues introduce diagnostic methods:
 
 * https://github.com/jacobdufault/cquery/issues/192 `clang_toggleCrashRecovery(0)` before `clang_indexTranslationUnit` to disable crash recovery and get the stack trace from a debugger.
