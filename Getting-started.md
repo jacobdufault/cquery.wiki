@@ -7,7 +7,7 @@
 # Built an executable build/release/bin/cquery
 ```
 
-Install [[LSP clients]] in your editor and configure it to use cquery for C/C++/Objective-C
+Install [[LSP clients|Editor-configuration]] in your editor and configure it to use cquery for C/C++/Objective-C
 
 Generate [[compile_commands.json]] for your project and copy/symlink it to the project root.
 
