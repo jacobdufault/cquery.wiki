@@ -1,0 +1,20 @@
+### `cquery.index.extraClangArguments`
+
+If for whatever reason you cannot generate a `compile_commands.json` file, you
+can add the flags to the `cquery.index.extraClangArguments` configuration
+option.
+
+## Building extension
+
+If you wish to modify the vscode extension, you will need to build it locally.
+Luckily, it is pretty easy - the only dependency is npm.
+
+```bash
+# Build extension
+$ cd vscode-client
+$ npm install
+$ code .
+```
+
+When VSCode is running, you can hit `F5` to build and launch the extension
+locally.
