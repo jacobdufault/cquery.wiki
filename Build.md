@@ -1,5 +1,3 @@
-# Build
-
 ## Default (`--variant=release`)
 
 This should meet most users' need.
@@ -23,6 +21,8 @@ GCC sometimes emits better debug information, pass `--check-cxx-compiler=g++` if
 
 ## Address sanitizer (`--variant=asan`)
 
+If you want to see if there is memory error or undefined behavior.
+
 ```bash
 $ ./waf configure --variant=asan
 $ ./waf build --variant=asan  # -g -O -fsanitize=address,undefined, built build/asan/bin/cquery
@@ -30,7 +30,7 @@ $ ./waf build --variant=asan  # -g -O -fsanitize=address,undefined, built build/
 
 ## System clang instead of bundled `clang+llvm-*-*-*`
 
-Default build (`--variant=release`) uses bundled clang+llvm. If you have clang installed on your system and do not want to see `build/release/lib/clang+llvm-4.0.0-x86_64-linux-gnu-ubuntu-14.04/` installed to your PREFIX:
+Default build (`--variant=release`) uses bundled clang+llvm from <https://releases.llvm.org/>. If you have clang installed on your system and do not want to see `build/release/lib/clang+llvm-*-x86_64-*/` installed to your PREFIX:
 
 ```bash
 # If you have `llvm-config-3.9` in your $PATH
@@ -40,10 +40,10 @@ Default build (`--variant=release`) uses bundled clang+llvm. If you have clang i
 Other bundled versions:
 
 ```bash
-./waf configure --variant=clang5 --bundled-clang=5.0.0
+./waf configure --variant=clang5 --bundled-clang=5.0.1
 ```
 
-5.0.0 is not recommended because a bug was introduced before 5.0.0 and the fix https://reviews.llvm.org/D37700 is not included in the 5.0.0 release. You may see bogus unterminated `#if` errors.
+5.0.0 is not recommended because a bug (bogus unterminated `#if` errors) was introduced before 5.0.0 and the fix https://reviews.llvm.org/D37700 is not included in the 5.0.0 release.
 
 ## Windows
 
