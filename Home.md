@@ -1,5 +1,4 @@
-## [[Build]]
-## [[compile_commands.json]]
+## [[Getting started]]
 
 ## Editor configuration
 
