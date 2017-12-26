@@ -126,3 +126,10 @@ Insert `volatile static int z=0;while(!z);` for a poor man's breakpoint and run 
 Some issues introduce diagnostic methods:
 
 * https://github.com/jacobdufault/cquery/issues/192 `clang_toggleCrashRecovery(0)` before `clang_indexTranslationUnit` to disable crash recovery and get the stack trace from a debugger.
+
+On Linux, if `--log-file` reports `indexer.cc:1892  WARN| Indexing /tmp/json/test/src/unit-iterators2.cpp failed with errno=1\nlibclang: crash detected during indexing TU`, consider patching your `libclang.so.5.0` or `libclang.so.4.0` with the following commands:
+
+```
+% printf '\x4d' | dd of=build/release/lib/clang+llvm-5.0.1-x86_64-linux-gnu-ubuntu-14.04/lib/libclang.so.5.0 obs=1 seek=$[0x47aece] conv=notrunc
+% printf '\x4d' | dd of=build/release/lib/clang+llvm-4.0.0-x86_64-linux-gnu-ubuntu-14.04/lib/libclang.so.4.0 obs=1 seek=$[0x4172b5] conv=notrunc
+```
