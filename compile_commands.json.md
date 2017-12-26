@@ -1,4 +1,3 @@
-## Generate `compile_commands.json`
 
 [Guillaume Papin(@Scarcasm)](https://github.com/sarcasm) has [a thorough article about compilation databases](https://sarcasm.github.io/notes/dev/compilation-database.html).
 
@@ -36,4 +35,14 @@ def configure(conf):
 ```
 ./waf configure build
 ln -s build/compile_commands.json
+```
+
+## Examples
+
+### Linux kernel
+
+```zsh
+wget 'https://git.archlinux.org/svntogit/packages.git/plain/trunk/config?h=packages/linux' -O .config
+yes '' | make config
+bear make -j bzImage modules
 ```
