@@ -26,7 +26,7 @@ Call `(lsp-cquery-enable)` in your `c-mode/c++-mode/objc-mode` buffers.
 
 Use [helm-xref](https://github.com/brotzeit/helm-xref) to Helmify `xref-find-definitions,xref-find-references,xref-find-apropos`. Alternatively, use [lsp-ui-peek.el](https://github.com/emacs-lsp/lsp-ui/blob/master/lsp-ui-peek.el).
 
-By default, `xref-find-definitions` does not prompt but `xref-find-references` does. When point is at a symbol, the prompting behavior is undesired. Add `xref-find-references` to `xref-prompt-for-identifier` to inhibit the prompt (see https://debbugs.gnu.org/cgi/bugreport.cgi?bug=29619 for changing the default behavior)
+By default, `xref-find-definitions` does not prompt but `xref-find-references` does. When point is at a symbol, the prompting behavior is undesired. Add `xref-find-references` to `xref-prompt-for-identifier` to inhibit the prompt (see https://debbugs.gnu.org/cgi/bugreport.cgi?bug=29619 for changing the default behavior. If you feel the same pain, please report what you feel on this bug.)
 
 ![xref-find-references](https://ptpb.pw/bt5L.jpg)
 
