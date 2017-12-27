@@ -6,6 +6,14 @@
 
 ## [[Editor configuration]]
 
+## Comments
+
+Pass command line option `--enable-comments` (experimental, subject to change, likely will go to an initialization option) to `cquery` (VSCode:`cquery.launch.args`, Emacs:`cquery-additional-arguments`). cquery will index comments associated with functions/types/variables (macros are not handled due to `clang_Cursor_getRawCommentText`'s peculiarity).
+
+Visual Studio Code: good
+Emacs: lsp-ui-doc https://github.com/emacs-lsp/lsp-ui
+LanguageClient-neovim: 😢 https://github.com/autozimu/LanguageClient-neovim/issues/224
+
 ## Diagnostics
 
 Dump JSON requests and responses:
