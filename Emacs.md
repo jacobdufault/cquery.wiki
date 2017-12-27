@@ -1,14 +1,3 @@
-# Emacs
-
-Build `build/app` first.
-
-```bash
-$ ./waf configure --prefix=$PREFIX
-$ ./waf build
-# If you want to install cquery to $PREFIX
-$ ./waf install
-```
-
 Put `emacs/` to your `load-path` and evaluate:
 
 ```elisp
@@ -32,6 +21,14 @@ Call `(lsp-cquery-enable)` in your `c-mode/c++-mode/objc-mode` buffers.
 ```elisp
 (setq cquery-resource-dir (expand-file-name "/path/to/cquery/clang_resource_dir/"))
 ```
+
+## Find definitions/references
+
+Use [helm-xref](https://github.com/brotzeit/helm-xref) to Helmify `xref-find-definitions,xref-find-references,xref-find-apropos`. Alternatively, use [lsp-ui-peek.el](https://github.com/emacs-lsp/lsp-ui/blob/master/lsp-ui-peek.el).
+
+By default, `xref-find-definitions` does not prompt but `xref-find-references` does. When point is at a symbol, the prompting behavior is undesired. Add `xref-find-references` to `xref-prompt-for-identifier` to inhibit the prompt (see https://debbugs.gnu.org/cgi/bugreport.cgi?bug=29619 for changing the default behavior)
+
+![xref-find-references](https://ptpb.pw/bt5L.jpg)
 
 Besides `xref-find-definitions` `xref-find-references` `xref-find-apropos`, you may find the following cquery extensions useful:
 ```elisp
