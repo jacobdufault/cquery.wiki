@@ -74,12 +74,9 @@ python waf configure --use-system-clang --clang-prefix "C:\Program Files\LLVM\"
 #include "CXTranslationUnit.h"    // implementation of clang C API
 ```
 
-`CXTranslationUnit.h` and other `.h` files in `clang/tools/libclang/` supplement `clang-c/*.h` but are not themselves published in bundled clang+llvm.
-  
-These `libclang/*.h` are stable and a copy of them from clang source tree is checked into `libclang/`.
+`CXTranslationUnit.h` and other `.h` files in `clang/tools/libclang/` supplement `clang-c/*.h` but are themselves not published in bundled clang+llvm. These `libclang/*.h` are stable and a copy of them from clang source tree is checked into `libclang/`.
 
-typeid() is incompatible with -fno-rtti (which is required when linking against LLVM C++ libraries).
-See https://github.com/emilk/loguru/pull/48
+To use clang C++ API, pass `-use-clang-cxx` to waf. Also note that `typeid()` is incompatible with `-fno-rtti` (which is required when linking against LLVM C++ libraries). See https://github.com/emilk/loguru/pull/48
 
 Debug:
 ```zsh
@@ -90,3 +87,5 @@ Release:
 ```zsh
 CXXFLAGS='-std=c++11 -fno-rtti -D_GLIBCXX_USE_CXX11_ABI=0 -g -O3' ./waf configure --variant=cxx-release --bundled-clang=5.0.1 --use-clang-cxx
 ```
+
+`-D_GLIBCXX_USE_CXX11_ABI=0` is specified because you get linker errors about undefined references to symbols that involve types in the `std::__cxx11` namespace or the tag `[abi:cxx11]`. If your bundled clang+llvm happens to use C++11 ABI, you should remove the option.
