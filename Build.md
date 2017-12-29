@@ -1,4 +1,6 @@
-## Default (`--variant=release`)
+## Variants (debug/release/...)
+
+### Default (`--variant=release`)
 
 This should meet most users' need.
 
@@ -8,7 +10,7 @@ $ ./waf build    # -g -O3, built build/release/bin/cquery
 $ ./waf install  # optional, copies the executable to $PREFIX/bin/cquery
 ```
 
-## Debug (`--variant=debug`)
+### Debug (`--variant=debug`)
 
 Use this setting if you want to use gdb/lldb to debug cquery.
 
@@ -19,7 +21,7 @@ $ ./waf build --variant=debug  # -g -O0, built build/debug/bin/cquery
 
 GCC sometimes emits better debug information, pass `--check-cxx-compiler=g++` if you want to use `g++` instead of `clang++` to build cquery.
 
-## Address sanitizer (`--variant=asan`)
+### Address sanitizer (`--variant=asan`)
 
 If you want to see if there is memory error or undefined behavior.
 
@@ -62,4 +64,29 @@ python waf build
 To use system clang:
 ``` batch
 python waf configure --use-system-clang --clang-prefix "C:\Program Files\LLVM\"
+```
+
+## clang C++ API
+
+```c++
+#include "clang-c/*.h"  // clang C API
+#include "clang/**/*.h"    // clang C++ API
+#include "CXTranslationUnit.h"    // implementation of clang C API
+```
+
+`CXTranslationUnit.h` and other `.h` files in `clang/tools/libclang/` supplement `clang-c/*.h` but are not themselves published in bundled clang+llvm.
+  
+These `libclang/*.h` are stable and a copy of them from clang source tree is checked into `libclang/`.
+
+typeid() is incompatible with -fno-rtti (which is required when linking against LLVM C++ libraries).
+See https://github.com/emilk/loguru/pull/48
+
+Debug:
+```zsh
+CXXFLAGS='-std=c++11 -fno-rtti -D_GLIBCXX_USE_CXX11_ABI=0 -g' ./waf configure --variant=cxx-debug --bundled-clang=5.0.1 --use-clang-cxx
+```
+
+Release:
+```zsh
+CXXFLAGS='-std=c++11 -fno-rtti -D_GLIBCXX_USE_CXX11_ABI=0 -g -O3' ./waf configure --variant=cxx-release --bundled-clang=5.0.1 --use-clang-cxx
 ```
