@@ -39,7 +39,7 @@ Besides `xref-find-definitions` `xref-find-references` `xref-find-apropos`, you 
 
 
 Check https://github.com/emacs-lsp/lsp-ui for a supplement of lsp-mode. It provides some higher level UI features.
-![](https://ptpb.pw/-T3E.jpg)
+![](https://camo.githubusercontent.com/fe1e12f9be72c2295d732d6265b42bde0d121ee8/68747470733a2f2f707470622e70772f5a6275462e6a7067)
 
 ```elisp
     (setq lsp-ui-doc-include-signature nil)  ; don't include type signature in the child frame
