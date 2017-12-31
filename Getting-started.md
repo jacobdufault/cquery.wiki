@@ -1,7 +1,7 @@
 # Getting started
 
 ```zsh
-% git clone https://github.com/jacobdufault/cquery
+% git clone https://github.com/jacobdufault/cquery --single-branch
 % cd cquery
 % ./waf configure && ./waf build      # https://github.com/jacobdufault/cquery/wiki/Build
 # Built an executable build/release/bin/cquery
