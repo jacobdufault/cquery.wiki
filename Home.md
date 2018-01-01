@@ -16,6 +16,8 @@ Visual Studio Code: good
 Emacs: lsp-ui-doc https://github.com/emacs-lsp/lsp-ui
 LanguageClient-neovim: 😢 https://github.com/autozimu/LanguageClient-neovim/issues/224
 
+## [[Formatting]]
+
 ## Diagnostics
 
 Dump JSON requests and responses:
