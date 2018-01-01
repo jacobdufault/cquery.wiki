@@ -88,6 +88,6 @@ Release:
 CXXFLAGS='-std=c++11 -fno-rtti -D_GLIBCXX_USE_CXX11_ABI=0 -g -O3' ./waf configure --variant=cxx-release --bundled-clang=5.0.1 --use-clang-cxx
 ```
 
-Set `-fuse-ld={gold,lld}` to use gold/lld which speeds up the linking time.
+Set `LDFLAGS=-fuse-ld={gold,lld}` to use gold/lld which speeds up the linking time.
 
 `-D_GLIBCXX_USE_CXX11_ABI=0` is specified because otherwise you may get linker errors about undefined references to symbols that involve types in the `std::__cxx11` namespace or the tag `[abi:cxx11]`. If your system clang or bundled clang+llvm happens to use C++11 ABI, you should remove the option.
