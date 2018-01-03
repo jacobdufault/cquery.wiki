@@ -47,6 +47,11 @@ Other bundled versions:
 
 5.0.0 is not recommended because a bug (bogus unterminated `#if` errors) was introduced before 5.0.0 and the fix https://reviews.llvm.org/D37700 is not included in the 5.0.0 release.
 
+If you build clang+llvm from source, you may use this command to link cquery with locally built clang+llvm:
+```zsh
+CXXFLAGS="-g -I$HOME/Dev/llvm/tools/clang/include" ./waf configure --variant=my-clang --use-system-clang --llvm-config=$HOME/Dev/llvm/build/bin/llvm-config
+```
+
 ## Windows
 
 It is recommended to use Windows 10 (build >= 14972) and enable Developer Mode, as the build script will create several symbolic links during the build process. If creating symbolic link is not possible (most possibly due to lacking privilege), it will do a copy instead. 
