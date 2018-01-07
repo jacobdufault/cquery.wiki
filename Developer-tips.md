@@ -20,6 +20,6 @@ The preference `"cquery.launch.autoRestart": false` will prevent cquery binary f
 
 Issues: [#247](https://github.com/jacobdufault/cquery/issues/247) and [#185](https://github.com/jacobdufault/cquery/issues/185).
 
-Problem: the LSP client is not strictly conforming to the spec e.g. passing `null` instead of `do-no-exists` for optional objects, making `cquery` crash.
+Problem: the LSP client is not strictly conforming to the spec e.g. passing `null` instead of `do-no-exist` for optional objects, making `cquery` crash.
 
 Solution: report this to the corresponding LSP client.
