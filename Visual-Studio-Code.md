@@ -18,3 +18,16 @@ $ code .
 
 When VSCode is running, you can hit `F5` to build and launch the extension
 locally.
+
+## Publishing Extension
+
+```bash
+# Setup (just needs to be done once)
+npm install -g vsce
+
+# Package extension as vsix
+cd vscode-client
+python build.py
+```
+
+This will then create a vscode-extension.vsix package in the top-level cquery folder.
