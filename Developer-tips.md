@@ -18,7 +18,7 @@ The preference `"cquery.launch.autoRestart": false` will prevent cquery binary f
 
 ## Crashing in `Reflect` when parsing JSON
 
-Issues: https://github.com/jacobdufault/cquery/issues/247 and https://github.com/jacobdufault/cquery/issues/185.
+Issues: [#247](https://github.com/jacobdufault/cquery/issues/247) and [#185](https://github.com/jacobdufault/cquery/issues/185).
 
 Problem: the LSP client is not strictly conforming to the spec e.g. passing `null` instead of `do-no-exists`, making `cquery` crash.
 
