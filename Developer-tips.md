@@ -13,3 +13,13 @@ $ ./waf ; ./build/${variant}/bin/cquery --test-unit --test-index
 VSCode has `Reload Window` command which makes it pretty quick to restart cquery.
 
 The preference `"cquery.launch.autoRestart": false` will prevent cquery binary from automatically restarting if it crashes.
+
+# Common issues
+
+## Crashing in `Reflect` when parsing JSON
+
+Issues: https://github.com/jacobdufault/cquery/issues/247 and https://github.com/jacobdufault/cquery/issues/185.
+
+Problem: the LSP client is not strictly conforming to the spec e.g. passing `null` instead of `do-no-exists`, making `cquery` crash.
+
+Solution: report this to the corresponding LSP client.
