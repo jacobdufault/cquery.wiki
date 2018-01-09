@@ -12,15 +12,9 @@ To tell cquery how to find the source tree in your project, you may create eithe
 
 You need to set up a language client for your editor to use definition/reference/hover/... and for some advanced cquery features some extension is needed.
 
-## Comments
+## [[Initialization options]]
 
-Pass command line option `--init='{"enableComments": true}'` to `cquery` (VSCode:`cquery.launch.args`, Emacs:`cquery-additional-arguments`). cquery will index comments associated with functions/types/variables (macros are not handled due to `clang_Cursor_getRawCommentText`'s peculiarity).
-
-Certain comment markers `/**` `///` `//!` are processed by default. If you want to index `/*` `//`, parse `-fparse-all-comments` to the clang command line.
-
-Visual Studio Code: good
-Emacs: lsp-ui-doc https://github.com/emacs-lsp/lsp-ui
-LanguageClient-neovim: 😢 https://github.com/autozimu/LanguageClient-neovim/issues/224
+Customization of cquery, e.g. indexing comments, using msgpack for cache files.
 
 ## [[Formatting]]
 
