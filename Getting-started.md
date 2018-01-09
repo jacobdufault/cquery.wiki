@@ -14,6 +14,8 @@ Generate [[compile_commands.json]] for your project and copy/symlink it to the p
 
 Open a C/C++/Objective-C source file with your editor
 
+### libclang: crash detected during indexing TU
+
 If you come across libclang crash (https://github.com/jacobdufault/cquery/issues/219)
 ```
 libclang: crash detected during indexing TU
