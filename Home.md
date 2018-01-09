@@ -20,15 +20,18 @@ Customization of cquery, e.g. indexing comments, using msgpack for cache files.
 
 ## Diagnostics
 
-Dump JSON requests and responses:
+### Dump JSON requests and responses
 
+Pass the command line option `--log-stdin-stdout-to-stderr` to the cquery executable. You can find stderr output in:
+
+* LanguageClient-neovim: `/tmp/LanguageServer.log` (default)
+* Emacs lsp-mode: `*lsp-cquery stderr*` buffer
+* VSCode: TODO
+
+You can use sysdig on Linux:
 ```zsh
 sudo sysdig -As999 --unbuffered -p '%evt.type %evt.buffer' "proc.pid=$(pgrep -fn build/app) and fd.type=pipe" | egrep -v '^Content|^$'
 ```
-
-Passing the option `--log-stdin-stdout-to-stderr`.
-
-Insert `volatile static int z=0;while(!z);` for a poor man's breakpoint and run `gdb -p $(pgrep -fn cquery)` to attach to the cquery process. `p z=1` for continuing. 
 
 Some issues introduce diagnostic methods:
 
