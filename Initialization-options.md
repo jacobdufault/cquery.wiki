@@ -1,19 +1,44 @@
+You need to configure your language client plugin to send initialization options to the cquery process (the language server). `cacheDirectory` points to a directory storing indexing files so that next time cquery cannot load these indexing results without doing a re-index.
 ```
 {
   "initializationOptions": {
     "cacheDirectory": "/tmp/cquery",
-    "cacheFormat": 1,
+    "cacheFormat": "msgpack",
     "enableComments": true
   }
 }
 ```
 
-## Comments
+You can also pass options through the cquery command line option `--init='{"enableComments": true}'`. VSCode:`cquery.launch.args`, Emacs:`cquery-additional-arguments`
 
-Set `"enableComments": true` in initialization options or pass command line option `--init='{"enableComments": true}'` to `cquery` (VSCode:`cquery.launch.args`, Emacs:`cquery-additional-arguments`). cquery will index comments associated with functions/types/variables (macros are not handled due to `clang_Cursor_getRawCommentText`'s peculiarity).
+## Indexing comments
+
+```json
+"enableComments": true`
+```
+
+With the option set, cquery will index comments associated with functions/types/variables (macros are not handled due to `clang_Cursor_getRawCommentText`'s peculiarity).
 
 Certain comment markers `/**` `///` `//!` (e.g. Doxygen) are processed by default. `/*` `//` are also recognized because cquery uses `-fparse-all-comments` in the clang command line.
 
-Visual Studio Code: good
-Emacs: lsp-ui-doc https://github.com/emacs-lsp/lsp-ui
-LanguageClient-neovim: 😢 https://github.com/autozimu/LanguageClient-neovim/issues/224
+This feature requires UI support as it is easy to get multi-line hover results.
+
+* Visual Studio Code: good
+* Emacs
+  + lsp-ui-doc https://github.com/emacs-lsp/lsp-ui
+  + lsp-mode eldoc  See https://github.com/emacs-lsp/lsp-mode/pull/224
+* Vim
+  + LanguageClient-neovim: 😢 https://github.com/autozimu/LanguageClient-neovim/issues/224
+
+## Cache format
+
+Two choices are supported.
+
+```json
+"cacheFormat": "json"
+"cacheFormat": "msgpack"
+```
+
+`"json"` generates `cacheDirectory/.../xxx.json` file can be pretty printed with jq.
+
+`"msgpack"` uses a compact binary serialization format (based on [MessagePack](https://msgpack.org/index.html)) which typically takes only 60% of the corresponding JSON size, but is difficult to inspect.
