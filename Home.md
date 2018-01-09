@@ -2,13 +2,19 @@
 
 ## [[Build]]
 
+For more build instructions. And how to build on Windows, FreeBSD, OpenIndiana!
+
 ## [[compile_commands.json]]
+
+To tell cquery how to find the source tree in your project, you may create either `.cquery` or `compile_commands.json` in your project root. `.cquery` is easy and useful for simple projects. `compile_commands.json` allows for explicit specification of compilation command line for each source file.
 
 ## [[Editor configuration]]
 
+You need to set up a language client for your editor to use definition/reference/hover/... and for some advanced cquery features some extension is needed.
+
 ## Comments
 
-Pass command line option `--enable-comments` (experimental, subject to change, likely will go to an initialization option) to `cquery` (VSCode:`cquery.launch.args`, Emacs:`cquery-additional-arguments`). cquery will index comments associated with functions/types/variables (macros are not handled due to `clang_Cursor_getRawCommentText`'s peculiarity).
+Pass command line option `--init='{"enableComments": true}'` to `cquery` (VSCode:`cquery.launch.args`, Emacs:`cquery-additional-arguments`). cquery will index comments associated with functions/types/variables (macros are not handled due to `clang_Cursor_getRawCommentText`'s peculiarity).
 
 Certain comment markers `/**` `///` `//!` are processed by default. If you want to index `/*` `//`, parse `-fparse-all-comments` to the clang command line.
 
