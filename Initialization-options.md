@@ -4,7 +4,7 @@ You need to configure your language client plugin to send initialization options
   "initializationOptions": {
     "cacheDirectory": "/tmp/cquery",
     "cacheFormat": "msgpack",
-    "enableComments": true
+    "enableComments": 2
   }
 }
 ```
@@ -14,14 +14,14 @@ You can also pass options through the cquery command line option `--init='{"enab
 ## Indexing comments
 
 ```json
-"enableComments": true`
+"enableComments": 0
+"enableComments": 1  // index Doxygen comment markers
+"enableComments": 2  // use -fparse-all-comments and recognize plain // /*
 ```
 
-With the option set, cquery will index comments associated with functions/types/variables (macros are not handled due to `clang_Cursor_getRawCommentText`'s peculiarity).
+With the value larger than 0, cquery will index comments associated with functions/types/variables (macros are not handled due to `clang_Cursor_getRawCommentText`'s peculiarity).
 
-Certain comment markers `/**` `///` `//!` (e.g. Doxygen) are processed by default. `/*` `//` are also recognized because cquery uses `-fparse-all-comments` in the clang command line.
-
-This feature requires UI support as it is easy to get multi-line hover results.
+This feature requires UI support as multi-line hover results poses a problem to editors:
 
 * Visual Studio Code: good
 * Emacs
