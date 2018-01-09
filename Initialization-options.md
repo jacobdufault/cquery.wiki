@@ -1,4 +1,4 @@
-You need to configure your language client plugin to send initialization options to the cquery process (the language server). `cacheDirectory` points to a directory storing indexing files so that next time cquery cannot load these indexing results without doing a re-index.
+You need to configure your language client plugin to send initialization options to the cquery process (the language server). `cacheDirectory` points to a directory storing indexing files so that next time cquery can load these indexing results without doing a re-index.
 ```
 {
   "initializationOptions": {
