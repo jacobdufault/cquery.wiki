@@ -3,6 +3,7 @@
 ```zsh
 % git clone https://github.com/jacobdufault/cquery --single-branch
 % cd cquery
+% git submodule update --init
 % ./waf configure && ./waf build      # https://github.com/jacobdufault/cquery/wiki/Build
 # Built an executable build/release/bin/cquery
 ```
