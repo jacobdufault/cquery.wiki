@@ -32,13 +32,13 @@ This feature requires UI support as it is easy to get multi-line hover results.
 
 ## Cache format
 
-Two choices are supported.
+Two cache serialization formats are supported.
 
 ```json
 "cacheFormat": "json"
 "cacheFormat": "msgpack"
 ```
 
-`"json"` generates `cacheDirectory/.../xxx.json` file can be pretty printed with jq.
+`"json"` generates `cacheDirectory/.../xxx.json` files which can be pretty printed with jq.
 
-`"msgpack"` uses a compact binary serialization format (based on [MessagePack](https://msgpack.org/index.html)) which typically takes only 60% of the corresponding JSON size, but is difficult to inspect.
+`"msgpack"` uses a compact binary serialization format (the underlying wire format is [MessagePack](https://msgpack.org/index.html)) which typically takes only 60% of the corresponding JSON size, but is difficult to inspect.
