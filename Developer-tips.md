@@ -1,5 +1,6 @@
 # Debugging
 
+- Use a `--variant=debug` build https://github.com/jacobdufault/cquery/wiki/Build
 - main() has a few lines of code that will cause cquery server binary to sleep for 5-10 seconds; uncomment them and use your debugger's attach to process feature
 - `CQUERY_TRACEME=1 nvim a.cc`. This environment variable causes cquery to stop at the start of `main()`. You may use gdb to attach it. Invoke `signal SIGCONT` if you want cquery to continue running after detaching of gdb.
 
