@@ -22,6 +22,12 @@ Call `(lsp-cquery-enable)` in your `c-mode/c++-mode/objc-mode` buffers.
 (setq cquery-resource-dir (expand-file-name "/path/to/cquery/clang_resource_dir/"))
 ```
 
+## [[Initialization options]]
+
+```elisp
+(setq cquery-extra-init-params '(:enableComments 2 :cacheFormat "msgpack"))
+```
+
 ## Find definitions/references
 
 Use [helm-xref](https://github.com/brotzeit/helm-xref) to Helmify `xref-find-definitions,xref-find-references,xref-find-apropos`. Alternatively, use [lsp-ui-peek.el](https://github.com/emacs-lsp/lsp-ui/blob/master/lsp-ui-peek.el).
