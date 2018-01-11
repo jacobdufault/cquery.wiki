@@ -24,6 +24,8 @@ Call `(lsp-cquery-enable)` in your `c-mode/c++-mode/objc-mode` buffers.
 
 ## [[Initialization options]]
 
+Initialization options are written in S-exp.
+
 ```elisp
 (setq cquery-extra-init-params '(:enableComments 2 :cacheFormat "msgpack"))
 ```
@@ -38,9 +40,13 @@ By default, `xref-find-definitions` does not prompt but `xref-find-references` d
 
 Besides `xref-find-definitions` `xref-find-references` `xref-find-apropos`, you may find the following cquery extensions useful:
 ```elisp
-(cquery-xref-find-locations-with-position "$cquery/base")
-(cquery-xref-find-locations-with-position "$cquery/callers")
-(cquery-xref-find-locations-with-position "$cquery/derived")
+(cquery-xref-find-custom "$cquery/base")
+(cquery-xref-find-custom "$cquery/callers")
+(cquery-xref-find-custom "$cquery/derived")
+;; Alternatively, use lsp-ui-peek interface
+(lsp-ui-peek-find-custom 'vars "$cquery/base")
+(lsp-ui-peek-find-custom 'vars "$cquery/callers")
+(lsp-ui-peek-find-custom 'vars "$cquery/vars")
 ```
 
 
