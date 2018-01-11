@@ -43,12 +43,13 @@ Besides `xref-find-definitions` `xref-find-references` `xref-find-apropos`, you 
 (cquery-xref-find-custom "$cquery/base")
 (cquery-xref-find-custom "$cquery/callers")
 (cquery-xref-find-custom "$cquery/derived")
-;; Alternatively, use lsp-ui-peek interface
-(lsp-ui-peek-find-custom 'vars "$cquery/base")
-(lsp-ui-peek-find-custom 'vars "$cquery/callers")
-(lsp-ui-peek-find-custom 'vars "$cquery/vars")
-```
+(cquery-xref-find-custom "$cquery/vars")
 
+;; Alternatively, use lsp-ui-peek interface
+(lsp-ui-peek-find-custom 'base "$cquery/base")
+(lsp-ui-peek-find-custom 'callers "$cquery/callers")
+;; ......
+```
 
 Check https://github.com/emacs-lsp/lsp-ui for a supplement of lsp-mode. It provides some higher level UI features.
 ![](https://camo.githubusercontent.com/fe1e12f9be72c2295d732d6265b42bde0d121ee8/68747470733a2f2f707470622e70772f5a6275462e6a7067)
