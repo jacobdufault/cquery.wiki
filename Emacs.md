@@ -1,14 +1,16 @@
-Put `emacs/` to your `load-path` and evaluate:
+<https://github.com/cquery-project/emacs-cquery>
+
+Put it to your `load-path` and evaluate:
 
 ```elisp
 ;; The primitive way:
-(add-to-list 'load-path "/path/to/cquery/emacs")
+(add-to-list 'load-path "/path/to/emacs-cquery")
 (require 'cquery)
 
 ;; Or the use-package way:
 (use-package cquery
   :load-path
-  "/path/to/cquery/emacs"
+  "/path/to/emacs-cquery"
   :config
   ;; put your config here
   (setq cquery-executable "/path/to/cquery_install_prefix/bin/cquery"))
