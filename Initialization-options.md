@@ -9,7 +9,7 @@ You need to configure your language client plugin to send initialization options
 }
 ```
 
-You can also pass options through the cquery command line option `--init='{"enableComments": true}'`. VSCode:`cquery.launch.args`, Emacs:`cquery-additional-arguments`
+You can also pass options through the cquery command line option `--init='{"enableComments": 2}'`. VSCode:`cquery.launch.args`, Emacs:`cquery-additional-arguments`
 
 ## Indexing comments
 
