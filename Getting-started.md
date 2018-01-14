@@ -3,7 +3,7 @@
 Building from source:
 
 ```zsh
-% git clone https://github.com/jacobdufault/cquery --single-branch
+% git clone https://github.com/jacobdufault/cquery --single-branch --depth=1
 % cd cquery
 % git submodule update --init
 % ./waf configure && ./waf build      # https://github.com/jacobdufault/cquery/wiki/Build
