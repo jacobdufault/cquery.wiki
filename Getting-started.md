@@ -1,6 +1,6 @@
 # Getting started
 
-## Building from source
+Building from source:
 
 ```zsh
 % git clone https://github.com/jacobdufault/cquery --single-branch
@@ -10,9 +10,7 @@
 # Built an executable build/release/bin/cquery
 ```
 
-## Arch Linux
-
-[aur/cquery-git](https://aur.archlinux.org/packages/cquery-git) or prebuilt binary [archlinuxcn/cquery-git](https://github.com/archlinuxcn/repo/tree/master/cquery-git)
+Arch Linux: [aur/cquery-git](https://aur.archlinux.org/packages/cquery-git) or prebuilt binary [archlinuxcn/cquery-git](https://github.com/archlinuxcn/repo/tree/master/cquery-git)
 
 Install [[LSP clients|Editor-configuration]] in your editor and configure it to use cquery for C/C++/Objective-C
 
