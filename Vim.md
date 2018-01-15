@@ -1,4 +1,5 @@
 LanguageClient-neovim https://github.com/autozimu/LanguageClient-neovim/wiki/cquery
+
 vim-lsp https://github.com/prabirshrestha/vim-lsp/wiki/Servers-cquery
 
 ## LanguageClient-neovim
