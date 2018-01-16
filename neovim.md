@@ -52,4 +52,19 @@ nnoremap <silent> gs :call LanguageClient_textDocument_documentSymbol()<CR>
 nnoremap <silent> <F2> :call LanguageClient_textDocument_rename()<CR>
 ```
 
+### In your Project Directory NEED compile_commands.json
 
+Produce [https://github.com/jacobdufault/cquery/wiki/compile_commands.json](compile_commands.json)
+
+
+```bash
+bear make #If you like Makefile
+```
+
+or
+
+```bash
+bear gcc x.c -o x
+``` 
+
+or any other
