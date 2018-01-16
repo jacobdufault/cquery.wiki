@@ -32,7 +32,7 @@ Initialization options are written in S-exp.
 (setq cquery-extra-init-params '(:enableComments 2 :cacheFormat "msgpack"))
 ```
 
-## Find definitions/references
+### Find definitions/references
 
 Use [helm-xref](https://github.com/brotzeit/helm-xref) to Helmify `xref-find-definitions,xref-find-references,xref-find-apropos`. Alternatively, use [lsp-ui-peek.el](https://github.com/emacs-lsp/lsp-ui/blob/master/lsp-ui-peek.el).
 
@@ -60,3 +60,15 @@ Check https://github.com/emacs-lsp/lsp-ui for a supplement of lsp-mode. It provi
     (setq lsp-ui-doc-include-signature nil)  ; don't include type signature in the child frame
     (setq lsp-ui-sideline-show-symbol nil)  ; don't show symbol on the right of info
 ```
+
+### Semantic highlighting
+
+Experimental rainbow semantic highlighting. 
+
+```elisp
+(cquery-use-default-rainbow-sem-highlight)
+```
+
+The default is `(setq cquery-sem-highlight-method 'overlay)`, you may change it to `'font-lock`. Using [the noverlay branch of Emacs](https://github.com/emacs-mirror/emacs/commits/feature/noverlay) may improve the performance of overlays.
+
+![](https://ptpb.pw/qAWN.jpg)
