@@ -10,7 +10,7 @@ $ sudo ./waf install
 
 
 ## Install [LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim)
-Need [vim-plug](https://github.com/junegunn/vim-plug)
+Need [vim-plug](https://github.com/junegunn/vim-plug#unix-1)
 
 ### /home/YOUR_USERNAME/.config/nvim/init.vim
 ```vim
