@@ -5,7 +5,7 @@ $ cd cquery
 $ git submodule update --init
 $ ./waf configure --variant=asan --bundled-clang=5.0.1
 $ ./waf build --variant=asan
-# ./waf install
+$ sudo ./waf install
 ```
 
 
