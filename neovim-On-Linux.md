@@ -9,19 +9,19 @@ $ ./waf build --variant=asan
 ```
 
 
-## Install LanguageClient-neovim
-vim-plug https://github.com/junegunn/vim-plug
+## Install [LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim)
+Need [vim-plug](https://github.com/junegunn/vim-plug)
 
 ### /home/YOUR_USERNAME/.config/nvim/init.vim
-```neovim
-"LanguageClient-neovim 
+```vim
+" LanguageClient-neovim 
 call plug#begin('~/.local/share/nvim/plugged')
 Plug 'autozimu/LanguageClient-neovim', {
     \ 'branch': 'next',
     \ 'do': 'bash install.sh',
     \ }
 
-" (Optional) Multi-entry selection UI.
+" Multi-entry selection UI. FZF
 Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --all' }
 Plug 'junegunn/fzf.vim'
 
