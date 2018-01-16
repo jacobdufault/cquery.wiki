@@ -1,11 +1,18 @@
-## LanguageClient-neovim
+## Build and Install Cquery
+```bash
+$ git clone https://github.com/jacobdufault/cquery --single-branch --depth=1
+$ cd cquery
+$ git submodule update --init
+$ ./waf configure --variant=asan --bundled-clang=5.0.1
+$ ./waf build --variant=asan
+# ./waf install
 
-LanguageClient-neovim https://github.com/autozimu/LanguageClient-neovim/wiki/cquery
+## Install LanguageClient-neovim
 vim-plug https://github.com/junegunn/vim-plug
-
 
 ### /home/YOUR_USERNAME/.config/nvim/init.vim
 ```neovim
+"LanguageClient-neovim 
 call plug#begin('~/.local/share/nvim/plugged')
 Plug 'autozimu/LanguageClient-neovim', {
     \ 'branch': 'next',
