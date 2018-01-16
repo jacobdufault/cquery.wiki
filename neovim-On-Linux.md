@@ -6,6 +6,8 @@ $ git submodule update --init
 $ ./waf configure --variant=asan --bundled-clang=5.0.1
 $ ./waf build --variant=asan
 # ./waf install
+```
+
 
 ## Install LanguageClient-neovim
 vim-plug https://github.com/junegunn/vim-plug
@@ -61,8 +63,7 @@ nnoremap <silent> <F2> :call LanguageClient_textDocument_rename()<CR>
 
 ### In your Project Directory NEED compile_commands.json
 
-Produce [https://github.com/jacobdufault/cquery/wiki/compile_commands.json](compile_commands.json)
-
+[Produce](https://github.com/jacobdufault/cquery/wiki/compile_commands.json) compile_commands.json
 
 ```bash
 bear make #If you like Makefile
