@@ -71,6 +71,10 @@ Check https://github.com/emacs-lsp/lsp-ui for a supplement of lsp-mode. It provi
     (setq lsp-ui-sideline-show-symbol nil)  ; don't show symbol on the right of info
 ```
 
+### Completion
+
+Install [company-lsp](https://github.com/tigersoldier/company-lsp) and add `company-lsp` to `company-backends`.
+
 ### Semantic highlighting
 
 Experimental rainbow semantic highlighting. 
