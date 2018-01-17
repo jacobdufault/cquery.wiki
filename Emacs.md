@@ -93,3 +93,7 @@ Experimental rainbow semantic highlighting.
 The default is `(setq cquery-sem-highlight-method 'overlay)`, you may change it to `'font-lock`. Using [the noverlay branch of Emacs](https://github.com/emacs-mirror/emacs/commits/feature/noverlay) may improve the performance of overlays.
 
 ![](https://ptpb.pw/qAWN.jpg)
+
+### Misc
+
+A proposal to integrate cquery and lsp-mode into spacemacs: https://github.com/syl20bnr/spacemacs/issues/10134
