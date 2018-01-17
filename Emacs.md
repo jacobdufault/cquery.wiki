@@ -1,6 +1,4 @@
-<https://github.com/cquery-project/emacs-cquery>
-
-Put it to your `load-path` and evaluate:
+See [[Getting started]] for build instructions. Clone <https://github.com/cquery-project/emacs-cquery> and evaluate:
 
 ```elisp
 ;; The primitive way:
@@ -17,11 +15,11 @@ Put it to your `load-path` and evaluate:
 
 ```
 
-Call `(lsp-cquery-enable)` in your `c-mode/c++-mode/objc-mode` buffers.
+`M-x lsp-cquery-enable` in your `c-mode/c++-mode/objc-mode` buffers. `xref-find-definitions` (default: `M-.`) / highlighting of the symbol at point / type signature in echo area should work out-of-box. Read on for customization and more features.
 
-`cquery` tries to find the suitable clang resource directory for you. If the heuristics does not work, you can specify one:
+`cquery` tries to [find the suitable clang resource directory](https://github.com/jacobdufault/cquery/blob/master/wscript) for you. If the heuristic does not work, you can specify one:
 ```elisp
-(setq cquery-resource-dir (expand-file-name "/path/to/cquery/clang_resource_dir/"))
+(setq cquery-resource-dir (expand-file-name "/path/to/lib/clang/5.0.1/"))
 ```
 
 ## [[Initialization options]]
