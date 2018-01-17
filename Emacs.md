@@ -44,11 +44,19 @@ To add command line arguments to cquery, use `cquery-additional-arguments`:
 
 `xref-find-references` (default: `M-?`) will give a prompt. To inhibit the prompt, add `xref-find-references` to `xref-prompt-for-identifier`. (See https://debbugs.gnu.org/cgi/bugreport.cgi?bug=29619 for changing the default behavior. If you feel the same pain, please report what you feel on this bug.)
 
-`xref-find-apropos` (default: `C-M-.`) invokes `workspace/symbol` to fuzzy-find symbols in the project. However, the function tries to be smart and splits the pattern and `regexp-quote` them for you. Consider using `lsp-ui{,-peek}-workspace-symbol` in the lsp-ui package.
-
 Use [helm-xref](https://github.com/brotzeit/helm-xref) to Helmify `xref-find-{definitions,references,apropos}`. Alternatively, use [lsp-ui-peek.el](https://github.com/emacs-lsp/lsp-ui/blob/master/lsp-ui-peek.el).
 
 ![xref-find-references](https://ptpb.pw/bt5L.jpg)
+
+### Document/workspace symbol search
+
+Use [lsp-imenu.el](https://github.com/emacs-lsp/lsp-mode/blob/master/lsp-imenu.el) for `textDocument/documentSymbol` (symbol search in the current document). Alternativel,y use [lsp-ui-imenu.el](https://github.com/emacs-lsp/lsp-ui/blob/master/lsp-ui-imenu.el).
+
+`xref-find-apropos` (default: `C-M-.`) invokes `workspace/symbol` to fuzzy-find symbols in the project. However, the function tries to be smart and splits the pattern and `regexp-quote` them for you, which actually gets in the way. Consider using `lsp-ui{,-peek}-workspace-symbol` in the lsp-ui package.
+
+For a symbol named `Name::FooBar`, all of `FooBar` `foo bar` `nafoba` find them, just with different priorities.
+
+### cquery cross-reference extension
 
 Aside from definitions/references/workspace symbol, cquery provides some LSP extensions that find base/derived classes/methods, vars of a type, callers of a function. You may call:
 ```elisp
