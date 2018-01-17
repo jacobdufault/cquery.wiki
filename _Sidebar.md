@@ -8,6 +8,7 @@
   - [Neovim/Vim](Vim)
   - [[Emacs]]
   - [[Nuclide]]
+  - [[Visual Studio Code]]
 * Clang C++ API
   - [[Formatting]]
 * [[Design]]
