@@ -32,7 +32,7 @@ Initialization options are written in S-exp.
 (setq cquery-extra-init-params '(:enableComments 2 :cacheFormat "msgpack"))
 ```
 
-## [[Command line arguments]]
+### Command line arguments
 
 To add command line arguments to cquery, use `cquery-additional-arguments`:
 
