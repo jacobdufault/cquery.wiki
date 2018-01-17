@@ -60,7 +60,10 @@ Aside from definitions/references/workspace symbol, cquery provides some LSP ext
 ;; Alternatively, use lsp-ui-peek interface
 (lsp-ui-peek-find-custom 'base "$cquery/base")
 (lsp-ui-peek-find-custom 'callers "$cquery/callers")
-;; ......
+
+;; Jump list dedicated to cross references
+(lsp-ui-peek-jump-backward)
+(lsp-ui-peek-jump-forward)
 ```
 
 Check https://github.com/emacs-lsp/lsp-ui for a supplement of lsp-mode. It provides some higher level UI features.
