@@ -21,7 +21,8 @@ bear make
 ### [Ninja](https://ninja-build.org/)
 
 ```zsh
-ninja -t compdb rule_names... > compile_commands.json
+# Format: ninja -t compdb rule_names... > compile_commands.json
+ninja -C out/Release -t compdb cxx cc > compile_commands.json
 ```
 
 ### [Waf](https://waf.io/)
