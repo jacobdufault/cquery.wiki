@@ -1,6 +1,11 @@
 # Getting started
 
-Building from source:
+1. Build the language server `build/release/bin/cquery`
+2. Install editor plugin [[Editor configuration]]
+3. Project setup: generate `compile_commands.json` or `.cquery` (only for simple projects)
+4. Open a C/C++/ObjC source file and activate the editor plugin
+
+### Build the language server
 
 ```zsh
 % git clone https://github.com/jacobdufault/cquery --single-branch --depth=1
@@ -10,13 +15,41 @@ Building from source:
 # Built an executable build/release/bin/cquery
 ```
 
-Arch Linux: [aur/cquery-git](https://aur.archlinux.org/packages/cquery-git) or prebuilt binary [archlinuxcn/cquery-git](https://github.com/archlinuxcn/repo/tree/master/cquery-git)
+[[Build]] has more build instructions.
+
+Arch Linux users may use [aur/cquery-git](https://aur.archlinux.org/packages/cquery-git) or prebuilt binary [archlinuxcn/cquery-git](https://github.com/archlinuxcn/repo/tree/master/cquery-git)
 
 Install [[LSP clients|Editor-configuration]] in your editor and configure it to use cquery for C/C++/Objective-C
 
-Generate [[compile_commands.json]] for your project and copy/symlink it to the project root.
+### Project setup
 
-Open a C/C++/Objective-C source file with your editor
+#### [[compile_commands.json]] (Best)
+
+Remember to copy/symlink it to the project root.
+
+#### `.cquery`
+
+If for whatever reason you cannot generate a `compile_commands.json` file, you
+can add the flags to a file called `.cquery` located in the top-level
+workspace directory.
+
+Each argument in that file is separated by a newline. Lines starting with `#`
+are skipped. The first line can optionally be the path to the intended compiler,
+which can help if the standard library paths are relative to the binary.
+Here's an example:
+
+```
+# Driver
+clang++
+
+# Language
+-xc++
+-std=c++11
+
+# Includes
+-I/work/cquery/third_party
+```
+
 
 ### libclang: crash detected during indexing TU
 
