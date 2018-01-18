@@ -1,9 +1,12 @@
-1. Build the language server `build/release/bin/cquery`
-2. Install editor plugin [[Editor configuration]] and configure it (at least `cacheDirectory`)
-3. Project setup: generate `compile_commands.json` or `.cquery` (only for simple projects)
-4. Open a C/C++/ObjC source file and activate the editor plugin
+### Outline
+
+1. Build cquery (below)
+2. Setup your editor [[Editor configuration]]
+3. Project setup: generate `compile_commands.json` or `.cquery`
 
 ### Build the language server
+
+Detailed instructions at [[Build]].
 
 ```bash
 $ git clone https://github.com/jacobdufault/cquery --single-branch --depth=1
@@ -14,10 +17,6 @@ $ ./waf build
 ```
 
 The executable is at `build/release/bin/cquery`.
-
-[[Build]] has more build instructions.
-
-Arch Linux users may use [aur/cquery-git](https://aur.archlinux.org/packages/cquery-git) or prebuilt binary [archlinuxcn/cquery-git](https://github.com/archlinuxcn/repo/tree/master/cquery-git)
 
 ### Project setup
 
@@ -43,6 +42,9 @@ clang++
 -I/work/cquery/third_party
 ```
 
+### Misc
+
+Arch Linux users may use [aur/cquery-git](https://aur.archlinux.org/packages/cquery-git) or prebuilt binary [archlinuxcn/cquery-git](https://github.com/archlinuxcn/repo/tree/master/cquery-git)
 
 #### libclang: crash detected during indexing TU
 
