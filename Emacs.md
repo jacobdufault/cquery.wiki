@@ -15,7 +15,11 @@ See [[Getting started]] for build instructions. Clone <https://github.com/cquery
 
 ```
 
-`M-x lsp-cquery-enable` in your `c-mode/c++-mode/objc-mode` buffers. `xref-find-definitions` (default: `M-.`) / highlighting of the symbol at point / type signature in echo area should work out-of-box. Read on for customization and more features.
+`M-x lsp-cquery-enable` in your `c-mode/c++-mode/objc-mode` buffers (notice, don't invoke `M-x lsp-mode`. `lsp-cquery-enable` will turn on `lsp-mode`).
+
+See if features are enabled with `M-x lsp-capabilities`. Check if `M-: xref-backend-functions` is `(lsp--xref-backend)`.
+
+`xref-find-definitions` (default: `M-.`) / highlighting of the symbol at point / type signature in echo area should work out-of-box. Read on for customization and more features.
 
 `cquery` tries to [find the suitable clang resource directory](https://github.com/jacobdufault/cquery/blob/master/wscript) for you. If the heuristic does not work, you can specify one:
 ```elisp
