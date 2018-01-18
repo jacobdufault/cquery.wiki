@@ -1,4 +1,10 @@
-See [[Getting started]] for build instructions. Clone <https://github.com/cquery-project/emacs-cquery> and evaluate:
+1. See [[Getting started]] to build the `bin/cquery` executable
+1. Install lsp-mode
+2. Load `cquery.el` and `(setq cquery-executable "/path/to/cquery/build/release/bin/cquery")`
+3. Open a source file where a `.cquery` or `compile_commands.json` is in the project root
+4. `M-x lsp-cquery-enable`
+
+Clone <https://github.com/cquery-project/emacs-cquery> and evaluate:
 
 ```elisp
 ;; The primitive way:
