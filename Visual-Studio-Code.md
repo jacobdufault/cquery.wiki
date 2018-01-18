@@ -67,3 +67,23 @@ python build.py
 ```
 
 This will then create a vscode-extension.vsix package in the top-level cquery folder.
+
+
+# Chromium tips
+
+Chromium is a very large codebase, so cquery benefits from a bit of tuning.
+Optionally add these to your settings:
+
+```js
+  // Set slightly lower than your CPU core count to keep other tools responsive.
+  "cquery.misc.indexerCount": 50,
+  // Remove uncommonly used directories with large numbers of files.
+  "cquery.index.blacklist": [
+   ".*/src/base/third_party/.*",
+   ".*/src/native_client/.*",
+   ".*/src/native_client_sdk/.*",
+   ".*/src/third_party/.*",
+   ".*/src/v8/.*",
+   ".*/src/webkit/.*"
+  ]
+```
