@@ -1,8 +1,10 @@
 1. See [[Getting started]] to build the `bin/cquery` executable
 1. Install lsp-mode
 2. Load `cquery.el` and `(setq cquery-executable "/path/to/cquery/build/release/bin/cquery")`
-3. Open a source file where a `.cquery` or `compile_commands.json` is in the project root
-4. `M-x lsp-cquery-enable`
+3. Open a source file where either `.cquery` or `compile_commands.json` is in the project root (it may work without them, though not recommended)
+4. `M-x lsp-cquery-enable`. Don't invoke `M-x lsp-mode`. `lsp-cquery-enable` will turn on `lsp-mode`)
+
+### `cquery.el`
 
 Clone <https://github.com/cquery-project/emacs-cquery> and evaluate:
 
@@ -18,10 +20,7 @@ Clone <https://github.com/cquery-project/emacs-cquery> and evaluate:
   :config
   ;; put your config here
   (setq cquery-executable "/path/to/cquery_install_prefix/bin/cquery"))
-
 ```
-
-`M-x lsp-cquery-enable` in your `c-mode/c++-mode/objc-mode` buffers (notice, don't invoke `M-x lsp-mode`. `lsp-cquery-enable` will turn on `lsp-mode`).
 
 See if features are enabled with `M-x lsp-capabilities`. Check if `M-: xref-backend-functions` is `(lsp--xref-backend)`.
 
