@@ -1,5 +1,3 @@
-# Getting started
-
 1. Build the language server `build/release/bin/cquery`
 2. Install editor plugin [[Editor configuration]] and configure it (at least `cacheDirectory`)
 3. Project setup: generate `compile_commands.json` or `.cquery` (only for simple projects)
