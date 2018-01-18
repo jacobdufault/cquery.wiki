@@ -11,6 +11,7 @@ Detailed instructions at [[Build]].
 ```bash
 $ git clone https://github.com/jacobdufault/cquery --single-branch --depth=1
 $ cd cquery
+# If syncing, only the following steps are needed.
 $ git submodule update --init
 $ ./waf configure
 $ ./waf build
