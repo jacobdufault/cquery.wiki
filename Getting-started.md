@@ -1,7 +1,7 @@
 # Getting started
 
 1. Build the language server `build/release/bin/cquery`
-2. Install editor plugin [[Editor configuration]]
+2. Install editor plugin [[Editor configuration]] and configure it (at least `cacheDirectory`)
 3. Project setup: generate `compile_commands.json` or `.cquery` (only for simple projects)
 4. Open a C/C++/ObjC source file and activate the editor plugin
 
@@ -19,8 +19,6 @@
 
 Arch Linux users may use [aur/cquery-git](https://aur.archlinux.org/packages/cquery-git) or prebuilt binary [archlinuxcn/cquery-git](https://github.com/archlinuxcn/repo/tree/master/cquery-git)
 
-Install [[LSP clients|Editor-configuration]] in your editor and configure it to use cquery for C/C++/Objective-C
-
 ### Project setup
 
 #### [[compile_commands.json]] (Best)
@@ -29,14 +27,9 @@ Remember to copy/symlink it to the project root.
 
 #### `.cquery`
 
-If for whatever reason you cannot generate a `compile_commands.json` file, you
-can add the flags to a file called `.cquery` located in the top-level
-workspace directory.
+If `compile_commands.json` is difficult to create, create a file named `.cquery` located in the project root. cquery recursively finds source files and indexes them. They are indexed with the same set of options, thus may not work for not-so-trivial projects. If the project mixes C/C++ source files, this also may not work well.
 
-Each argument in that file is separated by a newline. Lines starting with `#`
-are skipped. The first line can optionally be the path to the intended compiler,
-which can help if the standard library paths are relative to the binary.
-Here's an example:
+Example `.cquery`:
 
 ```
 # Driver
@@ -51,7 +44,7 @@ clang++
 ```
 
 
-### libclang: crash detected during indexing TU
+#### libclang: crash detected during indexing TU
 
 If you come across libclang crash (https://github.com/jacobdufault/cquery/issues/219)
 ```
