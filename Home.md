@@ -1,4 +1,4 @@
-## >>>> [[Getting started]] <<<<
+## >>>> [[Getting started]] (CLICK ME) <<<<
 
 ## [[Build]]
 
