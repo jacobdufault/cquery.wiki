@@ -1,3 +1,20 @@
+## Install extension
+
+cquery includes a vscode extension; it is released in <https://github.com/jacobdufault/cquery/releases>. Launch vscode
+and install the `vscode-extension.vsix` extension. To do this:
+
+- Hit `F1`; execute the command `Install from VSIX`.
+- Select `vscode-extension.vsix` in the file chooser.
+
+**IMPORTANT:** Please reinstall the extension when you download it - it is
+still being developed.
+
+See the [wiki](https://github.com/jacobdufault/cquery/wiki/Visual-Studio-Code#setting-up-the-extension) for additional details on setting up the extension.
+
+If you run into issues, you can view debug output by running the
+(`F1`) `View: Toggle Output` command and opening the `cquery` output section.
+
+
 ## Setting up the extension
 
 To tell the extension where to find cquery, set "cquery.launch.workingDirectory" in User Settings to the location where cquery is installed.
