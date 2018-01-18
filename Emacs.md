@@ -44,7 +44,17 @@ To add command line arguments to cquery, use `cquery-additional-arguments`:
 
 `xref-find-references` (default: `M-?`) will give a prompt. To inhibit the prompt, add `xref-find-references` to `xref-prompt-for-identifier`. (See https://debbugs.gnu.org/cgi/bugreport.cgi?bug=29619 for changing the default behavior. If you feel the same pain, please report what you feel on this bug.)
 
-Use [helm-xref](https://github.com/brotzeit/helm-xref) to Helmify `xref-find-{definitions,references,apropos}`. Alternatively, use [lsp-ui-peek.el](https://github.com/emacs-lsp/lsp-ui/blob/master/lsp-ui-peek.el).
+There are Helm/Ivy alternatives:
+
+* [helm-xref](https://github.com/brotzeit/helm-xref) `xref-find-{definitions,references,apropos}`
+* [ivy-xref](https://github.com/alexmurray/ivy-xref)
+
+Alternatively, use `lsp-ui-peek-find-{definitions,references}` provided by [lsp-ui-peek.el](https://github.com/emacs-lsp/lsp-ui/blob/master/lsp-ui-peek.el). An additional benefit is you get a window local jump list dedicated to cross references:
+
+```elisp
+(lsp-ui-peek-jump-backward)
+(lsp-ui-peek-jump-forward)
+```
 
 ![xref-find-references](https://ptpb.pw/bt5L.jpg)
 
@@ -69,9 +79,6 @@ Aside from definitions/references/workspace symbol, cquery provides some LSP ext
 (lsp-ui-peek-find-custom 'base "$cquery/base")
 (lsp-ui-peek-find-custom 'callers "$cquery/callers")
 
-;; Jump list dedicated to cross references
-(lsp-ui-peek-jump-backward)
-(lsp-ui-peek-jump-forward)
 ```
 
 Check https://github.com/emacs-lsp/lsp-ui for a supplement of lsp-mode. It provides some higher level UI features.
