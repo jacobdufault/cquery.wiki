@@ -22,16 +22,18 @@ To tell the extension where to find cquery, set "cquery.launch.workingDirectory"
 It's probably also worth mentioning that "cquery.launch.command" may need to be customized as well, especially if during building you used a prefix and installed into that prefix, and set "cquery.launch.workingDirectory" to the prefix (since then "cquery.launch.command" will need to be bin/cquery instead of the default release/bin/cquery).
 
 ```json
+{
     "cquery.launch.workingDirectory": "/path/to/cquery/build",
     "cquery.launch.command": "release/bin/cquery",
     "cquery.cacheDirectory": "/tmp/vscode-cquery",
 
-# rainbow semantic highlighting
+    # rainbow semantic highlighting
     "cquery.highlighting.enabled.freeStandingFunctions": true,
     "cquery.highlighting.enabled.freeStandingVariables": true,
     "cquery.highlighting.enabled.types": true,
     "cquery.highlighting.enabled.memberFunctions": true,
-    "cquery.highlighting.enabled.memberVariables": true,
+    "cquery.highlighting.enabled.memberVariables": true
+}
 ```
 
 ### `cquery.index.extraClangArguments`
