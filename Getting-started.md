@@ -5,13 +5,15 @@
 
 ### Build the language server
 
-```zsh
-% git clone https://github.com/jacobdufault/cquery --single-branch --depth=1
-% cd cquery
-% git submodule update --init
-% ./waf configure && ./waf build      # https://github.com/jacobdufault/cquery/wiki/Build
-# Built an executable build/release/bin/cquery
+```bash
+$ git clone https://github.com/jacobdufault/cquery --single-branch --depth=1
+$ cd cquery
+$ git submodule update --init
+$ ./waf configure
+$ ./waf build
 ```
+
+The executable is at `build/release/bin/cquery`.
 
 [[Build]] has more build instructions.
 
