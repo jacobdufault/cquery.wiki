@@ -25,14 +25,7 @@ It's probably also worth mentioning that "cquery.launch.command" may need to be 
 {
     "cquery.launch.workingDirectory": "/path/to/cquery/build",
     "cquery.launch.command": "release/bin/cquery",
-    "cquery.cacheDirectory": "/tmp/vscode-cquery",
-
-    # rainbow semantic highlighting
-    "cquery.highlighting.enabled.freeStandingFunctions": true,
-    "cquery.highlighting.enabled.freeStandingVariables": true,
-    "cquery.highlighting.enabled.types": true,
-    "cquery.highlighting.enabled.memberFunctions": true,
-    "cquery.highlighting.enabled.memberVariables": true
+    "cquery.cacheDirectory": "/tmp/vscode-cquery"
 }
 ```
 
