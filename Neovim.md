@@ -3,8 +3,8 @@
 $ git clone https://github.com/jacobdufault/cquery --single-branch --depth=1
 $ cd cquery
 $ git submodule update --init
-$ ./waf configure --variant=asan --bundled-clang=5.0.1
-$ ./waf build --variant=asan
+$ ./waf configure
+$ ./waf build
 $ sudo ./waf install
 ```
 
