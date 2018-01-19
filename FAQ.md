@@ -5,13 +5,17 @@ There are at least three sets of implicit include paths. They take effect withou
 ```c++
 // system C header, usually in /usr/include
 #include <stdio.h>
+// system C++ header. The location varies among distributions, e.g. /usr/include/c++/{6,7.2.1}
+#include <new>
 // In Clang resource directory
 #include <stddef.h>
-// system C++ header. The location varies among distributions, e.g. /usr/include/c++/{6,7.2.1}   /usr/lib/gcc/x86_64-pc-linux-gnu/6.4.0/include/g++-v6 (probably on Gentoo)
-#include <new>
 ```
 
-The relative path of `build/release/bin/cquery` and `build/release/lib/clang***/lib/clang/*.*.*` cannot change, otherwise `build/release/lib/clang***/lib/libclang.so.*` (used by cquery) cannot find the Clang resource directory.
+system C/C++ headers can be detected reliably. For Clang resource directory, there is logic in `wscript` to detect it for you:
+
+* For `--bundled-clang=5.0.1`: `../lib/clang+llvm-5.0.1-x86_64-linux-gnu-ubuntu-14.04/lib/clang/5.0.1` which is relative to the `build/release/bin/cquery` executable.
+  The relative path of `build/release/bin/cquery` and `build/release/lib/` cannot change, otherwise libclang.so used by cquery cannot find the Clang resource directory.
+* For `--use-system-clang`: it is recognized from `-resource-dir` option in the output of `clang++ '-###' -xc /dev/null`)
 
 ```bash
 ./waf configure --prefix /tmp/opt && ./waf install
