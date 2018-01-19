@@ -3,6 +3,7 @@
   - [[Build]]
   - [[compile_commands.json]]
   - [[Initialization options]]
+  - [[FAQ]]
 * [[Editor configuration]]
   - [Neovim](Neovim)
   - [Neovim/Vim](Vim)
