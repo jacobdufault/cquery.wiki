@@ -11,7 +11,7 @@ There are at least three sets of implicit include paths. They take effect withou
 #include <stddef.h>
 ```
 
-system C/C++ headers can be detected reliably. For Clang resource directory, there is logic in `wscript` to detect it for you:
+system C/C++ headers can be detected reliably. For Clang resource directory, there is logic in `wscript` to detect it when you run `./waf configure [OPTIONS]`
 
 * For `--bundled-clang=5.0.1`: `../lib/clang+llvm-5.0.1-x86_64-linux-gnu-ubuntu-14.04/lib/clang/5.0.1` which is relative to the `build/release/bin/cquery` executable.
   The relative path of `build/release/bin/cquery` and `build/release/lib/` cannot change, otherwise libclang.so used by cquery cannot find the Clang resource directory.
