@@ -11,8 +11,10 @@ There are at least
 #include <new>
 ```
 
-The relative path of build/release/bin/cquery and build/release/lib/clang***/lib/clang/*.*.* cannot change, otherwise build/release/lib/clang***/lib/libclang.so.* (used by cquery) cannot find the Clang resource directory.
+The relative path of `build/release/bin/cquery` and `build/release/lib/clang***/lib/clang/*.*.*` cannot change, otherwise `build/release/lib/clang***/lib/libclang.so.*` (used by cquery) cannot find the Clang resource directory.
 
 ```bash
 ./waf configure --prefix /tmp/opt && ./waf install
 ```
+
+If you want the cquery binary at a specific location use a symlink - do not move the binary itself.
