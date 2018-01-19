@@ -1,6 +1,6 @@
 ### Some C++ STL things are not recognized
 
-There are at least 
+There are at least three sets of implicit include paths. They take effect without your `-I` option in `.cquery` or `compile_commands.json`
 
 ```c++
 // system C header, usually in /usr/include
