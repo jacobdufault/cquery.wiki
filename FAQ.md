@@ -28,7 +28,7 @@ If you want the cquery binary at a specific location use a symlink - do not move
 
 `textDocument/definition` can be used in many places. Some are current implementation details and may subject to change.
 
-* <code><kbd>void foo();</kbd></code> Function definition and declaration jumps to each other
+* <code>void <kbd>foo</kbd>();</code> Function definition and declaration jumps to each other
 * <code><kbd>A a;</kbd></code> Both the type and the variable jumps to the declaration/definition of `A`
 * <code>a.<kbd>field</kbd></code> jumps to the member in the struct declaration
 * <code><kbd>#include &lt;map&gt;</kbd></code> jumps to the header
