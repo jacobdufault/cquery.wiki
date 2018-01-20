@@ -33,6 +33,7 @@ If you want the cquery binary at a specific location use a symlink - do not move
 * <code>a.<kbd>field</kbd></code> jumps to the member in the struct declaration
 * <code><kbd>#include &lt;map&gt;</kbd></code> jumps to the header
 * <code>std::string a =<kbd> "a";</kbd></code> takes you to the constructor. Many implicit constructors can also be jumped in this way.
+* <code>a <kbd>==</kbd> b</code> `operator==` for user defined operators
 
 ### References
 
