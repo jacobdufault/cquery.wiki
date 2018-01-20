@@ -22,3 +22,12 @@ system C/C++ headers can be detected reliably. For Clang resource directory, the
 ```
 
 If you want the cquery binary at a specific location use a symlink - do not move the binary itself.
+
+
+### Definitions
+
+`textDocument/definition` can be used on many places. Some are current implementation details and may subject to change.
+
+* <code>a.<kbd>field</kbd></code> jumps to the member in the struct declaration
+* <code><kbd>#include &lt;map&gt;</kbd></code> jumps to the header
+* <code>std::string a =<kbd> "a";</kbd></code> takes you to the constructor. Many implicit constructors can also be jumped in this way.
