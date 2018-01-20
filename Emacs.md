@@ -22,7 +22,11 @@ Clone <https://github.com/cquery-project/emacs-cquery> and evaluate:
   (setq cquery-executable "/path/to/cquery_install_prefix/bin/cquery"))
 ```
 
-See if features are enabled with `M-x lsp-capabilities`. Check if `M-: xref-backend-functions` is `(lsp--xref-backend)`.
+### Checklist
+
+* `M-x lsp-capabilities` LSP workspace is initialized correctly
+* `M-: xref-backend-functions` is `(lsp--xref-backend)` for cross references
+* `M-: completion-at-point-functions` is `(lsp-completion-at-point)` for completion
 
 `xref-find-definitions` (default: `M-.`) / highlighting of the symbol at point / type signature in echo area should work out-of-box. Read on for customization and more features.
 
