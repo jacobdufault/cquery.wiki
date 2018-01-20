@@ -38,3 +38,4 @@ If you want the cquery binary at a specific location use a symlink - do not move
 ### References
 
 * <code><kbd>#include &lt;iostream&gt;</kbd></code> lists all `#include` lines in the project pointing to the included file
+* <code><kbd>[](){}</kbd></code> lists all(?) lambda expressions thanks to implicit `std::function` move constructor
