@@ -42,7 +42,7 @@ If you want the cquery binary at a specific location use a symlink - do not move
 
 ### `$cquery/base`
 
-* <code>struct <kbd>A</kbd>:B{void <kbd>f</kbd>()override;};</code> lists `A` or `A::f()`
+* <code>struct <kbd>A</kbd>:B{void <kbd>f</kbd>()override;};</code> lists `B` or `B::f()`
 
 ### `$cquery/derived`
 
