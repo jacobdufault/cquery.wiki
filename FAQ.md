@@ -52,3 +52,9 @@ If you want the cquery binary at a specific location use a symlink - do not move
 
 * <code><kbd>A</kbd> <kbd>a</kbd>;</code> lists all instances of user-defined `A`.
 * <code>int <kbd>i</kbd>;</code> lists all instances of `int`.
+
+### [`$cquery/callTree{Initial,Expand}`](https://github.com/jacobdufault/cquery/blob/master/src/messages/cquery_call_tree.cc)
+
+### [`$cquery/memberHierarchy`](https://github.com/jacobdufault/cquery/blob/master/src/messages/cquery_member_hierarchy.cc)
+
+Recursively list members of a record type. 😂 nobody has implemented UI for the feature. Help wanted!
