@@ -24,6 +24,8 @@ You can also pass options through the cquery command line option `--init`:
 - `false`, default
 - `true`, index builtin types such as: `char,int,bool,long`
 
+`textDocument/defintion` on variables does not bring to builtin types because they have no declaration range. However, you may use `$cquery/vars` on variables to browse their instances.
+
 ## `index.comments`: indexing comments
 
 - `0`, don't index comments
