@@ -8,7 +8,7 @@ You need to configure your language client plugin to send initialization options
       "filterAndSort": true
     },
     "index": {
-      "builtin_types": false,
+      "builtinTypes": false,
       "comments": 2,
     },
   }
