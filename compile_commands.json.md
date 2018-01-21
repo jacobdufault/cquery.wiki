@@ -47,3 +47,7 @@ wget 'https://git.archlinux.org/svntogit/packages.git/plain/trunk/config?h=packa
 yes '' | make config
 bear make -j bzImage modules
 ```
+
+## Misc
+
+`compile_commands.json` should reside in the project root because Emacs/VSCode plugins use it to indicate the project root, which will be used to initialize `InitializeParams.rootUri`.
