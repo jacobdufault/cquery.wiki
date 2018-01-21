@@ -37,10 +37,10 @@ Clone <https://github.com/cquery-project/emacs-cquery> and evaluate:
 
 ## [[Initialization options]]
 
-Initialization options are written in S-exp.
+Initialization options are written in S-exp. Use `t` for true, `:json-false` for false, `:json-null` for null.
 
 ```elisp
-(setq cquery-extra-init-params '(:enableComments 2 :cacheFormat "msgpack"))
+(setq cquery-extra-init-params '(:index (:comments 2 :builtin_types t) :cacheFormat "msgpack"))
 ```
 
 ### Command line arguments
