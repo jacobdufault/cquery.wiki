@@ -1,10 +1,13 @@
 You need to configure your language client plugin to send initialization options to the cquery process (the language server). `cacheDirectory` points to a directory storing indexing files so that next time cquery can load these indexing results without doing a re-index.
-```
+```json
 {
   "initializationOptions": {
     "cacheDirectory": "/tmp/cquery",
     "cacheFormat": "msgpack",
-    "enableComments": 2,
+    "index": {
+      "builtin_types": false,
+      "comments": 2,
+    },
     "filterAndSortCompletionResponse": true
   }
 }
@@ -16,13 +19,11 @@ You can also pass options through the cquery command line option `--init`:
 * VSCode: `"cquery.launch.args": ["--init={\"enableComments\": 2}"],`
 * Emacs: `(setq cquery-extra-init-params '(:enableComments 2 :cacheFormat "msgpack"))`
 
-## Indexing comments
+## Indexing comments `index.comments`
 
-```json
-"enableComments": 0
-"enableComments": 1  // index Doxygen comment markers
-"enableComments": 2  // use -fparse-all-comments and recognize plain // /*
-```
+- `0`  # don't index comments
+- `1`  # index Doxygen comment markers
+- `2`  # use -fparse-all-comments and recognize plain // /* */ besides Doxygen comment markers
 
 With the value larger than 0, cquery will index comments associated with functions/types/variables (macros are not handled due to `clang_Cursor_getRawCommentText`'s peculiarity).
 
@@ -35,7 +36,7 @@ This feature requires UI support as multi-line hover results poses a problem to 
 * Vim
   + LanguageClient-neovim: 😢 https://github.com/autozimu/LanguageClient-neovim/issues/224
 
-## Cache format
+## Cache format `cacheFormat`
 
 Two cache serialization formats are supported.
 
