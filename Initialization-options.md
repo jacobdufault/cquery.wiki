@@ -4,11 +4,13 @@ You need to configure your language client plugin to send initialization options
   "initializationOptions": {
     "cacheDirectory": "/tmp/cquery",
     "cacheFormat": "msgpack",
+    "completion": {
+      "filterAndSort": true
+    },
     "index": {
       "builtin_types": false,
       "comments": 2,
     },
-    "filterAndSortCompletionResponse": true
   }
 }
 ```
@@ -56,12 +58,8 @@ Two cache serialization formats are supported.
 
 `"msgpack"` uses a compact binary serialization format (the underlying wire format is [MessagePack](https://msgpack.org/index.html)) which typically takes only 60% of the corresponding JSON size, but is difficult to inspect. `"msgpack"` does not store map keys and you need to re-index whenever a struct member has changed.
 
-## Completion filtering and sorting
+## `completion.filterAndSort`: completion filtering and sorting
 
-Cquery filters and sorts completions to try to be nicer to clients that can't handle big numbers of completion candidates. This behaviour can be disabled with:
-
-```json
-"filterAndSortCompletionResponse": false
-```
+Cquery filters and sorts completions to try to be nicer to clients that can't handle big numbers of completion candidates. This behaviour can be disabled by specifying `false` for the option.
 
 This option is the most useful for LSP clients that implement their own filtering and sorting logic.
