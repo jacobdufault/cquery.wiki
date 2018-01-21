@@ -19,11 +19,16 @@ You can also pass options through the cquery command line option `--init`:
 * VSCode: `"cquery.launch.args": ["--init={\"enableComments\": 2}"],`
 * Emacs: `(setq cquery-extra-init-params '(:enableComments 2 :cacheFormat "msgpack"))`
 
-## Indexing comments `index.comments`
+## `index.builtin_types`
 
-- `0`  # don't index comments
-- `1`  # index Doxygen comment markers
-- `2`  # use -fparse-all-comments and recognize plain // /* */ besides Doxygen comment markers
+- `false`, default
+- `true`, index builtin types such as: `char,int,bool,long`
+
+## `index.comments`: indexing comments
+
+- `0`, don't index comments
+- `1`, index Doxygen comment markers
+- `2`, use `-fparse-all-comments` and recognize plain `//` `/* */` besides Doxygen comment markers
 
 With the value larger than 0, cquery will index comments associated with functions/types/variables (macros are not handled due to `clang_Cursor_getRawCommentText`'s peculiarity).
 
@@ -36,7 +41,7 @@ This feature requires UI support as multi-line hover results poses a problem to 
 * Vim
   + LanguageClient-neovim: 😢 https://github.com/autozimu/LanguageClient-neovim/issues/224
 
-## Cache format `cacheFormat`
+## `cacheFormat`: serialization format of cache files
 
 Two cache serialization formats are supported.
 
