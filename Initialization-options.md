@@ -7,6 +7,7 @@ You need to configure your language client plugin to send initialization options
     "completion": {
       "filterAndSort": true
     },
+    "indexerCount": 0,
     "index": {
       "builtinTypes": false,
       "comments": 2,
@@ -20,6 +21,10 @@ You can also pass options through the cquery command line option `--init`:
 * shell: `--init='{"enableComments": 2}'` . Single quotes are used to escape words in shell.
 * VSCode: `"cquery.launch.args": ["--init={\"enableComments\": 2}"],`
 * Emacs: `(setq cquery-extra-init-params '(:enableComments 2 :cacheFormat "msgpack"))`
+
+## `indexerCount` number of indexer threads
+
+If `indexerCount` is 0, use 80% of `std::thread::hardware_concurrency()`.
 
 ## `index.builtinTypes`
 
