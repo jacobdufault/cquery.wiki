@@ -107,13 +107,30 @@ Refer to [[Initialization options]] to index comments. Use lsp-ui-doc.el from th
 
 ### Semantic highlighting
 
-Experimental rainbow semantic highlighting. 
+To enable semantic highlighting:
 
+```elisp
+(setq cquery-sem-highlight-method 'overlay)
+(setq cquery-sem-highlight-method 'font-lock)
+```
+
+Different variables/functions/types will be assigned different faces, while uses of the same variable/function/type share the same face. You need to customize the 5 face sets:
+```elisp
+cquery-sem-free-func-faces
+cquery-sem-member-func-faces
+cquery-sem-free-var-faces
+cquery-sem-member-var-faces
+cquery-sem-type-faces
+```
+
+because by default there is only one face for each face set.
+
+Using [the noverlay branch of Emacs](https://github.com/emacs-mirror/emacs/commits/feature/noverlay) may improve the performance of overlays.
+
+If you do not want to customize faces, you may use the default rainbow semantic highlighting (experimental).
 ```elisp
 (cquery-use-default-rainbow-sem-highlight)
 ```
-
-The default is `(setq cquery-sem-highlight-method 'overlay)`, you may change it to `'font-lock`. Using [the noverlay branch of Emacs](https://github.com/emacs-mirror/emacs/commits/feature/noverlay) may improve the performance of overlays.
 
 ![](https://ptpb.pw/qAWN.jpg)
 
