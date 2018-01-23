@@ -21,7 +21,7 @@ You can also pass options through the cquery command line option `--init`:
 * VSCode: `"cquery.launch.args": ["--init={\"enableComments\": 2}"],`
 * Emacs: `(setq cquery-extra-init-params '(:enableComments 2 :cacheFormat "msgpack"))`
 
-## `index.builtin_types`
+## `index.builtinTypes`
 
 - `false`, default
 - `true`, index builtin types such as: `char,int,bool,long`
@@ -63,3 +63,7 @@ Two cache serialization formats are supported.
 Cquery filters and sorts completions to try to be nicer to clients that can't handle big numbers of completion candidates. This behaviour can be disabled by specifying `false` for the option.
 
 This option is the most useful for LSP clients that implement their own filtering and sorting logic.
+
+## "resourceDirectory": Clang resource directory
+
+`bin/cquery` tries to [find the suitable clang resource directory](https://github.com/jacobdufault/cquery/blob/master/wscript) for you. If the heuristic does not work, you can specify it: `"resourceDirectory": "/path/to/lib/clang/5.0.1/"`
