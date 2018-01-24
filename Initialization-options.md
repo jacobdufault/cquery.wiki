@@ -9,7 +9,6 @@ You need to configure your language client plugin to send initialization options
     },
     "indexerCount": 0,
     "index": {
-      "builtinTypes": false,
       "comments": 2,
     },
   }
@@ -26,18 +25,11 @@ You can also pass options through the cquery command line option `--init`:
 
 If `indexerCount` is 0, use 80% of `std::thread::hardware_concurrency()`.
 
-## `index.builtinTypes`
-
-- `false`, default
-- `true`, index builtin types such as: `char,int,bool,long`
-
-`textDocument/defintion` on variables does not bring to builtin types because they have no declaration range. However, you may use `$cquery/vars` on variables to browse their instances.
-
 ## `index.comments`: indexing comments
 
 - `0`, don't index comments
 - `1`, index Doxygen comment markers
-- `2`, use `-fparse-all-comments` and recognize plain `//` `/* */` besides Doxygen comment markers
+- `2`, default, use `-fparse-all-comments` and recognize plain `//` `/* */` besides Doxygen comment markers
 
 With the value larger than 0, cquery will index comments associated with functions/types/variables (macros are not handled due to `clang_Cursor_getRawCommentText`'s peculiarity).
 
