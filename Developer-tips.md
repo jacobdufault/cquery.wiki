@@ -4,6 +4,10 @@
 - main() has a few lines of code that will cause cquery server binary to sleep for 5-10 seconds; uncomment them and use your debugger's attach to process feature
 - `CQUERY_TRACEME=1 nvim a.cc`. This environment variable causes cquery to stop at the start of `main()`. You may use gdb to attach it. Invoke `signal SIGCONT` if you want cquery to continue running after detaching of gdb.
 
+### libclang or indexer callback issues
+
+Add `--debug` option to the cquery command line, which disabled libclang crash recovery. In case of libclang or indexer callback issues, you will not see `libclang: crash detected` in the log file but get a process crash. And if you attach a debugger before it crashes, you can get the stack trace.
+
 ### Poor man's breakpoint
 
 Insert `volatile static int z=0;while(!z);` in a source file and cquery will stop there. Attach the cquery process with `gdb -p $(pgrep -fn cquery)`. Set some breakpoints, use `print` commands, and execute `p z=1` for continuing. 
