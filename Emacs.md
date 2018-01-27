@@ -136,4 +136,9 @@ If you do not want to customize faces, you may use the default rainbow semantic 
 
 ### Misc
 
-A proposal to integrate cquery and lsp-mode into spacemacs: https://github.com/syl20bnr/spacemacs/issues/10134
+For out-of-band changes to the files in the workspace that are not made in the LSP client (e.g. git pull), call
+`(cquery-freshen-index)` to rebuild indexes for every file or `(cquery-freshen-index (list "^/tmp/c/"))` to rebuild indexes for files matched by a regex whitelist.
+
+* [PR to add +tools/lsp to spacemacs](https://github.com/syl20bnr/spacemacs/pull/10211)
+* [PR to add +tools/cquery to spacemacs](https://github.com/syl20bnr/spacemacs/issues/10134)
+* A proposal to integrate cquery and lsp-mode into spacemacs: https://github.com/syl20bnr/spacemacs/issues/10134
