@@ -1,8 +1,22 @@
 # Debugging
 
 - Use a `--variant=debug` build https://github.com/jacobdufault/cquery/wiki/Build
-- main() has a few lines of code that will cause cquery server binary to sleep for 5-10 seconds; uncomment them and use your debugger's attach to process feature
-- `CQUERY_TRACEME=1 nvim a.cc`. This environment variable causes cquery to stop at the start of `main()`. You may use gdb to attach it. Invoke `signal SIGCONT` if you want cquery to continue running after detaching of gdb.
+
+### Stopping at the start to debug early issues
+
+If you use LanguageClient-neovim and your `cacheDirectory` is `/tmp/cquery/`:
+
+```vim
+# vimrc
+nn ,al :LanguageClientStart<cr>
+```
+
+`rm -r /tmp/cquery && CQUERY_TRACEME=1 nvim a.cc +'normal ,al'`
+
+Cache files are deleted to avoid possible issues related to stale cache. `CQUERY_TRACEME=1` causes the cquery process to stop at the start of `main()`. You may attach to the process with:
+
+* `gdb -p $(pgrep -fn cquery)`. Invoke `signal SIGCONT` if you want cquery to continue running after detaching of gdb.
+* `lldb -p $(pgrep -fn cquery)`. Invoke `pro sig SIGCONT` when the process resumes (with a `c` command) if you want cquery to continue running after detaching.
 
 ### libclang or indexer callback issues
 
