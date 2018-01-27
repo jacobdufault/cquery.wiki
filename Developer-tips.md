@@ -15,6 +15,13 @@ nn ,al :LanguageClientStart<cr>
 rm -r /tmp/cquery && CQUERY_TRACEME=1 nvim a.cc +'normal ,al'
 ```
 
+### Poor man's breakpoint
+
+Insert an infinite loop `volatile static int z=0;while(!z);` somewhere and cquery will stop there. Attach to the cquery process with `gdb -p $(pgrep -fn cquery)`. Set some breakpoints, use `print` commands, and execute `p z=1` for continuing. 
+
+When setting breakpoints, if several threads may stop on the same breakpoint (e.g. concurrent indexer threads),
+execute `set scheduler-locking on`.
+
 ### Using a debugger
 
 Cache files are deleted to avoid possible issues related to stale cache. `CQUERY_TRACEME=1` causes the cquery process to stop at the start of `main()`. You may attach to the process with:
@@ -26,12 +33,6 @@ Cache files are deleted to avoid possible issues related to stale cache. `CQUERY
 
 Add `--debug` option to the cquery command line, which disabled libclang crash recovery. In case of libclang or indexer callback issues, you will not see `libclang: crash detected` in the log file but get a process crash. And if you attach a debugger before it crashes, you can get the stack trace.
 
-### Poor man's breakpoint
-
-Insert `volatile static int z=0;while(!z);` in a source file and cquery will stop there. Attach the cquery process with `gdb -p $(pgrep -fn cquery)`. Set some breakpoints, use `print` commands, and execute `p z=1` for continuing. 
-
-When setting breakpoints, if several threads may stop on the same breakpoint (e.g. concurrent indexer threads),
-execute `set scheduler-locking on`.
 
 # Build/Test cycle
 
