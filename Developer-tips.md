@@ -11,7 +11,11 @@ If you use LanguageClient-neovim and your `cacheDirectory` is `/tmp/cquery/`:
 nn ,al :LanguageClientStart<cr>
 ```
 
-`rm -r /tmp/cquery && CQUERY_TRACEME=1 nvim a.cc +'normal ,al'`
+```zsh
+rm -r /tmp/cquery && CQUERY_TRACEME=1 nvim a.cc +'normal ,al'
+```
+
+### Using a debugger
 
 Cache files are deleted to avoid possible issues related to stale cache. `CQUERY_TRACEME=1` causes the cquery process to stop at the start of `main()`. You may attach to the process with:
 
