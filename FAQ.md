@@ -28,8 +28,9 @@ If you want the cquery binary at a specific location use a symlink - do not move
 
 `textDocument/definition` can be used in many places. Some are current implementation details and may subject to change.
 
-* <code>void <kbd>foo</kbd>();</code> Function definition and declaration jumps to each other
-* <code><kbd>A a;</kbd></code> Both the type and the variable jumps to the declaration/definition of `A`
+* <code>void <kbd>foo</kbd>() {}</code> Declaration jumps to the definition
+* <code>void <kbd>foo</kbd>();</code> Definition lists all declarations
+* <code><kbd>A a;</kbd></code> For variables of custom types, besides declarations of the variable, both the type and the variable jump to the declaration/definition of its type `A`
 * <code>a.<kbd>field</kbd></code> jumps to the member in the struct declaration
 * <code><kbd>#include &lt;map&gt;</kbd></code> jumps to the header
 * <code>std::string a =<kbd> "a";</kbd></code> takes you to the constructor. Many implicit constructors can also be jumped in this way.
