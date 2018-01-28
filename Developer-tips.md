@@ -1,6 +1,13 @@
 # Debugging
 
-- Use a `--variant=debug` build https://github.com/jacobdufault/cquery/wiki/Build
+Use a `--variant=debug` build https://github.com/jacobdufault/cquery/wiki/Build
+
+### Dump LSP requests/responses
+
+You can use sysdig on Linux:
+```zsh
+sudo sysdig -As999 --unbuffered -p '%evt.type %proc.name %evt.buffer' "proc.exe contains cquery and fd.type=pipe" | egrep -v '^Content|^$'
+```
 
 ### Stopping at the start to debug early issues
 
