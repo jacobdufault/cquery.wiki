@@ -1,8 +1,12 @@
-# Debugging
-
-Use a `--variant=debug` build https://github.com/jacobdufault/cquery/wiki/Build
+First of all, use a `--variant=debug` build https://github.com/jacobdufault/cquery/wiki/Build . It is compiled with `-O0 -g` while the default `--variant=release` is `-O3 -g`.
 
 ### Dump LSP requests/responses
+
+Pass the command line option `--log-stdin-stdout-to-stderr` to the cquery executable (`bin/cquery --language-server --log-file=/tmp/cq.log --log-stdin-stdout-to-stderr`). You can find stderr output in:
+
+* LanguageClient-neovim: `/tmp/LanguageServer.log` (default)
+* Emacs lsp-mode: `*lsp-cquery stderr*` buffer
+* VSCode: TODO
 
 You can use sysdig on Linux:
 ```zsh
