@@ -8,6 +8,8 @@ Pass the command line option `--log-stdin-stdout-to-stderr` to the cquery execut
 * Emacs lsp-mode: `*lsp-cquery stderr*` buffer
 * VSCode: TODO
 
+Another way in emacs, `M-:`: `(setq lsp-print-io t)`.
+
 You can use sysdig on Linux:
 ```zsh
 sudo sysdig -As999 --unbuffered -p '%evt.type %proc.name %evt.buffer' "proc.exe contains cquery and fd.type=pipe" | egrep -v '^Content|^$'
