@@ -1,8 +1,8 @@
 1. See [[Getting started]] to build the `bin/cquery` executable
-1. Install lsp-mode
-2. Load `cquery.el` and `(setq cquery-executable "/path/to/cquery/build/release/bin/cquery")`
+1. Install [lsp-mode](https://github.com/emacs-lsp/lsp-mode)
+2. Load <https://github.com/cquery-project/emacs-cquery/> `cquery.el` (`cquery` on Melpa) and `(setq cquery-executable "/path/to/cquery/build/release/bin/cquery")`
 3. Open a source file where either `.cquery` or `compile_commands.json` is in the project root (it may work without them, though not recommended)
-4. `M-x lsp-cquery-enable`. Don't invoke `M-x lsp-mode`. `lsp-cquery-enable` will turn on `lsp-mode`)
+4. `M-x lsp-cquery-enable`. Don't invoke `M-x lsp-mode`. `lsp-cquery-enable` will turn on `lsp-mode` for you
 
 ### `cquery.el`
 
