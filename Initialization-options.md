@@ -1,1 +1,1 @@
-cquery can be customized. For a list and description of all options, see [config.h](https://github.com/cquery-project/cquery/blob/master/src/config.h).
+cquery can be customized. For a list and description of all options, see [src/config.h](https://github.com/cquery-project/cquery/blob/master/src/config.h).
