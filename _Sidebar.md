@@ -13,4 +13,4 @@
 * Clang C++ API
   - [[Formatting]]
 * [[Design]]
-* [[Developer tips]]
+* [[Debugging]]
