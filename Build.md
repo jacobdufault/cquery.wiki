@@ -96,3 +96,28 @@ CXXFLAGS='-std=c++11 -fno-rtti -D_GLIBCXX_USE_CXX11_ABI=0 -g -O3' ./waf configur
 Set `LDFLAGS=-fuse-ld={gold,lld}` to use gold/lld which speeds up the linking time.
 
 `-D_GLIBCXX_USE_CXX11_ABI=0` is specified because otherwise you may get linker errors about undefined references to symbols that involve types in the `std::__cxx11` namespace or the tag `[abi:cxx11]`. If your system clang or bundled clang+llvm happens to use C++11 ABI, you should remove the option.
+
+## Clang from Nix Package Manager
+
+Nix provides the latest clang and llvm binary packages. It's another package manager you can install clang from, other than your distro.
+
+First, create a nix environment. This step is necessary because this will setup clang with appropriate link paths.
+
+```
+nix-shell -p llvm_5 -p clang_5
+```
+
+This will enter new shell, and then you need to
+
+```
+unset CXX
+```
+
+This is because nix always set `CXX` to `g++` and this can confuse Waf on which C++ compiler to use. Next, you are ready to configure and compile:
+
+```
+./waf configure --use-system-clang --clang-prefix=<clang path from nix package> --llvm-config= 
+./waf build
+```
+
+Notice the `llvm-config=` is necessary because llvm and clang paths are different in nix.
