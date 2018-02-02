@@ -13,8 +13,8 @@ $ git clone https://github.com/jacobdufault/cquery --single-branch --depth=1
 $ cd cquery
 # If syncing, only the following steps are needed.
 $ git submodule update --init
-$ ./waf configure
-$ ./waf build
+$ ./waf configure   # --variant=debug if you want to report issues.
+$ ./waf build       # --variant=debug . Yes, it is duplicated here
 ```
 
 The executable is at `build/release/bin/cquery`.
