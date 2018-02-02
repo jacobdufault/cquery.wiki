@@ -9,7 +9,7 @@ There are mainly four sets of command line options of `./waf configure`:
 
 ### Default (`--variant=release`)
 
-This should meet most users' need.
+This should meet most users' need. It adds `-O3` to `CXXFLAGS`.
 
 ```bash
 $ ./waf configure --prefix ~/.local/stow/cquery  # --prefix is optional, it specifies install directory
@@ -39,7 +39,11 @@ $ ./waf configure --variant=asan
 $ ./waf build --variant=asan  # -g -fsanitize=address,undefined, built build/asan/bin/cquery
 ```
 
-## System clang (`--llvm-config=xxx`)
+### Custom (`CXXFLAGS=... ./waf configure --variant=custom`)
+
+When `'release'` `'asan'` occur as substrings in the variant name, they will add extra CXXFLAGS. Specify `CXXFLAGS` and use a different variant name if you want to fully customize `CXXFLAGS`.
+
+## System clang (`--llvm-config=llvm-config`)
 
 Default build uses bundled clang+llvm from <https://releases.llvm.org/>. If you want to use system clang, or clang built from source, specify `--llvm-config`:
 
