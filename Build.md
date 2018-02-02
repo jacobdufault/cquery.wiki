@@ -131,7 +131,7 @@ unset CXX
 This is because nix always set `CXX` to `g++` and this can confuse Waf on which C++ compiler to use. Next, you are ready to configure and compile:
 
 ```
-./waf configure --use-system-clang --clang-prefix=<clang path from nix package> --llvm-config= 
+./waf configure --clang-prefix=<clang path from nix package> --llvm-config= 
 ./waf build
 ```
 
