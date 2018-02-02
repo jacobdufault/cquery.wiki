@@ -10,49 +10,50 @@ $ ./waf build    # -g -O3, built build/release/bin/cquery
 $ ./waf install  # optional, copies the executable to $PREFIX/bin/cquery
 ```
 
+The variant name can be arbitrarily specified. If `'release'` is a substring of the variant, optimization flags will be added.
+
 ### Debug (`--variant=debug`)
 
-Use this setting if you want to use gdb/lldb to debug cquery.
+**Please use this to report issues**
+
+Use this setting if you want to use gdb/lldb to debug cquery. Optimization flags are not enabled just because `'release'` is not a substring of the variant name.
 
 ```bash
 $ ./waf configure --variant=debug
 $ ./waf build --variant=debug  # -g -O0, built build/debug/bin/cquery
 ```
 
-GCC sometimes emits better debug information, pass `--check-cxx-compiler=g++` if you want to use `g++` instead of `clang++` to build cquery.
-
 ### Address sanitizer (`--variant=asan`)
 
-If you want to see if there is memory error or undefined behavior.
+If you want to see if there is memory error or undefined behavior. `--variant=asan-release` enables `-O` instead of `-O3`.
 
 ```bash
 $ ./waf configure --variant=asan
-$ ./waf build --variant=asan  # -g -O -fsanitize=address,undefined, built build/asan/bin/cquery
+$ ./waf build --variant=asan  # -g -fsanitize=address,undefined, built build/asan/bin/cquery
 ```
 
-## System clang instead of bundled `clang+llvm-*-*-*`
+## System clang (`--llvm-config=xxx`)
 
-Default build (`--variant=release`) uses bundled clang+llvm from <https://releases.llvm.org/>. If you have clang installed on your system and do not want to see `build/release/lib/clang+llvm-*-x86_64-*/` installed to your PREFIX:
+Default build uses bundled clang+llvm from <https://releases.llvm.org/>. If you want to use system clang, or clang built from source, specify `--llvm-config`:
 
 ```bash
-# If you have `llvm-config-3.9` in your $PATH
-# Specify `llvm-config` for /usr/bin/llvm-config
+# Specify `llvm-config-3.9` for /usr/bin/llvm-config-3.9
 ./waf configure --variant=system --llvm-config=llvm-config-3.9
+# Full path /usr/bin/llvm-config 
+./waf configure --variant=system --llvm-config=/usr/bin/llvm-config
 ```
 
-`--llvm-config` will override `--bundled-clang`
+`--llvm-config` overrides `--bundled-clang`.
 
-Other bundled versions:
+If you build clang+llvm from source:
+```zsh
+CXXFLAGS="-g -I$HOME/Dev/llvm/tools/clang/include" ./waf configure --variant=my-clang --llvm-config=$HOME/Dev/llvm/build/bin/llvm-config
+```
+
+Other bundled versions of clang+llvm:
 
 ```bash
-./waf configure --variant=clang5 --bundled-clang=5.0.1
-```
-
-5.0.0 is not recommended because a bug (bogus unterminated `#if` errors) was introduced before 5.0.0 and the fix https://reviews.llvm.org/D37700 is not included in the 5.0.0 release.
-
-If you build clang+llvm from source, you may use this command to link cquery with locally built clang+llvm:
-```zsh
-CXXFLAGS="-g -I$HOME/Dev/llvm/tools/clang/include" ./waf configure --variant=my-clang --use-system-clang --llvm-config=$HOME/Dev/llvm/build/bin/llvm-config
+./waf configure --variant=clang4 --bundled-clang=4.0.0
 ```
 
 ## Windows
