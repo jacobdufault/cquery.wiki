@@ -36,8 +36,11 @@ Default build (`--variant=release`) uses bundled clang+llvm from <https://releas
 
 ```bash
 # If you have `llvm-config-3.9` in your $PATH
-./waf configure --variant=system --use-system-clang --llvm-config=llvm-config-3.9
+# Specify `llvm-config` for /usr/bin/llvm-config
+./waf configure --variant=system --llvm-config=llvm-config-3.9
 ```
+
+`--llvm-config` will override `--bundled-clang`
 
 Other bundled versions:
 
