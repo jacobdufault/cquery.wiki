@@ -1,6 +1,6 @@
 ### Outline
 
-1. Build cquery (below)
+1. Build cquery / prebuilt binary (below)
 2. Setup your editor [[Editor configuration]]
 3. Project setup: generate `compile_commands.json` or `.cquery`
 
@@ -18,6 +18,8 @@ $ ./waf build       # --variant=debug . Yes, it is duplicated here
 ```
 
 The executable is at `build/release/bin/cquery`.
+
+There are also prebuilt binaries on <https://github.com/cquery-project/cquery/releases>. If you come across crashes, **please [[build with --variant=debug|Build]] and report issues with detailed stack trace**.
 
 ### Project setup
 
