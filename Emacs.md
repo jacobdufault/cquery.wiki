@@ -101,6 +101,10 @@ Check https://github.com/emacs-lsp/lsp-ui for a supplement of lsp-mode. It provi
 
 Install [company-lsp](https://github.com/tigersoldier/company-lsp) and add `company-lsp` to `company-backends`.
 
+```elisp
+(setq company-transformers nil company-lsp-async t company-lsp-cache-candidates nil)
+```
+
 ### Comments
 
 Refer to [[Initialization options]] to index comments. Use lsp-ui-doc.el from the lsp-ui package to render comments in a child frame when you hover on a symbol.
