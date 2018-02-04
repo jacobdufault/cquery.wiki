@@ -1,25 +1,24 @@
 1. See [[Getting started]] to build the `bin/cquery` executable
 1. Install [lsp-mode](https://github.com/emacs-lsp/lsp-mode)
-2. Load <https://github.com/cquery-project/emacs-cquery/> `cquery.el` (`cquery` on Melpa) and `(setq cquery-executable "/path/to/cquery/build/release/bin/cquery")`
+2. [Install cquery.el](#install-cqueryel) and [configure](#configure) it
 3. Open a source file where either `.cquery` or `compile_commands.json` is in the project root (it may work without them, though not recommended)
 4. `M-x lsp-cquery-enable`. Don't invoke `M-x lsp-mode`. `lsp-cquery-enable` will turn on `lsp-mode` for you
 
-### `cquery.el`
+### Install `cquery.el`
 
-Clone <https://github.com/cquery-project/emacs-cquery> and evaluate:
+* Called cquery on Melpa
+* Clone <https://github.com/cquery-project/emacs-cquery> and load `cquery.el`
+
+### Configure
 
 ```elisp
-;; The primitive way:
-(add-to-list 'load-path "/path/to/emacs-cquery")
-(require 'cquery)
-
-;; Or the use-package way:
-(use-package cquery
-  :load-path
-  "/path/to/emacs-cquery"
-  :config
-  ;; put your config here
-  (setq cquery-executable "/path/to/cquery_install_prefix/bin/cquery"))
+(setq cquery-executable "/path/to/cquery/build/release/bin/cquery")
+;; ;; Arch Linux aur/cquery-git aur/cquery
+;; (setq cquery-executable "/usr/bin/cquery")
+;; ;; Log file
+;; (setq cquery-extra-args '("--log-file=/tmp/cq.log"))
+;; ;; Initialization options
+;; (setq cquery-extra-init-params '())
 ```
 
 ### Checklist
@@ -35,15 +34,7 @@ Clone <https://github.com/cquery-project/emacs-cquery> and evaluate:
 Initialization options are written in S-exp. Use `t` for true, `:json-false` for false, `:json-null` for null.
 
 ```elisp
-(setq cquery-extra-init-params '(:index (:comments 2 :builtinTypes t) :cacheFormat "msgpack"))
-```
-
-### Command line arguments
-
-To add command line arguments to cquery, use `cquery-extra-args`:
-
-```elisp
-(setq cquery-extra-args '("--log-stdin-stdout-to-stderr" "--log-file=/tmp/cq.log"))
+(setq cquery-extra-init-params '(:index (:comments 2) :cacheFormat "msgpack"))
 ```
 
 ### Find definitions/references
