@@ -86,6 +86,26 @@ To use system clang:
 python waf configure --use-system-clang --clang-prefix "C:\Program Files\LLVM\"
 ```
 
+### MSYS2
+
+You can also build with Clang from [MSYS2](http://www.msys2.org/) on Windows. Start the _MSYS2 MinGW 64-bit_ shell and install Clang and Python 3:
+
+```
+pacman -S --needed --noconfirm mingw-w64-x86_64-clang python
+```
+
+Then you can build cquery using:
+
+```
+git submodule update --init
+cd third_party/loguru
+git checkout master
+cd -
+CXXFLAGS=-g /usr/bin/python waf configure build --llvm-config llvm-config
+```
+
+Overriding `CXXFLAGS` is currently needed to remove `-Werror`, since [loguru](https://github.com/emilk/loguru) emits a warning about missing signal handlers on Windows.
+
 ## Clang C++ API
 
 ```c++
