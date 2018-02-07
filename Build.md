@@ -18,6 +18,14 @@ This command lists the clone commands:
 awk -vRS='[' -F'\n' '$2{gsub("url = ","",$3); gsub("path = ","",$2); print "git clone "$3 $2}' .gitmodules
 ```
 
+## Build scripts and prebuilt binary
+
+There are build scripts or prebuilt binary for some platforms
+
+* Arch Linux: Source: `aur/cquery` `aur/cquery-git`, Binary: `archlinuxcn/cquery` `archlinuxcn/cquery-git`
+* FreeBSD: 
+* Mac OS X: [Homebrew Formula](https://github.com/twlz0ne/homebrew-cquery/blob/master/Formula/cquery.rb)
+
 ## Variants (debug/release/...)
 
 ### Default (`--variant=release`)
