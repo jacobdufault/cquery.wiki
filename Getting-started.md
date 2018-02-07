@@ -19,7 +19,9 @@ $ ./waf build       # --variant=debug . Yes, it is duplicated here
 
 The executable is at `build/release/bin/cquery`.
 
-There are also prebuilt binaries on <https://github.com/cquery-project/cquery/releases>. If you come across crashes, **please [[build with --variant=debug|Build]] and report issues with detailed stack trace**.
+There are also prebuilt binaries on <https://github.com/cquery-project/cquery/releases>. "Source code" tarballs do not include submodules and do not build by themselves.
+
+If you come across crashes, **please [[build with --variant=debug|Build]] and report issues with detailed stack trace**.
 
 ### Project setup
 
