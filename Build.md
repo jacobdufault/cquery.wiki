@@ -22,7 +22,7 @@ awk -vRS='[' -F'\n' '$2{gsub("url = ","",$3); gsub("path = ","",$2); print "git 
 
 There are build scripts or prebuilt binary for some platforms
 
-* Arch Linux: Source: `aur/cquery` `aur/cquery-git`, Binary: `archlinuxcn/cquery` `archlinuxcn/cquery-git`
+* Arch Linux: Source: [aur/cquery](https://aur.archlinux.org/packages/cquery/) [aur/cquery-git](https://aur.archlinux.org/packages/cquery-git/), Binary: `archlinuxcn/cquery` `archlinuxcn/cquery-git`
 * FreeBSD: 
 * Mac OS X: [Homebrew Formula](https://github.com/twlz0ne/homebrew-cquery/blob/master/Formula/cquery.rb)
 
