@@ -44,7 +44,7 @@ Cache files are deleted to avoid possible issues related to stale cache. `CQUERY
 
 ### libclang or indexer callback issues
 
-Add `--debug` option to the cquery command line, which disabled libclang crash recovery. In case of libclang or indexer callback issues, you will not see `libclang: crash detected` in the log file but get a process crash. And if you attach a debugger before it crashes, you can get the stack trace.
+`export LIBCLANG_DISABLE_CRASH_RECOVERY=1` disables libclang crash recovery. In case of libclang or indexer callback issues, you will not see `libclang: crash detected` in the log file but get a process crash. And if you attach a debugger before it crashes, you can get the stack trace.
 
 
 # Build/Test cycle
