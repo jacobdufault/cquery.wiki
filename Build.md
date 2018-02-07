@@ -5,6 +5,19 @@ There are mainly four sets of command line options of `./waf configure`:
 * `--bundled-clang=5.0.1`: bundled clang version
 * `--llvm-config=llvm-config`: overrides `--bundle-clang`. Use system clang. `--clang-prefix` is useful if the clang path is different from that of llvm libs (e.g. Nix)
 
+## Build [released versions](https://github.com/cquery-project/cquery/releases)
+
+If you want to build a released version, you need to clone Git submodules manually because GitHub Releases do not include source code of submodules. For each module in `.gitmodules`:
+
+```zsh
+git clone https://github.com/miloyip/rapidjson third_party/rapidjson
+```
+
+This command lists the clone commands:
+```zsh
+awk -vRS='[' -F'\n' '$2{gsub("url = ","",$3); gsub("path = ","",$2); print "git clone "$3 $2}' .gitmodules
+```
+
 ## Variants (debug/release/...)
 
 ### Default (`--variant=release`)
