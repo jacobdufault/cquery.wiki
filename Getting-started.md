@@ -9,12 +9,12 @@
 Detailed instructions at [[Build]].
 
 ```bash
-$ git clone https://github.com/jacobdufault/cquery --single-branch --depth=1
-$ cd cquery
-# If syncing, only the following steps are needed.
-$ git submodule update --init
-$ ./waf configure build # --variant=debug if you want to report issues.
+1 $ git clone https://github.com/jacobdufault/cquery --single-branch --depth=1
+2 $ cd cquery
+3 $ git submodule update --init && ./waf configure build # --variant=debug if you want to report issues.
 ```
+
+If syncing, only `3` needs to be rerun.
 
 The executable is at `build/release/bin/cquery`.
 
