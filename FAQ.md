@@ -35,6 +35,7 @@ If you want the cquery binary at a specific location use a symlink - do not move
 * <code><kbd>#include &lt;map&gt;</kbd></code> jumps to the header
 * <code>std::string a =<kbd> "a";</kbd></code> takes you to the constructor. Many implicit constructors can also be jumped in this way.
 * <code>a <kbd>==</kbd> b</code> `operator==` for user defined operators
+* <code>// ns::<kbd>foo</kbd></code> in comments, it recognizes the identifier around the cursor, approximately finds the best matching symbol and jumps to it; on `ns`, it jumps to the namespace
 
 ### References
 
