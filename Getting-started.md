@@ -46,6 +46,7 @@ clang++
 -I/work/cquery/third_party
 ```
 
-### Misc
+### Prebuilt packages
 
-Arch Linux users may use [aur/cquery-git](https://aur.archlinux.org/packages/cquery-git) or prebuilt binary [archlinuxcn/cquery-git](https://github.com/archlinuxcn/repo/tree/master/cquery-git)
+* Arch Linux: [aur/cquery-git](https://aur.archlinux.org/packages/cquery-git) or prebuilt binary [archlinuxcn/cquery-git](https://github.com/archlinuxcn/repo/tree/master/cquery-git)
+* FreeBSD: https://www.freshports.org/devel/cquery
