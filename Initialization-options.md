@@ -2,6 +2,6 @@ cquery can be customized. For a list and description of all options, see [src/co
 
 You can also pass options through the cquery command line option `--init`:
 
-* shell: `--init='{"enableComments": 2}'` . Single quotes are used to escape words in shell.
+* cquery command line: `--init='{"enableComments": 2}'` . Single quotes are used to escape words in bash/zsh.
 * VSCode: `"cquery.launch.args": ["--init={\"enableComments\": 2}"],`
-* Emacs: `(setq cquery-extra-init-params '(:enableComments 2 :cacheFormat "msgpack"))`
+* Emacs: `(setq cquery-extra-init-params '(:enableComments 2 :cacheFormat "msgpack"))` `(setq cquery-extra-init-params '(:extraClangArguments ("--driver-mode=cl"))`
