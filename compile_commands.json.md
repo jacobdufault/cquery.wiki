@@ -50,6 +50,8 @@ You may use the initialization option `"compilationDatabaseCommand"` to provide 
 (setq cquery-extra-init-params '(:compilationDatabaseCommand "mycompdb"))
 ```
 
+Suppose the project is at `/tmp/c`, `mycompdb /tmp/c` will be executed with stdin=initializationOptions and the stdout should be a JSON compilation database.
+
 You may use this shell script as a starting point:
 ```zsh
 #!/bin/zsh
@@ -59,6 +61,24 @@ cat <<e
 [ { "arguments": [ "c++", "a.o", "a.cc" ],
     "directory": "/tmp/c", "file": "a.cc" } ]
 e
+```
+
+An example to scrub Intel C++ Compiler options:
+```zsh
+#!/usr/bin/env python3
+import json
+import os
+import sys
+with open(os.path.join(sys.argv[1], 'compile_commands.json')) as f:
+    db = json.load(f)
+    for entry in db:
+        args = entry['arguments']
+        try:
+            # Intel C++ Compiler option that is unknown to clang
+            args.remove('-xHost')
+        except ValueError:
+            pass
+    json.dump(db, sys.stdout)
 ```
 
 ## Examples
