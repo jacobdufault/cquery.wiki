@@ -1,4 +1,3 @@
-
 [Guillaume Papin(@Scarcasm)](https://github.com/sarcasm) has [a thorough article about compilation databases](https://sarcasm.github.io/notes/dev/compilation-database.html).
 
 ### [CMake](https://cmake.org/)
@@ -36,6 +35,30 @@ def configure(conf):
 ```
 ./waf configure build
 ln -s build/compile_commands.json
+```
+
+### stdout of an external command
+
+You may use the initialization option `"compilationDatabaseCommand"` to provide the JSON compilation database. cquery will read its stdout rather than read `compile_commands.json`. This may be useful when cquery cannot parse the `compile_commands.json` correctly (e.g. MSVC cl.exe, Intel C++ Compiler options)
+
+```sh
+# extra command line option
+'--init={"compilationDatabaseCommand":"mycompdb"}'
+```
+
+```elisp
+(setq cquery-extra-init-params '(:compilationDatabaseCommand "mycompdb"))
+```
+
+You may use this shell script as a starting point:
+```zsh
+#!/bin/zsh
+# mycompdb /tmp/c
+cat >> /tmp/initialization-options
+cat <<e
+[ { "arguments": [ "c++", "a.o", "a.cc" ],
+    "directory": "/tmp/c", "file": "a.cc" } ]
+e
 ```
 
 ## Examples
