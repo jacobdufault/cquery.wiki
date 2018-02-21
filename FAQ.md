@@ -31,10 +31,12 @@ If you want the cquery binary at a specific location use a symlink - do not move
 * <code>void <kbd>foo</kbd>();</code> A declaration jumps to the definition
 * <code>void <kbd>foo</kbd>() {}</code> The definition lists all declarations
 * <code><kbd>A a;</kbd></code> For variables of custom types, besides declarations of the variable, both the type and the variable jump to the declaration/definition of its type `A`
+* <code>class <kbd>C</kbd> {</code> jumps to declarations (and constructors/destructors)
 * <code>a.<kbd>field</kbd></code> jumps to the member in the struct declaration
 * <code><kbd>#include &lt;map&gt;</kbd></code> jumps to the header
 * <code>std::string a =<kbd> "a";</kbd></code> takes you to the constructor. Many implicit constructors can also be jumped in this way.
 * <code>a <kbd>==</kbd> b</code> `operator==` for user defined operators
+* <code>namespace <kbd>ns</kbd> {</code> find original or extension namespaces
 * <code>// ns::<kbd>foo</kbd></code> in comments, it recognizes the identifier around the cursor, approximately finds the best matching symbol and jumps to it; on `ns`, it jumps to the namespace
 
 ### References
