@@ -104,7 +104,7 @@ python waf build
 
 To use system clang:
 ``` batch
-python waf configure --use-system-clang --clang-prefix "C:\Program Files\LLVM\"
+python waf configure --clang-prefix "C:\Program Files\LLVM\"
 ```
 
 ### MSYS2
