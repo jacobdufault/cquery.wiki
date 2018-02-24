@@ -3,6 +3,7 @@
 There are at least three sets of implicit include paths. They take effect without your `-I` option in `.cquery` or `compile_commands.json`
 
 ```c++
+// a.cc
 // system C header, usually in /usr/include
 #include <stdio.h>
 // system C++ header. The location varies among distributions, e.g. /usr/include/c++/{6,7.2.1}
@@ -10,6 +11,8 @@ There are at least three sets of implicit include paths. They take effect withou
 // In Clang resource directory
 #include <stddef.h>
 ```
+
+Put `a.cc` in some directory with `echo clang++ > .cquery`. Open the file, you should be able to jump to `stdio.h` `new` `stddef.h` when you trigger `textDocument/definition` on the include lines.
 
 system C/C++ headers can be detected reliably. For Clang resource directory, there is logic in `wscript` to detect it when you run `./waf configure [OPTIONS]`
 
