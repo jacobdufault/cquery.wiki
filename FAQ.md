@@ -1,4 +1,4 @@
-### Some C++ STL things are not recognized
+### Some C/C++ headers are not recognized
 
 There are at least three sets of implicit include paths. They take effect without your `-I` option in `.cquery` or `compile_commands.json`
 
@@ -13,6 +13,8 @@ There are at least three sets of implicit include paths. They take effect withou
 ```
 
 Put `a.cc` in some directory with `echo clang++ > .cquery`. Open the file, you should be able to jump to `stdio.h` `new` `stddef.h` when you trigger `textDocument/definition` on the include lines.
+
+If `cacheDirectory` is `/tmp/cquery` (Emacs: `.cquery_cached_index`), and the source file is `/tmp/c/a.cc`, `jq . < /tmp/cquery/@tmp@c/a.cc.json` to see if `-resource-dir` is correct, e.g. `"-resource-dir=/home/ray/Dev/Util/cquery/build/debug/lib/clang+llvm-5.0.1-x86_64-linux-gnu-ubuntu-14.04/lib/clang/5.0.1"`
 
 system C/C++ headers can be detected reliably. For Clang resource directory, there is logic in `wscript` to detect it when you run `./waf configure [OPTIONS]`
 
