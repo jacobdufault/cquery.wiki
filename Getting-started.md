@@ -32,12 +32,14 @@ Remember to copy/symlink it to the project root.
 
 Another way is to create a file named `.cquery` located in the project root. cquery recursively finds source files and indexes them. `.cquery` can also exist in subdirectories which will affect the options in its subtree. *Notice* The hierarchical `.cquery` does not work in emacs-cquery because it uses `.cquery` to locate the project root.
 
-cquery will select the compiler driver `clang/clang++` according to the extension name. `-std=gnu11` or `-std=gnu++14` will be added if no `-std=` is specified.
+If `%clang` is used, it expands to `clang/clang++` according to the extension name. Prefix options with `%c ` or `%cpp ` to make it specific to C or C++.
 
 Example `.cquery`:
 
 ```
-clang++
+%clang
+%c -std=gnu11
+%cpp -std=gnu++14
 
 # Includes
 -I/work/cquery/third_party
