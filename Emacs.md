@@ -1,7 +1,7 @@
 1. See [[Getting started]] to build the `bin/cquery` executable
 1. Install [lsp-mode](https://github.com/emacs-lsp/lsp-mode)
 2. [Install cquery.el](#install-cqueryel) and [configure](#configure) it
-3. Open a source file where either `.cquery` or `compile_commands.json` is in the project root (it may work without them, though not recommended)
+3. Open a source file where either [[.cquery|Getting-started#cquery]] or [[compile_commands.json]] is in the project root (it may work without them, though not recommended)
 4. `M-x lsp-cquery-enable`. Don't invoke `M-x lsp-mode`. `lsp-cquery-enable` will turn on `lsp-mode` for you
 
 ### Install `cquery.el`
@@ -20,6 +20,8 @@
 ;; ;; Initialization options
 ;; (setq cquery-extra-init-params '())
 ```
+
+projectile is used to locate the project root of a source file, and the project root is used to associate files with lsp-mode workspaces. If your project has subprojects, `(projectile-project-root)` may think files in the subproject belong to the child workspace, which is not desired. `(setq cquery-project-roots '("~/my-root-project" ))` to override projectile roots.
 
 ### Checklist
 
