@@ -126,6 +126,8 @@ See https://github.com/cquery-project/cquery/pull/391#issuecomment-362872732 for
 (setq cquery-extra-init-params '(:completion (:detailedLabel t)))
 ```
 
+![company-lsp + company-quickhelp](https://ptpb.pw/AC6J.jpg)
+
 ### Semantic highlighting
 
 To enable semantic highlighting:
