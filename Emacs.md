@@ -93,27 +93,6 @@ Check https://github.com/emacs-lsp/lsp-ui for a supplement of lsp-mode. It provi
 
 Check out [MaskRay's config](https://github.com/MaskRay/Config/blob/master/home/.emacs.d/private/%2Bmy/my-code/packages.el) for some (ab)use, e.g. a hydra for next/prev arbitrary/read/write reference. The `"role"` is highly experimental, and you need a trunk libclang (>= 7.0.0) for the role feature.
 
-```elisp
-    (defhydra hydra/ref (spacemacs-lsp-mode-map "l")
-      "reference"
-      ("d" lsp-ui-peek-find-definitions "next" :bind nil)
-      ("n" lsp-ui-find-next-reference "next")
-      ("p" lsp-ui-find-prev-reference "prev")
-      ("R" (lsp-ui-find-prev-reference
-            (lambda (x)
-              (/= (logand (ht-get x "role") 8) 0))) "prev read" :bind nil)
-      ("r" (lsp-ui-find-next-reference
-            (lambda (x)
-              (/= (logand (ht-get x "role") 8) 0))) "next read" :bind nil)
-      ("W" (lsp-ui-find-prev-reference
-            (lambda (x)
-              (/= (logand (ht-get x "role") 16) 0))) "prev write")
-      ("w" (lsp-ui-find-next-reference
-            (lambda (x)
-              (/= (logand (ht-get x "role") 16) 0))) "next write")
-      )
-```
-
 ### Completion
 
 Install [company-lsp](https://github.com/tigersoldier/company-lsp) and add `company-lsp` to `company-backends`.
@@ -132,26 +111,25 @@ To enable semantic highlighting:
 
 ```elisp
 (setq cquery-sem-highlight-method 'overlay)
-(setq cquery-sem-highlight-method 'font-lock)
+;; alternatively, (setq cquery-sem-highlight-method 'font-lock)
 ```
 
-Different variables/functions/types will be assigned different faces, while uses of the same variable/function/type share the same face. You need to customize the 5 face sets:
 ```elisp
-cquery-sem-free-func-faces
-cquery-sem-member-func-faces
-cquery-sem-free-var-faces
-cquery-sem-member-var-faces
-cquery-sem-type-faces
-```
-
-because by default there is only one face for each face set.
-
-Using [the noverlay branch of Emacs](https://github.com/emacs-mirror/emacs/commits/feature/noverlay) may improve the performance of overlays.
-
-If you do not want to customize faces, you may use the default rainbow semantic highlighting (experimental).
-```elisp
+;; For rainbow semantic highlighting
 (cquery-use-default-rainbow-sem-highlight)
 ```
+
+Different variables/functions/types will be assigned different faces, while uses of the same variable/function/type share the same face. The colors can be customized:
+```elisp
+cquery-sem-function-colors
+cquery-sem-macro-colors
+;; ...
+cquery-sem-member-face  ;; defaults to t :slant italic
+```
+
+by default only one face is used for each symbol kind (type/function/variable/member function)
+
+Using [the noverlay branch of Emacs](https://github.com/emacs-mirror/emacs/commits/feature/noverlay) may improve the performance of overlays.
 
 ![](https://ptpb.pw/qAWN.jpg)
 
