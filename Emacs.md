@@ -164,3 +164,5 @@ For out-of-band changes to the files in the workspace that are not made in the L
 
 * [PR to add +tools/cquery to spacemacs](https://github.com/syl20bnr/spacemacs/issues/10134)
 * A proposal to integrate cquery and lsp-mode into spacemacs: https://github.com/syl20bnr/spacemacs/issues/10134
+* Discussion of symbol hierarchies (member hierarchy, inheritance hierarchy, call hierarchy) https://github.com/emacs-lsp/lsp-ui/issues/73
+* Performance of lsp-ui-flycheck https://github.com/emacs-lsp/lsp-ui/issues/45
