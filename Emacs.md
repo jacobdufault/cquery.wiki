@@ -50,6 +50,9 @@ Use `t` for true, `:json-false` for false, `:json-null` for null.
 
 `xref-find-definitions` (default: `M-.`) should work out-of-box. If not, check if `M-: xref-backend-functions` is `(lsp--xref-backend)`, which should be set by lsp-mode when you execute `(lsp-cquery-enable)`.
 
+There is heuristic to make `textDocument/definition` work in comments and macro replacement-list, which does something similar to rtags-find-symbol-at-point
+![](https://camo.githubusercontent.com/314cc7c618184b53fff990daf4f334993ceb42b5/68747470733a2f2f707470622e70772f333479352e676966)
+
 `xref-find-references` (default: `M-?`) will give a prompt. To inhibit the prompt, add `xref-find-references` to `xref-prompt-for-identifier`. (See https://debbugs.gnu.org/cgi/bugreport.cgi?bug=29619 for changing the default behavior.)
 
 There are Helm/Ivy alternatives for `xref-find-{definitions,references,apropos}`
