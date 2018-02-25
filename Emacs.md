@@ -72,7 +72,7 @@ Check https://github.com/emacs-lsp/lsp-ui for a supplement of lsp-mode. It provi
 
 The identifier (or user-defined operator) at point is highlighted with its other references. If you build trunk libclang, the references will be differentiated for different usage: read/write.
 
-![textDocument/documentHighlight](https://ptpb.pw/m7Qc.jpg)
+![textDocument/documentHighlight](https://ptpb.pw/lQ3K.jpg)
 
 ### Document/workspace symbol search
 
@@ -94,9 +94,8 @@ Aside from definitions/references/workspace symbol, cquery provides some LSP ext
 ;; Alternatively, use lsp-ui-peek interface
 (lsp-ui-peek-find-custom 'base "$cquery/base")
 (lsp-ui-peek-find-custom 'callers "$cquery/callers")
-(lsp-ui-peek-find-custom 'random "$cquery/random")
+(lsp-ui-peek-find-custom 'random "$cquery/random") ;; jump to a random declaration
 ```
-
 
 ![](https://camo.githubusercontent.com/fe1e12f9be72c2295d732d6265b42bde0d121ee8/68747470733a2f2f707470622e70772f5a6275462e6a7067)
 
