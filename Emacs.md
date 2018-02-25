@@ -97,6 +97,9 @@ Aside from definitions/references/workspace symbol, cquery provides some LSP ext
 (lsp-ui-peek-find-custom 'random "$cquery/random") ;; jump to a random declaration
 ```
 
+### Documentation (comments)
+
+lsp-ui-doc.el renders comments in a child frame (Emacs >= 26) or inline (< 26).
 ![](https://camo.githubusercontent.com/fe1e12f9be72c2295d732d6265b42bde0d121ee8/68747470733a2f2f707470622e70772f5a6275462e6a7067)
 
 ```elisp
@@ -108,15 +111,16 @@ Check out [MaskRay's config](https://github.com/MaskRay/Config/blob/master/home/
 
 ### Completion
 
-Install [company-lsp](https://github.com/tigersoldier/company-lsp) and add `company-lsp` to `company-backends`.
+Install [company-lsp](https://github.com/tigersoldier/company-lsp) and add `company-lsp` to `company-backends`. Consider disabling client-side cache and sorting because the server does a better job.
 
 ```elisp
 (setq company-transformers nil company-lsp-async t company-lsp-cache-candidates nil)
 ```
 
-### Comments
-
-Refer to [[Initialization options]] to index comments. Use lsp-ui-doc.el from the lsp-ui package to render comments in a child frame when you hover on a symbol.
+See https://github.com/cquery-project/cquery/pull/391#issuecomment-362872732 for an alternative view (contextual parent as detail, signature as label)
+```elisp
+(setq cquery-extra-init-params '(:completion (:detailedLabel t)))
+```
 
 ### Semantic highlighting
 
@@ -125,9 +129,7 @@ To enable semantic highlighting:
 ```elisp
 (setq cquery-sem-highlight-method 'overlay)
 ;; alternatively, (setq cquery-sem-highlight-method 'font-lock)
-```
 
-```elisp
 ;; For rainbow semantic highlighting
 (cquery-use-default-rainbow-sem-highlight)
 ```
@@ -151,6 +153,5 @@ Using [the noverlay branch of Emacs](https://github.com/emacs-mirror/emacs/commi
 For out-of-band changes to the files in the workspace that are not made in the LSP client (e.g. git pull), call
 `(cquery-freshen-index)` to rebuild indexes for every file or `(cquery-freshen-index (list "^/tmp/c/"))` to rebuild indexes for files matched by a regex whitelist.
 
-* [PR to add +tools/lsp to spacemacs](https://github.com/syl20bnr/spacemacs/pull/10211)
 * [PR to add +tools/cquery to spacemacs](https://github.com/syl20bnr/spacemacs/issues/10134)
 * A proposal to integrate cquery and lsp-mode into spacemacs: https://github.com/syl20bnr/spacemacs/issues/10134
