@@ -131,6 +131,10 @@ See https://github.com/cquery-project/cquery/pull/391#issuecomment-362872732 for
 
 ![company-lsp + company-quickhelp](https://ptpb.pw/AC6J.jpg)
 
+### lsp-ui-flycheck
+
+![](https://ptpb.pw/5KIc.jpg)
+
 ### Semantic highlighting
 
 To enable semantic highlighting:
