@@ -74,10 +74,11 @@ Aside from definitions/references/workspace symbol, cquery provides some LSP ext
 (cquery-xref-find-custom "$cquery/derived")
 (cquery-xref-find-custom "$cquery/vars")
 
+
 ;; Alternatively, use lsp-ui-peek interface
 (lsp-ui-peek-find-custom 'base "$cquery/base")
 (lsp-ui-peek-find-custom 'callers "$cquery/callers")
-
+(lsp-ui-peek-find-custom 'random "$cquery/random")
 ```
 
 Check https://github.com/emacs-lsp/lsp-ui for a supplement of lsp-mode. It provides some higher level UI features.
@@ -86,6 +87,29 @@ Check https://github.com/emacs-lsp/lsp-ui for a supplement of lsp-mode. It provi
 ```elisp
     (setq lsp-ui-doc-include-signature nil)  ; don't include type signature in the child frame
     (setq lsp-ui-sideline-show-symbol nil)  ; don't show symbol on the right of info
+```
+
+Check out [MaskRay's config](https://github.com/MaskRay/Config/blob/master/home/.emacs.d/private/%2Bmy/my-code/packages.el) for some (ab)use, e.g. a hydra for next/prev arbitrary/read/write reference. The `"role"` is highly experimental, and you need a trunk libclang (>= 7.0.0) for the role feature.
+
+```elisp
+    (defhydra hydra/ref (spacemacs-lsp-mode-map "l")
+      "reference"
+      ("d" lsp-ui-peek-find-definitions "next" :bind nil)
+      ("n" lsp-ui-find-next-reference "next")
+      ("p" lsp-ui-find-prev-reference "prev")
+      ("R" (lsp-ui-find-prev-reference
+            (lambda (x)
+              (/= (logand (ht-get x "role") 8) 0))) "prev read" :bind nil)
+      ("r" (lsp-ui-find-next-reference
+            (lambda (x)
+              (/= (logand (ht-get x "role") 8) 0))) "next read" :bind nil)
+      ("W" (lsp-ui-find-prev-reference
+            (lambda (x)
+              (/= (logand (ht-get x "role") 16) 0))) "prev write")
+      ("w" (lsp-ui-find-next-reference
+            (lambda (x)
+              (/= (logand (ht-get x "role") 16) 0))) "next write")
+      )
 ```
 
 ### Completion
