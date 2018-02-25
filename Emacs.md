@@ -48,35 +48,39 @@ Use `t` for true, `:json-false` for false, `:json-null` for null.
 
 ### Find definitions/references
 
-`xref-find-definitions` (default: `M-.`) should work without other tuning. If not, check if `M-: xref-backend-functions` is `(lsp--xref-backend)`, which should be set by lsp-mode when you execute `(lsp-cquery-enable)`.
+`xref-find-definitions` (default: `M-.`) should work out-of-box. If not, check if `M-: xref-backend-functions` is `(lsp--xref-backend)`, which should be set by lsp-mode when you execute `(lsp-cquery-enable)`.
 
-`xref-find-references` (default: `M-?`) will give a prompt. To inhibit the prompt, add `xref-find-references` to `xref-prompt-for-identifier`. (See https://debbugs.gnu.org/cgi/bugreport.cgi?bug=29619 for changing the default behavior. If you feel the same pain, please report what you feel on this bug.)
+`xref-find-references` (default: `M-?`) will give a prompt. To inhibit the prompt, add `xref-find-references` to `xref-prompt-for-identifier`. (See https://debbugs.gnu.org/cgi/bugreport.cgi?bug=29619 for changing the default behavior.)
 
-There are Helm/Ivy alternatives:
+There are Helm/Ivy alternatives for `xref-find-{definitions,references,apropos}`
 
-* [helm-xref](https://github.com/brotzeit/helm-xref) `xref-find-{definitions,references,apropos}`
+* [helm-xref](https://github.com/brotzeit/helm-xref)
 * [ivy-xref](https://github.com/alexmurray/ivy-xref)
 
-Alternatively, use `lsp-ui-peek-find-{definitions,references}` provided by [lsp-ui-peek.el](https://github.com/emacs-lsp/lsp-ui/blob/master/lsp-ui-peek.el). An additional benefit is you get a window local jump list dedicated to cross references:
+Check https://github.com/emacs-lsp/lsp-ui for a supplement of lsp-mode. It provides some higher level UI features.
+
+`lsp-ui-peek-find-{definitions,references}` from [lsp-ui-peek.el](https://github.com/emacs-lsp/lsp-ui/blob/master/lsp-ui-peek.el) provide peek views. An additional benefit is you get a window local jump list dedicated to cross references which I bind to <kbd>C-p</kbd> and <kbd>C-t</kbd>
 
 ```elisp
-(lsp-ui-peek-jump-backward)
-(lsp-ui-peek-jump-forward)
+  (define-key evil-normal-state-map (kbd "C-p") 'lsp-ui-peek-jump-forward)
+  (define-key evil-normal-state-map (kbd "C-t") 'lsp-ui-peek-jump-backward)
 ```
 
-![xref-find-references](https://ptpb.pw/bt5L.jpg)
+![lsp-ui-peek-find-references](https://ptpb.pw/KUYz.jpg)
 
 ### Symbol highlight
+
+The identifier (or user-defined operator) at point is highlighted with its other references. If you build trunk libclang, the references will be differentiated for different usage: read/write.
 
 ![textDocument/documentHighlight](https://ptpb.pw/m7Qc.jpg)
 
 ### Document/workspace symbol search
 
-Use [lsp-imenu.el](https://github.com/emacs-lsp/lsp-mode/blob/master/lsp-imenu.el) for `textDocument/documentSymbol` (symbol search in the current document). Alternativel,y use [lsp-ui-imenu.el](https://github.com/emacs-lsp/lsp-ui/blob/master/lsp-ui-imenu.el).
+Use [lsp-imenu.el](https://github.com/emacs-lsp/lsp-mode/blob/master/lsp-imenu.el) for `textDocument/documentSymbol` (outline). [lsp-ui-imenu.el](https://github.com/emacs-lsp/lsp-ui/blob/master/lsp-ui-imenu.el) provides a sidebar.
 
 `xref-find-apropos` (default: `C-M-.`) invokes `workspace/symbol` to fuzzy-find symbols in the project. However, the function tries to be smart and splits the pattern and `regexp-quote` them for you, which actually gets in the way. Consider using `lsp-ui{,-peek}-workspace-symbol` in the lsp-ui package.
 
-For a symbol named `Name::FooBar`, all of `FooBar` `foo bar` `nafoba` find them, just with different priorities.
+For a symbol named `Name::FooBar`, all of `FooBar`, `foo bar`, `nafoba` find them, but with different priorities.
 
 ### cquery cross-reference extension
 
@@ -87,14 +91,13 @@ Aside from definitions/references/workspace symbol, cquery provides some LSP ext
 (cquery-xref-find-custom "$cquery/derived")
 (cquery-xref-find-custom "$cquery/vars")
 
-
 ;; Alternatively, use lsp-ui-peek interface
 (lsp-ui-peek-find-custom 'base "$cquery/base")
 (lsp-ui-peek-find-custom 'callers "$cquery/callers")
 (lsp-ui-peek-find-custom 'random "$cquery/random")
 ```
 
-Check https://github.com/emacs-lsp/lsp-ui for a supplement of lsp-mode. It provides some higher level UI features.
+
 ![](https://camo.githubusercontent.com/fe1e12f9be72c2295d732d6265b42bde0d121ee8/68747470733a2f2f707470622e70772f5a6275462e6a7067)
 
 ```elisp
