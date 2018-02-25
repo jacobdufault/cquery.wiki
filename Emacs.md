@@ -68,15 +68,19 @@ Check https://github.com/emacs-lsp/lsp-ui for a supplement of lsp-mode. It provi
 
 ![lsp-ui-peek-find-references](https://ptpb.pw/KUYz.jpg)
 
+![references + hydra](https://ptpb.pw/fhWh.jpg)
+
 ### Symbol highlight
 
 The identifier (or user-defined operator) at point is highlighted with its other references. If you build trunk libclang, the references will be differentiated for different usage: read/write.
 
 ![textDocument/documentHighlight](https://ptpb.pw/lQ3K.jpg)
 
-### Document/workspace symbol search
+### imenu/workspace symbol search
 
 Use [lsp-imenu.el](https://github.com/emacs-lsp/lsp-mode/blob/master/lsp-imenu.el) for `textDocument/documentSymbol` (outline). [lsp-ui-imenu.el](https://github.com/emacs-lsp/lsp-ui/blob/master/lsp-ui-imenu.el) provides a sidebar.
+
+![lsp-imenu + hydra](https://ptpb.pw/XWw7.jpg)
 
 `xref-find-apropos` (default: `C-M-.`) invokes `workspace/symbol` to fuzzy-find symbols in the project. However, the function tries to be smart and splits the pattern and `regexp-quote` them for you, which actually gets in the way. Consider using `lsp-ui{,-peek}-workspace-symbol` in the lsp-ui package.
 
