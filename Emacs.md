@@ -4,39 +4,46 @@
 3. Open a source file where either [[.cquery|Getting-started#cquery]] or [[compile_commands.json]] is in the project root (it may work without them, though not recommended)
 4. `M-x lsp-cquery-enable`. Don't invoke `M-x lsp-mode`. `lsp-cquery-enable` will turn on `lsp-mode` for you
 
-### Install `cquery.el`
+### Install [emacs-cquery](https://github.com/cquery-project/emacs-cquery)
 
-* Called cquery on Melpa
-* Clone <https://github.com/cquery-project/emacs-cquery> and load `cquery.el`
+https://melpa.org/#/cquery
 
 ### Configure
+
+The only required configuration is `cquery-executable`. Others have good defaults.
+
+`xref-find-definitions` (default: `M-.`) / highlighting of the symbol at point / type signature in echo area should work out-of-box. Read on for customization and more features.
 
 ```elisp
 (setq cquery-executable "/path/to/cquery/build/release/bin/cquery")
 ;; ;; Arch Linux aur/cquery-git aur/cquery
 ;; (setq cquery-executable "/usr/bin/cquery")
+
 ;; ;; Log file
 ;; (setq cquery-extra-args '("--log-file=/tmp/cq.log"))
+;; ;; Cache directory, both relative and absolute paths are supported
+;; (setq cquery-cache-dir ".cquery_cached_index")
 ;; ;; Initialization options
 ;; (setq cquery-extra-init-params '())
 ```
 
 projectile is used to locate the project root of a source file, and the project root is used to associate files with lsp-mode workspaces. If your project has subprojects, `(projectile-project-root)` may think files in the subproject belong to the child workspace, which is not desired. `(setq cquery-project-roots '("~/my-root-project" ))` to override projectile roots.
 
-### Checklist
+### Diagnostics
 
 * `M-x lsp-capabilities` LSP workspace is initialized correctly
 * `M-: xref-backend-functions` is `(lsp--xref-backend)` for cross references
 * `M-: completion-at-point-functions` is `(lsp-completion-at-point)` for completion
 
-`xref-find-definitions` (default: `M-.`) / highlighting of the symbol at point / type signature in echo area should work out-of-box. Read on for customization and more features.
+The buffer `*lsp-cquery stderr*` and `--log-file=/tmp/cq.log` contain logs.
 
 ## [[Initialization options]]
 
-Initialization options are written in S-exp. Use `t` for true, `:json-false` for false, `:json-null` for null.
+Initialization options are defined in [config.h](https://github.com/cquery-project/cquery/blob/master/src/config.h), but you need to customize them in S-exp.
+Use `t` for true, `:json-false` for false, `:json-null` for null.
 
 ```elisp
-(setq cquery-extra-init-params '(:index (:comments 2) :cacheFormat "msgpack"))
+(setq cquery-extra-init-params '(:index (:comments 2) :cacheFormat "msgpack" :completion (:detailedLabel t)))
 ```
 
 ### Find definitions/references
@@ -58,6 +65,10 @@ Alternatively, use `lsp-ui-peek-find-{definitions,references}` provided by [lsp-
 ```
 
 ![xref-find-references](https://ptpb.pw/bt5L.jpg)
+
+### Symbol highlight
+
+![textDocument/documentHighlight](https://ptpb.pw/m7Qc.jpg)
 
 ### Document/workspace symbol search
 
