@@ -9,7 +9,7 @@
 Detailed instructions at [[Build]].
 
 ```bash
-1 $ git clone https://github.com/jacobdufault/cquery --single-branch --depth=1
+1 $ git clone https://github.com/cquery-project/cquery --single-branch --depth=1
 2 $ cd cquery
 3 $ git submodule update --init && ./waf configure build # --variant=debug if you want to report issues.
 ```
