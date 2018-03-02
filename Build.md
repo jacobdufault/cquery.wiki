@@ -2,8 +2,8 @@ There are mainly four sets of command line options of `./waf configure`:
 
 * Environment variable `CXX` or `--check-cxx-compiler=clang++` to choose the compiler. Usually not needed. If GCC is selected, its version must >= 4.9.0
 * `--variant=release`: what `CXXFLAGS` is used to build cquery source files
-* `--bundled-clang=5.0.1`: bundled clang version
-* `--llvm-config=llvm-config`: overrides `--bundle-clang`. Use system clang. `--clang-prefix` is useful if the clang path is different from that of llvm libs (e.g. Nix)
+* `--bundled-clang=5.0.1`: bundled clang version. **Downloading clang+llvm from releases.llvm.org is the default.**
+* `--llvm-config=llvm-config`: overrides `--bundle-clang`. **Use system clang**. `--clang-prefix` is useful if the clang path is different from that of llvm libs (e.g. Nix)
 
 ## Build [released versions](https://github.com/cquery-project/cquery/releases)
 
