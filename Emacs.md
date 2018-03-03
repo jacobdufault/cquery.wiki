@@ -24,10 +24,24 @@ The only required configuration is `cquery-executable`. Others have good default
 ;; ;; Cache directory, both relative and absolute paths are supported
 ;; (setq cquery-cache-dir ".cquery_cached_index")
 ;; ;; Initialization options
-;; (setq cquery-extra-init-params '())
+;; (setq cquery-extra-init-params '(:cacheFormat "msgpack"))
 ```
 
 projectile is used to locate the project root of a source file, and the project root is used to associate files with lsp-mode workspaces. If your project has subprojects, `(projectile-project-root)` may think files in the subproject belong to the child workspace, which is not desired. `(setq cquery-project-roots '("~/my-root-project" ))` to override projectile roots.
+
+To turn on cquery for all C/C++ modes:
+```elisp
+(defun cquery//enable ()
+  (condition-case nil
+      (lsp-cquery-enable)
+    (user-error nil)))
+
+  (use-package cquery
+    :commands lsp-cquery-enable
+    :init (add-hook 'c-mode-common-hook #'cquery//enable)
+    )
+;; Also see lsp-project-whitelist lsp-project-blacklist
+```
 
 ### Diagnostics
 
