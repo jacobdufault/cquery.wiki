@@ -27,7 +27,7 @@ The only required configuration is `cquery-executable`. Others have good default
 ;; (setq cquery-extra-init-params '(:cacheFormat "msgpack"))
 ```
 
-projectile is used to locate the project root of a source file, and the project root is used to associate files with lsp-mode workspaces. If your project has subprojects, `(projectile-project-root)` may think files in the subproject belong to the child workspace, which is not desired. `(setq cquery-project-roots '("~/my-root-project" ))` to override projectile roots.
+For each source file that has turned on `lsp-cquery-enable`, variable `cquery-project-roots`, projectile, `compile_commands.json` are consulted to locate the project root and the associated lsp-mode workspace. If your project has subprojects, `(projectile-project-root)` may think files in the subproject belong to the child workspace, which is not desired. `(setq cquery-project-roots '("~/my-root-project" ))` to override projectile roots.
 
 To turn on cquery for all C/C++ modes:
 ```elisp
@@ -38,9 +38,8 @@ To turn on cquery for all C/C++ modes:
 
   (use-package cquery
     :commands lsp-cquery-enable
-    :init (add-hook 'c-mode-common-hook #'cquery//enable)
-    )
-;; Also see lsp-project-whitelist lsp-project-blacklist
+    :init (add-hook 'c-mode-common-hook #'cquery//enable))
+;; Also see lsp-project-whitelist lsp-project-blacklist cquery-root-matchers
 ```
 
 ### Diagnostics
@@ -64,7 +63,7 @@ Use `t` for true, `:json-false` for false, `:json-null` for null.
 
 `xref-find-definitions` (default: `M-.`) should work out-of-box. If not, check if `M-: xref-backend-functions` is `(lsp--xref-backend)`, which should be set by lsp-mode when you execute `(lsp-cquery-enable)`.
 
-There is heuristic to make `textDocument/definition` work in comments and macro replacement-list, which does something similar to rtags-find-symbol-at-point
+There is heuristic to make `textDocument/definition` work in comments and macro replacement-list, which does something similar to `rtags-find-symbol-at-point`
 ![](https://camo.githubusercontent.com/314cc7c618184b53fff990daf4f334993ceb42b5/68747470733a2f2f707470622e70772f333479352e676966)
 
 `xref-find-references` (default: `M-?`) will give a prompt. To inhibit the prompt, add `xref-find-references` to `xref-prompt-for-identifier`. (See https://debbugs.gnu.org/cgi/bugreport.cgi?bug=29619 for changing the default behavior.)
@@ -174,6 +173,10 @@ by default only one face is used for each symbol kind (type/function/variable/me
 Using [the noverlay branch of Emacs](https://github.com/emacs-mirror/emacs/commits/feature/noverlay) may improve the performance of overlays.
 
 ![](https://ptpb.pw/qAWN.jpg)
+
+### Call/member/inheritance Hierarchies
+
+![$cquery/memberHierarchy](https://ptpb.pw/iOSt.gif)
 
 ### Misc
 
