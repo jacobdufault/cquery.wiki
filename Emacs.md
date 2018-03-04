@@ -153,8 +153,8 @@ See https://github.com/cquery-project/cquery/pull/391#issuecomment-362872732 for
 To enable semantic highlighting:
 
 ```elisp
-(setq cquery-sem-highlight-method 'overlay)
-;; alternatively, (setq cquery-sem-highlight-method 'font-lock)
+(setq cquery-sem-highlight-method 'font-lock)
+;; alternatively, (setq cquery-sem-highlight-method 'overlay)
 
 ;; For rainbow semantic highlighting
 (cquery-use-default-rainbow-sem-highlight)
@@ -176,10 +176,19 @@ Using [the noverlay branch of Emacs](https://github.com/emacs-mirror/emacs/commi
 
 ### Call/member/inheritance Hierarchies
 
+`M-x cquery-member-hierarchy`
 ![$cquery/memberHierarchy](https://ptpb.pw/iOSt.gif)
 
-Caller hierarchy and callee hierarchy
+```elisp
+(cquery-call-hierarchy nil) ; caller hierarchy
+(cquery-call-hierarchy t) ; callee hierarchy
+```
 ![$cquery/callHierarchy](https://ptpb.pw/GKJw.gif)
+
+```elisp
+(cquery-inheritance-hierarchy nil) ; base hierarchy
+(cquery-inheritance-hierarchy t) ; derived hierarchy
+```
 
 ### Misc
 
