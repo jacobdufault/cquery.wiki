@@ -40,10 +40,15 @@ Example `.cquery`:
 %clang
 %c -std=gnu11
 %cpp -std=gnu++14
+-pthread
 
 # Includes
 -I/work/cquery/third_party
+-I/work/cquery/another_third_party
 ```
+Note:
+`.cquery` does not do `word` splitting or `command` substitution for you,
+you cannot use `` `command` `` or space-separated arguments like `%cpp -std=gnu++14 -pthread`
 
 ### Prebuilt packages
 
