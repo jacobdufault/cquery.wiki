@@ -178,6 +178,9 @@ Using [the noverlay branch of Emacs](https://github.com/emacs-mirror/emacs/commi
 
 ![$cquery/memberHierarchy](https://ptpb.pw/iOSt.gif)
 
+Caller hierarchy and callee hierarchy
+![$cquery/callHierarchy](https://ptpb.pw/GKJw.gif)
+
 ### Misc
 
 For out-of-band changes to the files in the workspace that are not made in the LSP client (e.g. git pull), call
