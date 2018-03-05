@@ -28,6 +28,20 @@ system C/C++ headers can be detected reliably. For Clang resource directory, the
 
 If you want the cquery binary at a specific location use a symlink - do not move the binary itself.
 
+### Project root detection
+
+For C++ projects, `compile_commands.json` is used by [emacs-cquery](https://github.com/cquery-project/emacs-cquery/) to mark the project root. This is usually a symlink to the real `compile_commands.json` in a build directory:
+
+```
+proj
+ build
+  gen
+    generated_file_in_build.cc
+  compile_commands.json
+ compile_commands.json -> build/compile_commands.json
+```
+
+In this example, the `:rootUri` of the generated C++ file is `proj/build/` because of `proj/build/compile_commands.json`. However, the user wants it to be `proj/`.
 
 ### Definitions
 
