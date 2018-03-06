@@ -2,22 +2,23 @@ First of all, use a `--variant=debug` build https://github.com/jacobdufault/cque
 
 ### Dump LSP requests/responses
 
-Pass the command line option `--log-stdin-stdout-to-stderr` to the cquery executable (`bin/cquery --language-server --log-file=/tmp/cq.log --log-stdin-stdout-to-stderr`). You can find stderr output in:
+Pass the command line option `--log-all-to-stderr` to the cquery executable (`bin/cquery --language-server --log-file=/tmp/cq.log --log-all-to-stderr`). You can find stderr output in:
 
 * LanguageClient-neovim: `/tmp/LanguageServer.log` (default)
-* Emacs lsp-mode: `*lsp-cquery stderr*` buffer
+* Emacs lsp-mode: `*lsp-cquery stderr*` buffer. They will also go to `*message*` buffer if `(setq lsp-print-io t)`
 * VSCode: TODO
 
-Another way in emacs, `M-:`: `(setq lsp-print-io t)`.
-
-You can use sysdig on Linux:
+You can also use sysdig on Linux:
 ```zsh
 sudo sysdig -As999 --unbuffered -p '%evt.type %proc.name %evt.buffer' "proc.exe contains cquery and fd.type=pipe" | egrep -v '^Content|^$'
 ```
 
 ### Stopping at the start to debug early issues
 
-If you use LanguageClient-neovim and your `cacheDirectory` is `/tmp/cquery/`:
+To debug individual LSP requests, you can attach your debugger after cquery has done indexing. However,
+for many other issues, such as project file loading (`project.cc`) and C/C++ parsing and indexing `clang_indexer.cc`, you need to set an early breakpoint to be able to trace the code.
+
+It is recommended to use [[LanguageClient-neovim|Neovim]] for debugging (even if you use Emacs or VSCode) because it can be started with simple shell command.
 
 ```vim
 # vimrc
@@ -27,6 +28,8 @@ nn ,al :LanguageClientStart<cr>
 ```zsh
 rm -r /tmp/cquery && CQUERY_TRACEME=1 nvim a.cc +'normal ,al'
 ```
+
+The Neovim buffer will hang there because `CQUERY_TRACEME=1` causes the bin/cquery process to SIGTSTP itself. In another shell, `gdb -p $(pgrep -fn bin/cquery)`
 
 ### Poor man's breakpoint
 
