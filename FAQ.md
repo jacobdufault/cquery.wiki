@@ -14,7 +14,9 @@ There are at least three sets of implicit include paths. They take effect withou
 
 Put `a.cc` in some directory with `echo clang++ > .cquery`. Open the file, you should be able to jump to `stdio.h` `new` `stddef.h` when you trigger `textDocument/definition` on the include lines.
 
-If `cacheDirectory` is `/tmp/cquery` (Emacs: `.cquery_cached_index`), and the source file is `/tmp/c/a.cc`, `jq . < /tmp/cquery/@tmp@c/a.cc.json` to see if `-resource-dir` is correct, e.g. `"-resource-dir=/home/ray/Dev/Util/cquery/build/debug/lib/clang+llvm-5.0.1-x86_64-linux-gnu-ubuntu-14.04/lib/clang/5.0.1"`
+#### If `-resource-dir` is correct
+
+If the [[initialization option|Initialization options]] `cacheDirectory` is `/tmp/cquery`, and the source file is `/tmp/c/a.cc`, `jq . < /tmp/cquery/@tmp@c/a.cc.json` to see if `-resource-dir` is correct, e.g. `"-resource-dir=/home/ray/Dev/Util/cquery/build/debug/lib/clang+llvm-5.0.1-x86_64-linux-gnu-ubuntu-14.04/lib/clang/5.0.1"`
 
 system C/C++ headers can be detected reliably. For Clang resource directory, there is logic in `wscript` to detect it when you run `./waf configure [OPTIONS]`
 
@@ -25,6 +27,14 @@ system C/C++ headers can be detected reliably. For Clang resource directory, the
 ```bash
 ./waf configure --prefix /tmp/opt && ./waf install
 ```
+
+#### `-isystem`
+
+`-isystem` system include paths is usually unnecessary. But for cross compiling or on some bizarre system you may have to specify them. A simple approach other than trial and error (changing `.cquery` and restarting your editor) is to use `c-index-test` (if you use `--bundled-clang`, preferably the executable in the extracted tarball; if you link against system libclang, use something like `/usr/bin/c-index-test`)
+
+`build/debug/lib/clang+llvm-5.0.1-x86_64-linux-gnu-ubuntu-14.04/bin/c-index-test -index-file local /tmp/c/a.cc -isystem/usr/include/c++/7.3.0 -isystemyour_include_path2`
+
+Play with your `-isystem` options until you get a group of options that you can add to [`.cquery`](https://github.com/cquery-project/cquery/wiki/Getting-started#cquery)
 
 If you want the cquery binary at a specific location use a symlink - do not move the binary itself.
 
