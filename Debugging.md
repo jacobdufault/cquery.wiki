@@ -1,4 +1,4 @@
-First of all, use a `--variant=debug` build https://github.com/jacobdufault/cquery/wiki/Build . It is compiled with `-O0 -g` while the default `--variant=release` is `-O3 -g`.
+First of all, use a `--variant=debug` [[Build]]. It is compiled with `-O0 -g` while the default `--variant=release` is `-O3 -g`.
 
 ### Dump LSP requests/responses
 
