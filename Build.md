@@ -92,19 +92,23 @@ Other bundled versions of clang+llvm:
 
 It is recommended to use Windows 10 (build >= 14972) and enable Developer Mode, as the build script will create several symbolic links during the build process. If creating symbolic link is not possible (most possibly due to lacking privilege), it will do a copy instead. 
 
-Install [Visual Studio 2017 Build Tools](https://www.visualstudio.com/downloads/#build-tools-for-visual-studio-2017), 
-Python and 7-Zip. `7z.exe` is expected to be in PATH. You may then simply:
+To correctly build `cquery.exe` on Windows, you need to install [Visual Studio 2017 Build Tools](https://www.visualstudio.com/downloads/#build-tools-for-visual-studio-2017), 
+[Python 3](https://www.python.org/downloads/) and [7-Zip](http://www.7-zip.org/). 
+
+**Important** `7z.exe` must to be be in the current shell `%PATH%` variable, as well as `Visual Studio` and `Python` binaries. Then, you may simply run these commands:
 
 ``` batch
 python waf configure
 python waf build
 ```
 
-`waf install` is not possible on Windows, instead you could simply copy `build\release\bin\*`.
+Note: Running
+`waf install` is not possible on Windows, instead you should simply copy `build\release\bin\*` files.
 
-To use system clang:
+If you would like to use your own installed `clang` compiler, instead of running `python wad configure` you should run:
 ``` batch
 python waf configure --clang-prefix "C:\Program Files\LLVM\"
+python waf build
 ```
 
 ### MSYS2
