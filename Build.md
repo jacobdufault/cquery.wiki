@@ -95,7 +95,7 @@ It is recommended to use Windows 10 (build >= 14972) and enable Developer Mode, 
 To correctly build `cquery.exe` on Windows, you need to install [Visual Studio 2017 Build Tools](https://www.visualstudio.com/downloads/#build-tools-for-visual-studio-2017), 
 [Python 3](https://www.python.org/downloads/) and [7-Zip](http://www.7-zip.org/). 
 
-**Important** `7z.exe` must to be be in the current shell `%PATH%` variable, as well as `Visual Studio` and `Python` binaries. Then, you may simply run these commands:
+**Important** `7z.exe` must to be in the current shell `%PATH%` variable, as well as `Visual Studio` and `Python` binaries. Then, you may simply run these commands:
 
 ``` batch
 python waf configure
