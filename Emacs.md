@@ -27,7 +27,19 @@ The only required configuration is `cquery-executable`. Others have good default
 ;; (setq cquery-extra-init-params '(:cacheFormat "msgpack"))
 ```
 
+#### Projects with subprojects
+
 For each source file that has turned on `lsp-cquery-enable`, variable `cquery-project-roots`, projectile, `compile_commands.json` are consulted to locate the project root and the associated lsp-mode workspace. If your project has subprojects, `(projectile-project-root)` may think files in the subproject belong to the child workspace, which is not desired. `(setq cquery-project-roots '("~/my-root-project" ))` to override projectile roots.
+
+If you do not mind files in subprojects are treated as part of the whole project in projectile:
+
+```elisp
+(with-eval-after-load 'projectile
+  (setq projectile-project-root-files-top-down-recurring
+        (append '("compile_commands.json"
+                  ".cquery")
+                projectile-project-root-files-top-down-recurring)))
+```
 
 To turn on cquery for all C/C++ modes:
 ```elisp
