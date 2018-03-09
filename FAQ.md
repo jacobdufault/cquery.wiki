@@ -14,6 +14,10 @@ There are at least three sets of implicit include paths. They take effect withou
 
 Put `a.cc` in some directory with `echo clang++ > .cquery`. Open the file, you should be able to jump to `stdio.h` `new` `stddef.h` when you trigger `textDocument/definition` on the include lines.
 
+Note that this might not work on Windows. To solve this, add the system include directories to compile_commands.json via your build system of choice using the INCLUDE environment variable (available after executing VsDevCmd.bat).
+
+For CMake this can be achieved in a single line: target_include_directories(<target> SYSTEM PRIVATE $ENV{INCLUDE})
+
 #### If `-resource-dir` is correct
 
 If the [[initialization option|Initialization options]] `cacheDirectory` is `/tmp/cquery`, and the source file is `/tmp/c/a.cc`, `jq . < /tmp/cquery/@tmp@c/a.cc.json` to see if `-resource-dir` is correct, e.g. `"-resource-dir=/home/ray/Dev/Util/cquery/build/debug/lib/clang+llvm-5.0.1-x86_64-linux-gnu-ubuntu-14.04/lib/clang/5.0.1"`
