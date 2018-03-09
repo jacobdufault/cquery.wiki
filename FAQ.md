@@ -16,7 +16,7 @@ Put `a.cc` in some directory with `echo clang++ > .cquery`. Open the file, you s
 
 Note that this might not work on Windows. To solve this, add the system include directories to compile_commands.json via your build system of choice using the INCLUDE environment variable (available after executing VsDevCmd.bat).
 
-For CMake this can be achieved in a single line: target_include_directories(<target> SYSTEM PRIVATE $ENV{INCLUDE})
+For CMake this can be achieved in a single line: `target_include_directories(<target> SYSTEM PRIVATE $ENV{INCLUDE})`
 
 #### If `-resource-dir` is correct
 
