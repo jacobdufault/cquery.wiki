@@ -45,6 +45,7 @@ Example `.cquery`:
 # Includes
 -I/work/cquery/third_party
 -I/work/cquery/another_third_party
+# -I space_is_not_allowed
 ```
 Note:
 `.cquery` does not do `word` splitting or `command` substitution for you,
