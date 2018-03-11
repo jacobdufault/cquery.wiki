@@ -90,12 +90,22 @@ cquery will save a file in `cacheDirectory`:
     "clang++",
     "-working-directory=/tmp/c",
     "-std=gnu++14",
-    "-I./include",
+    "-Iinclude",
     "/tmp/c/a.cc",
-    "-resource-dir=/home/maskray/Dev/Util/cquery/build/debug/lib/clang+llvm-5.0.1-x86_64-linux-gnu-ubuntu-14.04/lib/clang/5.0.1",
+    "-resource-dir=/home/maskray/Dev/Util/cquery/build/debug/lib/clang+llvm-6.0.0-x86_64-linux-gnu-ubuntu-14.04/lib/clang/6.0.0",
     "-Wno-unknown-warning-option",
     "-fparse-all-comments"
   ],
+  "includes": [
+    {
+      "line": 0,
+      "resolved_path": "/tmp/c/include/a.h"
+    }
+  ],
+  "dependencies": [
+    "/tmp/c/include/a.h"
+  ],
+  ...
 ```
 
 ### Definitions
