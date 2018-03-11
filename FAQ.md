@@ -55,7 +55,48 @@ proj
  compile_commands.json -> build/compile_commands.json
 ```
 
-In this example, the `:rootUri` of the generated C++ file is `proj/build/` because of `proj/build/compile_commands.json`. However, the user wants it to be `proj/`.
+In this example, the `:rootUri` of the generated C++ file is `proj/build/` because of `proj/build/compile_commands.json`. However, the user wants it to be `proj/`. Customize `cquery-project-root-matchers`.
+
+### Includes
+
+Here is an example.
+
+`include/a.h`:
+```c
+int bad;
+```
+
+`a.cc`:
+```c
+int main(){return bad;}
+```
+
+`.cquery`:
+```text
+%clang
+%cpp -std=gnu++14
+-Iinclude
+```
+
+cquery will save a file in `cacheDirectory`:
+`jq . < /tmp/cquery/@tmp@c/a.cc.json`
+```json
+15
+{
+  "last_modification_time": 1520737513,
+  "language": 1,
+  "import_file": "/tmp/c/a.cc",
+  "args": [
+    "clang++",
+    "-working-directory=/tmp/c",
+    "-std=gnu++14",
+    "-I./include",
+    "/tmp/c/a.cc",
+    "-resource-dir=/home/maskray/Dev/Util/cquery/build/debug/lib/clang+llvm-5.0.1-x86_64-linux-gnu-ubuntu-14.04/lib/clang/5.0.1",
+    "-Wno-unknown-warning-option",
+    "-fparse-all-comments"
+  ],
+```
 
 ### Definitions
 
