@@ -30,7 +30,7 @@ Remember to copy/symlink it to the project root.
 
 #### `.cquery`
 
-Another way is to create a file named `.cquery` located in the project root. cquery recursively finds source files and indexes them. `.cquery` can also exist in subdirectories which will affect the options in its subtree. *Notice* The hierarchical `.cquery` does not work in emacs-cquery because it uses `.cquery` to locate the project root.
+Another way is to create a file named `.cquery` located in the project root. cquery recursively finds source files and indexes them. `.cquery` can also exist in subdirectories which will affect the options in its subtree. *Notice* If you use emacs-cquery, read the document of `cquery-project-root-matchers` to locate the project root correctly.
 
 If `%clang` is used, it expands to `clang/clang++` according to the extension name. Prefix options with `%c ` or `%cpp ` to make it specific to C or C++.
 
