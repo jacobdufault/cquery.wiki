@@ -56,3 +56,12 @@ you cannot use `` `command` `` or space-separated arguments like `%cpp -std=gnu+
 * Arch Linux: [aur/cquery-git](https://aur.archlinux.org/packages/cquery-git) or prebuilt binary [archlinuxcn/cquery-git](https://github.com/archlinuxcn/repo/tree/master/cquery-git)
 * FreeBSD: https://www.freshports.org/devel/cquery
 * Mac OS X: [Homebrew Formula](https://github.com/twlz0ne/homebrew-cquery/blob/master/Formula/cquery.rb)
+
+### Windows
+
+```
+clang.exe
+-fms-extensions
+-fms-compatibility
+-fdelayed-template-parsing
+```
