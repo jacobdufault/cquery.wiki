@@ -1,6 +1,6 @@
 ## Build and Install Cquery
 ```bash
-$ git clone https://github.com/jacobdufault/cquery --single-branch --depth=1
+$ git clone https://github.com/cquery-project/cquery --depth=1
 $ cd cquery
 $ git submodule update --init
 $ ./waf configure
