@@ -10,7 +10,7 @@
   - [[Emacs]]
   - [[Nuclide]]
   - [[Visual Studio Code]]
-  - [[atom-ide]]
+  - [[Atom IDE (ide-cquery)]]
 * Clang C++ API
   - [[Formatting]]
 * [[Design]]
