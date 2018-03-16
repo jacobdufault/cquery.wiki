@@ -1,8 +1,14 @@
 First of all, use a `--variant=debug` [[Build]]. It is compiled with `-O0 -g` while the default `--variant=release` is `-O3 -g`.
 
+### Logs
+
+`--log-file=/tmp/cq.log`
+
 ### Dump LSP requests/responses
 
-Pass the command line option `--log-all-to-stderr` to the cquery executable (`bin/cquery --language-server --log-file=/tmp/cq.log --log-all-to-stderr`). You can find stderr output in:
+`--record=/tmp/cquery`: You can find stdin/stdout (LSP requests/responses) in `/tmp/cquery.{in,out}`
+
+Alternatively, enable logs and pass the `--log-all-to-stderr` option to the cquery executable (`bin/cquery --log-file=/tmp/cq.log --log-all-to-stderr`). You can find stderr output in:
 
 * LanguageClient-neovim: `/tmp/LanguageServer.log` (default)
 * Emacs lsp-mode: `*lsp-cquery stderr*` buffer. They will also go to `*message*` buffer if `(setq lsp-print-io t)`
