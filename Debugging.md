@@ -56,21 +56,27 @@ Cache files are deleted to avoid possible issues related to stale cache. `CQUERY
 `export LIBCLANG_DISABLE_CRASH_RECOVERY=1` disables libclang crash recovery. In case of libclang or indexer callback issues, you will not see `libclang: crash detected` in the log file but get a process crash. And if you attach a debugger before it crashes, you can get the stack trace.
 
 
-# Build/Test cycle
+## Developing
+
+### Diagnose whether requests are handled correctly
+
+Set breakpoints in `src/messages/*` files. They are inbound message handlers.
+
+### Build/Test cycle
 
 ```
-$ ./waf ; ./build/${variant}/bin/cquery --test-unit --test-index
+$ ./waf --variant=debug; ./build/${variant}/bin/cquery --test-unit --test-index
 ```
 
-# Extension Development / In-Editor Testing
+### Extension Development / In-Editor Testing
 
 VSCode has `Reload Window` command which makes it pretty quick to restart cquery.
 
 The preference `"cquery.launch.autoRestart": false` will prevent cquery binary from automatically restarting if it crashes.
 
-# Common issues
+## Common issues
 
-## Crashing in `Reflect` when parsing JSON
+### Crashing in `Reflect` when parsing JSON
 
 Issues: [#247](https://github.com/jacobdufault/cquery/issues/247) and [#185](https://github.com/jacobdufault/cquery/issues/185).
 
