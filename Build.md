@@ -88,6 +88,13 @@ Other bundled versions of clang+llvm:
 ./waf configure --variant=clang4 --bundled-clang=4.0.0
 ```
 
+## ``undefined reference to `__atomic_load_8'``
+
+You need to install packages containing `libatomic.so` (e.g. libatomic-ops-dev on Debian, libatomic-devel on RHEL).
+```zsh
+LDFLAGS=-latomic ./waf configure
+```
+
 ## Windows
 
 It is recommended to use Windows 10 (build >= 14972) and enable Developer Mode, as the build script will create several symbolic links during the build process. If creating symbolic link is not possible (most possibly due to lacking privilege), it will do a copy instead. 
