@@ -149,6 +149,8 @@ Install [company-lsp](https://github.com/tigersoldier/company-lsp) and add `comp
 (setq company-transformers nil company-lsp-async t company-lsp-cache-candidates nil)
 ```
 
+Type `#i"` (or `#include "`) for quote-style includes and `#i<` (or `#include <`) for system headers.
+
 See https://github.com/cquery-project/cquery/pull/391#issuecomment-362872732 for an alternative view (contextual parent as detail, signature as label)
 ```elisp
 (setq cquery-extra-init-params '(:completion (:detailedLabel t)))
