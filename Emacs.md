@@ -1,6 +1,6 @@
 1. See [[Getting started]] to build the `bin/cquery` executable
 1. Install [lsp-mode](https://github.com/emacs-lsp/lsp-mode)
-2. [Install cquery.el](#install-cqueryel) and [configure](#configure) it
+2. Install [emacs-cquery](https://github.com/cquery-project/emacs-cquery) and [configure](#configure) it
 3. Open a source file where either [[.cquery|Getting-started#cquery]] or [[compile_commands.json]] is in the project root (it may work without them, though not recommended)
 4. `M-x lsp-cquery-enable`. Don't invoke `M-x lsp-mode`. `lsp-cquery-enable` will turn on `lsp-mode` for you
 
@@ -197,7 +197,7 @@ Using [the noverlay branch of Emacs](https://github.com/emacs-mirror/emacs/commi
 (cquery-call-hierarchy nil) ; caller hierarchy
 (cquery-call-hierarchy t) ; callee hierarchy
 ```
-![$cquery/callHierarchy](https://ptpb.pw/GKJw.gif)
+![$cquery/callHierarchy](https://ptpb.pw/Dv8K.gif)
 
 ```elisp
 (cquery-inheritance-hierarchy nil) ; base hierarchy
