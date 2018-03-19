@@ -142,8 +142,20 @@ cquery will save a file in `cacheDirectory`:
 * <code><kbd>A</kbd> <kbd>a</kbd>;</code> lists all instances of user-defined `A`.
 * <code>int <kbd>i</kbd>;</code> lists all instances of `int`.
 
-### [`$cquery/callTree{Initial,Expand}`](https://github.com/jacobdufault/cquery/blob/master/src/messages/cquery_call_tree.cc)
+### [`$cquery/callHierarchy`](https://github.com/cquery-project/cquery/blob/master/src/messages/cquery_call_hierarchy.cc)
 
-### [`$cquery/memberHierarchy`](https://github.com/jacobdufault/cquery/blob/master/src/messages/cquery_member_hierarchy.cc)
+```elisp
+(cquery-call-hierarchy nil) ; caller hierarchy
+(cquery-call-hierarchy t)   ; callee hierarchy
+```
+
+### [`$cquery/inheritanceHierarchy`](https://github.com/cquery-project/cquery/blob/master/src/messages/cquery_inheritance_hierarchy.cc)
+
+```elisp
+(cquery-inheritance-hierarchy nil) ; base hierarchy
+(cquery-inheritance-hierarchy t)   ; derived hierarchy
+```
+
+### [`$cquery/memberHierarchy`](https://github.com/cquery-project/cquery/blob/master/src/messages/cquery_member_hierarchy.cc)
 
 Recursively list members of a record type. 😂 nobody has implemented UI for the feature. Help wanted!
