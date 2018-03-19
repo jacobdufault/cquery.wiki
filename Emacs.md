@@ -204,6 +204,8 @@ Using [the noverlay branch of Emacs](https://github.com/emacs-mirror/emacs/commi
 (cquery-inheritance-hierarchy t) ; derived hierarchy
 ```
 
+![$cquery/inheritanceHierarchy](https://ptpb.pw/JkyT.gif)
+
 ### Misc
 
 For out-of-band changes to the files in the workspace that are not made in the LSP client (e.g. git pull), call
