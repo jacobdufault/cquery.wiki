@@ -79,7 +79,10 @@ Default build uses bundled clang+llvm from <https://releases.llvm.org/>. If you 
 
 If you build clang+llvm from source:
 ```zsh
-CXXFLAGS="-g -I$HOME/Dev/llvm/tools/clang/include" ./waf configure --variant=my-clang --llvm-config=$HOME/Dev/llvm/build/bin/llvm-config
+mkdir -p build/release
+cd build/release
+cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=On -DSYSTEM_CLANG=On -DCMAKE_PREFIX_PATH="$HOME/Dev/llvm/release;$HOME/Dev/llvm/tools/clang" ../..
+# CXXFLAGS="-g -I$HOME/Dev/llvm/tools/clang/include" ./waf configure --variant=my-clang --llvm-config=$HOME/Dev/llvm/build/bin/llvm-config
 ```
 
 Other bundled versions of clang+llvm:
