@@ -6,7 +6,7 @@
 
 ### Build the language server
 
-Detailed instructions at [[Build]].
+Detailed instructions at [[Build (Waf)]].
 
 ```bash
 1 $ git clone https://github.com/cquery-project/cquery --single-branch --depth=1
@@ -20,7 +20,7 @@ The executable is at `build/release/bin/cquery`.
 
 There are also prebuilt binaries on <https://github.com/cquery-project/cquery/releases>. "Source code" tarballs do not include submodules and do not build by themselves.
 
-If you come across crashes, **please [[build with --variant=debug|Build]] and report issues with detailed stack trace**.
+If you come across crashes, **please [[build with --variant=debug|Build (Waf)]] and report issues with detailed stack trace**.
 
 ### Project setup
 
