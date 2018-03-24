@@ -1,6 +1,6 @@
 ## >>>> [[Getting started]] (CLICK HERE) <<<<
 
-## [[Build (Waf)]]
+## [[Build (Waf)]] or [[Build (CMake)]]
 
 For more build instructions. And how to build on Windows, FreeBSD, OpenIndiana!
 
