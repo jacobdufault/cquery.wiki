@@ -1,6 +1,7 @@
 * [[Home]]
   - [[Getting started]]
   - [[Build (Waf)]]
+  - [[Build (CMake)]]
   - [[compile_commands.json]]
   - [[Initialization options]]
   - [[FAQ]]
