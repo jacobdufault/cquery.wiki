@@ -17,8 +17,8 @@ and targets the correct architecture (x64), it has to be executed from a x64
 Visual Studio Developer Command Prompt. You can turn cmd/powershell into a
 Developer Command Prompt by executing the VsDevCmd.bat file from inside
 cmd/powershell. The VsDevCmd.bat file location depends on the method of
-installation (For Visual Studio 2017 Build Tools it is available at: C:/Program
-Files(x86)/Microsoft Visual Studio/2017/BuildTools/Common7/Tools/VsDevCmd.bat).
+installation (For Visual Studio 2017 Build Tools it is available at: `C:/Program
+Files(x86)/Microsoft Visual Studio/2017/BuildTools/Common7/Tools/VsDevCmd.bat`).
 Execute VsDevCmd.bat with `-arch=x64` and `-host_arch=x64` to setup the correct
 environment to build cquery (entire command:
 `VsDevCmd.bat -arch=x64 -host_arch=x64`). Shortcuts for launching a Developer
