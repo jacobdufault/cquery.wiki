@@ -57,8 +57,6 @@ cquery. Debug is recommended when debugging cquery with a debugger. Since cquery
 defaults to a Release build it usually isn't necessary to define this option
 unless you're debugging an issue in cquery with a debugger.
 
-CMake defaults to Debug when
-
 * SYSTEM_CLANG=(ON|OFF)
 
 Enable SYSTEM_CLANG if you want to use your own system installation of Clang
