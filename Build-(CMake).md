@@ -33,7 +33,7 @@ From inside the build directory, we can then configure the project with the
 following command: `cmake ..`
 
 This command generates project files for your system's default generator (Linux:
-make, Windows: MSBuild). CMake defaults to a Debug build and links cquery
+make, Windows: MSBuild). CMake defaults to a Release build and links cquery
 against the libclang library which it downloads from https://releases.llvm.org.
 
 After CMake configuration cquery can be built from inside the build directory by
@@ -45,7 +45,7 @@ executing the corresponding generator command (Linux: `make`, Windows:
 
 CMake options can be specified when running CMake to change its behaviour.
 Options are passed to CMake via the command line by prepending them with -D. For
-example: `cmake -DCMAKE_BUILD_TYPE=Release ..` configures cquery to be built in
+example: `cmake -DCMAKE_BUILD_TYPE=Debug ..` configures cquery to be built in
 release mode.
 
 * CMAKE_BUILD_TYPE=(Debug|Release)
@@ -53,7 +53,9 @@ release mode.
 CMAKE_BUILD_TYPE can be used to set the build type. There are a few possible
 options, but the most important ones are Debug and Release. Generally you want
 to pass `-DCMAKE_BUILD_TYPE=Release` to CMake to get the best performance out of
-cquery. Debug is recommended when debugging cquery with a debugger.
+cquery. Debug is recommended when debugging cquery with a debugger. Since cquery
+defaults to a Release build it usually isn't necessary to define this option
+unless you're debugging an issue in cquery with a debugger.
 
 CMake defaults to Debug when
 
