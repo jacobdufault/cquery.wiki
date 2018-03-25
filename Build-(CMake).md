@@ -50,7 +50,7 @@ release mode.
 
 * `-DCMAKE_BUILD_TYPE=(Debug|Release)`
 
-CMAKE_BUILD_TYPE can be used to set the build type. There are a few possible
+`CMAKE_BUILD_TYPE` can be used to set the build type. There are a few possible
 options, but the most important ones are Debug and Release. Generally you want
 to pass `-DCMAKE_BUILD_TYPE=Release` to CMake to get the best performance out of
 cquery. Debug is recommended when debugging cquery with a debugger. Since cquery
@@ -59,7 +59,7 @@ unless you're debugging an issue in cquery with a debugger.
 
 * `-DSYSTEM_CLANG=(ON|OFF)`
 
-Enable SYSTEM_CLANG if you want to use your own system installation of Clang
+Enable `SYSTEM_CLANG` if you want to use your own system installation of Clang
 instead of downloading Clang during the configure process. This requires you to
 have a recent installation of Clang/LLVM installed on your system. Note that
 using system Clang is not recommended and there is a higher chance of bugs due
@@ -70,8 +70,8 @@ Clang.
 
 When you want to use a system installed Clang but it is not installed into any
 default CMake search location (for example if you built LLVM from source) you
-can tell CMake where to search by adding search paths to CMAKE_PREFIX_PATH.
-CMake searches the paths in CMAKE_PREFIX_PATH for 'include' and 'lib'
+can tell CMake where to search by adding search paths to `CMAKE_PREFIX_PATH`.
+CMake searches the paths in `CMAKE_PREFIX_PATH` for 'include' and 'lib'
 subdirectories containing the required Clang headers and libraries. For example,
 to use a system installation of Clang on Windows you can add the following
 option: `-DCMAKE_PREFIX_PATH="C:/Program Files/LLVM`.
