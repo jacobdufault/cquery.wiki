@@ -6,7 +6,7 @@
 
 ### Build the language server
 
-Detailed instructions at [[Build (Waf)]].
+Detailed instructions at [[Build (Waf)]] and [[Build (CMake)]].
 
 ```bash
 1 $ git clone https://github.com/cquery-project/cquery --single-branch --depth=1
