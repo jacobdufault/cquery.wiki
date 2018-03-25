@@ -48,7 +48,7 @@ Options are passed to CMake via the command line by prepending them with -D. For
 example: `cmake -DCMAKE_BUILD_TYPE=Debug ..` configures cquery to be built in
 release mode.
 
-* CMAKE_BUILD_TYPE=(Debug|Release)
+* `-DCMAKE_BUILD_TYPE=(Debug|Release)`
 
 CMAKE_BUILD_TYPE can be used to set the build type. There are a few possible
 options, but the most important ones are Debug and Release. Generally you want
@@ -57,7 +57,7 @@ cquery. Debug is recommended when debugging cquery with a debugger. Since cquery
 defaults to a Release build it usually isn't necessary to define this option
 unless you're debugging an issue in cquery with a debugger.
 
-* SYSTEM_CLANG=(ON|OFF)
+* `-DSYSTEM_CLANG=(ON|OFF)`
 
 Enable SYSTEM_CLANG if you want to use your own system installation of Clang
 instead of downloading Clang during the configure process. This requires you to
@@ -66,7 +66,7 @@ using system Clang is not recommended and there is a higher chance of bugs due
 to possible version differences between downloaded Clang and system installed
 Clang.
 
-* CMAKE_PREFIX_PATH="custom_install_path"
+* `-DCMAKE_PREFIX_PATH="custom_install_path"`
 
 When you want to use a system installed Clang but it is not installed into any
 default CMake search location (for example if you built LLVM from source) you
