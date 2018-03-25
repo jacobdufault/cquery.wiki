@@ -65,7 +65,7 @@ can tell CMake where to search by adding search paths to `CMAKE_PREFIX_PATH`.
 CMake searches the paths in `CMAKE_PREFIX_PATH` for 'include' and 'lib'
 subdirectories containing the required Clang headers and libraries. For example,
 to use a system installation of Clang on Windows you can add the following
-option: `-DCMAKE_PREFIX_PATH="C:/Program Files/LLVM`".
+option: `-DCMAKE_PREFIX_PATH="C:/Program Files/LLVM"`.
 
 If the 'include' and 'lib' directories reside in two different parent
 directories (possible when building LLVM from source) you will have to add both
