@@ -12,25 +12,17 @@ After installing the required dependencies, clone the repository along with its
 git submodules using:
 `git clone https://github.com/cquery-project/cquery.git --recursive`
 
-[**Windows only**] To ensure CMake is able to find the MSVC compiler/libraries
-and targets the correct architecture (x64), it has to be executed from a x64
-Visual Studio Developer Command Prompt. You can turn cmd/powershell into a
-Developer Command Prompt by executing the VsDevCmd.bat file from inside
-cmd/powershell. The VsDevCmd.bat file location depends on the method of
-installation (For Visual Studio 2017 Build Tools it is available at: `C:/Program
-Files(x86)/Microsoft Visual Studio/2017/BuildTools/Common7/Tools/VsDevCmd.bat`).
-Execute VsDevCmd.bat with `-arch=x64` and `-host_arch=x64` to setup the correct
-environment to build cquery (entire command:
-`VsDevCmd.bat -arch=x64 -host_arch=x64`). Shortcuts for launching a Developer
-Prompt are also available (type x64 in the Windows app search bar and select
-'x64 Native Tools Command Prompt for VS 2017')
-
-We need to create a build directory which will contain all files related to the
-build. In this example, we create the build directory in the cquery project root
-directory but any directory can be used.
+After cloning the repository, open a terminal and navigate to the cloned cquery 
+repository directory. Then, create a build directory which will contain all 
+files related to the build. Enter the build directory.
 
 From inside the build directory, we can then configure the project with the
-following command: `cmake ..`
+following command: `cmake ..`.
+
+[**Windows**] On Windows you have to explicitly tell CMake to target 64-bit
+architecture by adding the `-DCMAKE_GENERATOR_PLATFORM=x64` option to the
+cmake invocation (`cmake -DCMAKE_GENERATOR_PLATFORM=x64 ..`). 32-bit builds 
+are not supported at the moment.
 
 This command generates project files for your system's default generator (Linux:
 make, Windows: MSBuild). CMake defaults to a Release build and links cquery
@@ -38,8 +30,7 @@ against the libclang library which it downloads from https://releases.llvm.org.
 
 After CMake configuration cquery can be built from inside the build directory by
 executing the corresponding generator command (Linux: `make`, Windows:
-`MSBuild.exe`, ninja: `ninja`) or the generic CMake build command
-(`cmake --build .`)
+`MSBuild.exe`) or the generic CMake build command (`cmake --build .`)
 
 ## CMake Options
 
