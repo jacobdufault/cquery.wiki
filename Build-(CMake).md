@@ -12,12 +12,12 @@ After installing the required dependencies, clone the repository along with its
 git submodules using:
 `git clone https://github.com/cquery-project/cquery.git --recursive`
 
-After cloning the repository, open a terminal and navigate to the cloned cquery 
-repository directory. Then, create a build directory which will contain all 
-files related to the build. Enter the build directory.
+After cloning the repository, open a terminal and navigate to the cquery 
+directory. Then, create a build directory which will contain all files 
+related to the build. Enter the build directory.
 
 From inside the build directory, we can then configure the project with the
-following command: `cmake ..`.
+following command: `cmake ..`
 
 [**Windows**] On Windows you have to explicitly tell CMake to target 64-bit
 architecture by adding the `-DCMAKE_GENERATOR_PLATFORM=x64` option to the
