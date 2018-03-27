@@ -159,3 +159,15 @@ cquery will save a file in `cacheDirectory`:
 ### [`$cquery/memberHierarchy`](https://github.com/cquery-project/cquery/blob/master/src/messages/cquery_member_hierarchy.cc)
 
 Recursively list members of a record type. 😂 nobody has implemented UI for the feature. Help wanted!
+
+## Building on Ubuntu 14.04
+
+From https://github.com/cquery-project/cquery/issues/518
+
+```
+CXX="`pwd`/build/clang+llvm-6.0.0-x86_64-linux-gnu-ubuntu-14.04/bin/clang++" \
+CXXFLAGS="-stdlib=libc++"  \
+LDFLAGS="-lc++"  \
+./waf configure \
+--llvm-config=`pwd`/build/clang+llvm-6.0.0-x86_64-linux-gnu-ubuntu-14.04/bin/llvm-config build
+```
