@@ -97,6 +97,17 @@ You need to install packages containing `libatomic.so` (e.g. libatomic-ops-dev o
 ```zsh
 LDFLAGS=-latomic ./waf configure
 ```
+## Ubuntu 14.04
+
+From https://github.com/cquery-project/cquery/issues/518
+
+```
+CXX="`pwd`/build/clang+llvm-6.0.0-x86_64-linux-gnu-ubuntu-14.04/bin/clang++" \
+CXXFLAGS="-stdlib=libc++"  \
+LDFLAGS="-lc++"  \
+./waf configure \
+--llvm-config=`pwd`/build/clang+llvm-6.0.0-x86_64-linux-gnu-ubuntu-14.04/bin/llvm-config build
+```
 
 ## Windows
 
