@@ -71,3 +71,9 @@ If the 'include' and 'lib' directories reside in two different parent
 directories (possible when building LLVM from source) you will have to add both
 these directories to CMAKE_PREFIX_PATH separated by a ';'
 (`-DCMAKE\_PREFIX\_PATH="<include-parent-dir>;<lib-parent-dir>"`).
+
+# Windows
+
+If using Windows the automatically downloaded LLVM binaries are 64-bit; you should build cquery in 64 bit as well. You can tell cmake to build 64 bit as follows:
+
+  `cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_GENERATOR_PLATFORM=x64`
