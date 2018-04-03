@@ -74,6 +74,4 @@ these directories to CMAKE_PREFIX_PATH separated by a ';'
 
 # Windows
 
-If using Windows the automatically downloaded LLVM binaries are 64-bit; you should build cquery in 64 bit as well. You can tell cmake to build 64 bit as follows:
-
-  `cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_GENERATOR_PLATFORM=x64`
+If using Windows the automatically downloaded LLVM binaries are 64-bit; you should build cquery in 64-bit as well. You can tell cmake to build 64-bit using `-DCMAKE_GENERATOR_PLATFORM=x64`
