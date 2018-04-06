@@ -53,10 +53,9 @@ unless you're debugging an issue in cquery with a debugger.
 Enable `SYSTEM_CLANG` if you want to link cquery against a system installation 
 of libclang instead of downloading libclang during the configure process.
 
-Using a system-installed libclang is NOT recommended unless your system's 
-package manager provides access to a non-modified install of the latest Clang 
-release (As of this moment: Clang 6). Using cquery with a modified or earlier 
-release of Clang will lead to bugs and errors when using cquery.
+Using a system-installed libclang is NOT recommended. Using cquery with a 
+modified or earlier release of Clang will lead to bugs and errors when using 
+cquery.
 
 * `-DCMAKE_PREFIX_PATH="custom_install_path"`
 
