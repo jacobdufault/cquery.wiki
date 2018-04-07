@@ -50,7 +50,7 @@ unless you're debugging an issue in cquery with a debugger.
 
 * `-DSYSTEM_LIBCLANG=(ON|OFF)` (NOT RECOMMENDED)
 
-Enable `SYSTEM_CLANG` if you want to link cquery against a system installation 
+Enable `SYSTEM_LIBCLANG` if you want to link cquery against a system installation 
 of libclang instead of downloading libclang during the configure process.
 
 Using a system-installed libclang is NOT recommended. Using cquery with a 
