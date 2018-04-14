@@ -17,7 +17,11 @@ directory. Then, create a build directory which will contain all files
 related to the build. Enter the build directory.
 
 From inside the build directory, we can then configure the project with the
-following command: `cmake ..`
+following command:
+
+```
+$ cmake .. -DCMAKE_INSTALL_PREFIX=release -DCMAKE_EXPORT_COMPILE_COMMANDS=YES
+```
 
 [**Windows**] On Windows you have to explicitly tell CMake to target 64-bit
 architecture by adding the `-DCMAKE_GENERATOR_PLATFORM=x64` option to the
