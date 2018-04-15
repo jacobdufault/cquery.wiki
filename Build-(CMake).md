@@ -52,12 +52,12 @@ cquery. Debug is recommended when debugging cquery with a debugger. Since cquery
 defaults to a Release build it usually isn't necessary to define this option
 unless you're debugging an issue in cquery with a debugger.
 
-* `-DSYSTEM_LIBCLANG=(ON|OFF)` (NOT RECOMMENDED)
+* `-DSYSTEM_CLANG=(ON|OFF)` (NOT RECOMMENDED)
 
-Enable `SYSTEM_LIBCLANG` if you want to link cquery against a system installation 
-of libclang instead of downloading libclang during the configure process.
+Enable `SYSTEM_CLANG` if you want to link cquery against a system installation 
+of Clang instead of downloading Clang during the configure process.
 
-Using a system-installed libclang is NOT recommended. Using cquery with a 
+Using a system-installed Clang is NOT recommended. Using cquery with a 
 modified or earlier release of Clang will lead to bugs and errors when using 
 cquery.
 
