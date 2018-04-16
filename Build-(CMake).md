@@ -34,7 +34,13 @@ against the libclang library which it downloads from https://releases.llvm.org.
 
 After CMake configuration cquery can be built from inside the build directory by
 executing the corresponding generator command (Linux: `make`, Windows:
-`MSBuild.exe`) or the generic CMake build command (`cmake --build .`)
+`MSBuild.exe`) or the generic CMake build command (`cmake --build .`).
+
+Finally, install cquery by executing the install target (`cmake --build . --target
+install`). This step is not optional and cquery might not work completely or at
+all if it is executed from the build directory. By default cmake installs to a 
+directory that requires admin privileges to install to but this can be avoided by
+explicitly specifying the install directory with `CMAKE_INSTALL_PREFIX`.
 
 ## CMake Options
 
