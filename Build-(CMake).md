@@ -32,7 +32,7 @@ This command generates project files for your system's default generator (Linux:
 make, Windows: MSBuild). CMake defaults to a Release build and links cquery
 against the libclang library which it downloads from https://releases.llvm.org.
 
-After CMake configuration cquery can be built from inside the build directory by
+After CMake configuration cquery can be built from the root of the source tree by
 executing the corresponding generator command (Linux: `make`, Windows:
 `MSBuild.exe`) or the generic CMake build command (`cmake --build .`).
 
