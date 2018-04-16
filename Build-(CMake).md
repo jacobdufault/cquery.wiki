@@ -4,7 +4,7 @@ To get started building cquery, first install the required dependencies:
 
 * CMake 3.1 or higher
 * C++ Compiler with C++14 support:
-  * Clang 3.4 or higher
+  * Clang 3.6 or higher
   * GCC 5 or higher
   * MSVC 2017 or higher (included with VS2017 Build Tools)
 
