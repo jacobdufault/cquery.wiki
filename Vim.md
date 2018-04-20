@@ -1,6 +1,9 @@
-LanguageClient-neovim https://github.com/autozimu/LanguageClient-neovim/wiki/cquery
+There are two choices of Vim plugins for language service protocol (LSP) clients. Follow the respective link for information about how to register cquery server with one of them:
 
-vim-lsp https://github.com/prabirshrestha/vim-lsp/wiki/Servers-cquery
+- [LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim/wiki/cquery)
+- [vim-lsp](https://github.com/prabirshrestha/vim-lsp/wiki/Servers-cquery)
+
+Below are further customization examples for each of them.
 
 ## LanguageClient-neovim
 
@@ -32,4 +35,15 @@ augroup LanguageClient_config
   au User LanguageClientStopped let b:Plugin_LanguageClient_stopped = 0
   au CursorMoved * if b:Plugin_LanguageClient_started | call LanguageClient_textDocument_hover() | endif
 augroup END
+```
+
+## vim-lsp
+
+### Key bindings
+
+```vim
+nn <silent> <M-d> :LspDefinition<cr>
+nn <silent> <M-r> :LspReferences<cr>
+nn <silent> <M-=> :LspDocumentFormat<cr>
+nn <f2> :LspRename<cr>
 ```
