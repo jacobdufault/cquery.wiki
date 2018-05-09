@@ -28,6 +28,9 @@ architecture by adding the `-DCMAKE_GENERATOR_PLATFORM=x64` option to the
 cmake invocation (`cmake -DCMAKE_GENERATOR_PLATFORM=x64 ..`). 32-bit builds 
 are not supported at the moment.
 
+[**Windows**] On Windows, -DCMAKE_EXPORT_COMPILE_COMMANDS=YES is not supported,
+Ninja should be used instead to generate compile_commands.json [#663](cquery-project/cquery/issues/663)
+
 This command generates project files for your system's default generator (Linux:
 make, Windows: MSBuild). CMake defaults to a Release build and links cquery
 against the libclang library which it downloads from https://releases.llvm.org.
