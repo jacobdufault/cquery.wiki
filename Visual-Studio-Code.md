@@ -7,15 +7,12 @@ If you run into issues, you can view debug output by running the
 
 ## Setting up the extension
 
-To tell the extension where to find cquery, set "cquery.launch.workingDirectory" in User Settings to the location where cquery is installed.
-
-It's probably also worth mentioning that "cquery.launch.command" may need to be customized as well, especially if during building you used a prefix and installed into that prefix, and set "cquery.launch.workingDirectory" to the prefix (since then "cquery.launch.command" will need to be bin/cquery instead of the default release/bin/cquery).
+To tell the extension where to find cquery, either add cquery to your `PATH` or set "cquery.launch.command" in User Settings to the absolute path pointing to cquery.
 
 ```json
 {
-    "cquery.launch.workingDirectory": "/path/to/cquery/build",
-    "cquery.launch.command": "release/bin/cquery",
-    "cquery.cacheDirectory": "/tmp/vscode-cquery"
+    "cquery.launch.command": "/absolute/path/to/cquery/release/bin/cquery",
+    "cquery.cacheDirectory": "/home/.cquery-cache/"
 }
 ```
 
