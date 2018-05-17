@@ -23,6 +23,14 @@ following command:
 $ cmake .. -DCMAKE_INSTALL_PREFIX=release -DCMAKE_EXPORT_COMPILE_COMMANDS=YES
 ```
 
+When building, make sure to run the install target.
+
+```
+$ make install
+```
+
+[**Why install**] Helper tools like `cquery-clang-format` are only processed in the `install` step.
+
 [**Windows**] On Windows you have to explicitly tell CMake to target 64-bit
 architecture by adding the `-DCMAKE_GENERATOR_PLATFORM=x64` option to the
 cmake invocation (`cmake -DCMAKE_GENERATOR_PLATFORM=x64 ..`). 32-bit builds 
