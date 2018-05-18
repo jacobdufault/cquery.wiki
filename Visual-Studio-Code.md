@@ -21,3 +21,23 @@ To tell the extension where to find cquery, either add cquery to your `PATH` or 
 If for whatever reason you cannot generate a `compile_commands.json` file, you
 can add the flags to the `cquery.index.extraClangArguments` configuration
 option.
+
+### Semantic highlighting
+
+The Visual Studio Code cquery extension supports [semantic highlighting](https://medium.com/@evnbr/coding-in-color-3a6db2743a1e). To enable, put into settings.conf (or workspace configuration):
+
+    "cquery.highlighting.enabled.types": true,
+    "cquery.highlighting.enabled.freeStandingFunctions": true,
+    "cquery.highlighting.enabled.memberFunctions": true,
+    "cquery.highlighting.enabled.freeStandingVariables": true,
+    "cquery.highlighting.enabled.memberVariables": true,
+    "cquery.highlighting.enabled.namespaces": true,
+    "cquery.highlighting.enabled.macros": true,
+    "cquery.highlighting.enabled.enums": true,
+    "cquery.highlighting.enabled.typeAliases": true,
+    "cquery.highlighting.enabled.enumConstants": true,
+    "cquery.highlighting.enabled.staticMemberFunctions": true,
+    "cquery.highlighting.enabled.parameters": true,
+    "cquery.highlighting.enabled.templateParameters": true,
+    "cquery.highlighting.enabled.staticMemberVariables": true,
+    "cquery.highlighting.enabled.globalVariables": true,
