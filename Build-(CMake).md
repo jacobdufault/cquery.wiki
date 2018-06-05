@@ -26,7 +26,7 @@ $ cmake .. -DCMAKE_INSTALL_PREFIX=release -DCMAKE_EXPORT_COMPILE_COMMANDS=YES
 When building, make sure to run the install target.
 
 ```
-$ make install
+$ cmake --build . --target install
 ```
 
 [**Why install**] Helper tools like `cquery-clang-format` are only processed in the `install` step.
