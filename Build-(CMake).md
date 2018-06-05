@@ -47,11 +47,20 @@ After CMake configuration cquery can be built from the root of the source tree b
 executing the corresponding generator command (Linux: `make`, Windows:
 `MSBuild.exe`) or the generic CMake build command (`cmake --build .`).
 
+[**Windows**] Due to how MSBuild works you it is impossible to default to a
+release build when MSBuild is used as the CMake generator. Instead the config
+has to be specified to MSBuild when building the project (after the configure
+step). The command to build then becomes: 
+`cmake --build . --config release`
+
 Finally, install cquery by executing the install target (`cmake --build . --target
 install`). This step is not optional and cquery might not work completely or at
 all if it is executed from the build directory. By default cmake installs to a 
 directory that requires admin privileges to install to but this can be avoided by
 explicitly specifying the install directory with `CMAKE_INSTALL_PREFIX`.
+
+[**Windows**] When using MSBuild we have to add the release config when installing
+as well: `cmake --build . --target install --config release`
 
 ## CMake Options
 
