@@ -20,7 +20,7 @@ From inside the build directory, we can then configure the project with the
 following command:
 
 ```
-$ cmake .. -DCMAKE_INSTALL_PREFIX=release -DCMAKE_EXPORT_COMPILE_COMMANDS=YES
+$ cmake .. -DCMAKE_BUILD_TYPE=release -DCMAKE_EXPORT_COMPILE_COMMANDS=YES
 ```
 
 When building, make sure to run the install target.
