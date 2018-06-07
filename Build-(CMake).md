@@ -16,11 +16,11 @@ After cloning the repository, open a terminal and navigate to the cquery
 directory. Then, create a build directory which will contain all files 
 related to the build. Enter the build directory.
 
-From inside the build directory, we can then configure the project with the
-following command:
+From inside the build directory, we can then configure the project to install inside the release/ subdir
+with the following command.
 
 ```
-$ cmake .. -DCMAKE_BUILD_TYPE=release -DCMAKE_EXPORT_COMPILE_COMMANDS=YES
+$ cmake .. -DCMAKE_BUILD_TYPE=release -DCMAKE_INSTALL_PREFIX=release -DCMAKE_EXPORT_COMPILE_COMMANDS=YES
 ```
 
 When building, make sure to run the install target.
