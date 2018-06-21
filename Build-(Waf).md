@@ -144,9 +144,6 @@ Then you can build cquery using:
 
 ```
 git submodule update --init
-cd third_party/loguru
-git checkout master
-cd -
 CXXFLAGS=-g /usr/bin/python waf configure build --llvm-config llvm-config
 ```
 
