@@ -24,8 +24,6 @@ Some issues introduce diagnostic methods:
 
 ## Contributing
 
-Use a debug build `LDFLAGS=-fuse-ld=gold ./waf configure --variant=debug`
-
 Compile with `CMAKE_BUILD_TYPE=Debug`
 
 ```
