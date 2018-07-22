@@ -26,7 +26,7 @@ Some issues introduce diagnostic methods:
 
 Use a debug build `LDFLAGS=-fuse-ld=gold ./waf configure --variant=debug`
 
-Compile with `./waf --variant=debug`
+Compile with `CMAKE_BUILD_TYPE=Debug`
 
 ```
 # Run doctest tests
