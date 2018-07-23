@@ -1,5 +1,3 @@
-cquery has experimental support for the CMake build system.
-
 To get started building cquery, first install the required dependencies:
 
 * CMake 3.1 or higher
