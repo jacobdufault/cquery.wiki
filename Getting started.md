@@ -1,32 +1,10 @@
-### Outline
+# Getting Started
 
-1. Build cquery / prebuilt binary (below)
+1. Build cquery [[Building cquery]]
 2. Setup your editor [[Editor configuration]]
 3. Project setup: generate `compile_commands.json` or `.cquery`
 
-### Build the language server
-
-Detailed instructions at [[Build (Waf)]] and [[Build (CMake)]].
-
-```bash
-1 $ git clone https://github.com/cquery-project/cquery --single-branch --depth=1
-2 $ cd cquery
-3 $ git submodule update --init && ./waf configure build # --variant=debug if you want to report issues.
-```
-
-If syncing, only `3` needs to be rerun.
-
-The executable is at `build/release/bin/cquery`.
-
-There are also prebuilt binaries on <https://github.com/cquery-project/cquery/releases>. "Source code" tarballs do not include submodules and do not build by themselves.
-
-If you come across crashes, **please [[build with --variant=debug|Build (Waf)]] and report issues with detailed stack trace**.
-
 ### Project setup
-
-#### [[compile_commands.json]] (Best)
-
-Remember to copy/symlink it to the project root.
 
 #### `.cquery`
 

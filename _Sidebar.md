@@ -1,9 +1,5 @@
 - [[Home]]
-  - [[Getting started]]
-  - [[Build (CMake)]]
-  - [[compile_commands.json]]
-  - [[Initialization options]]
-  - [[FAQ]]
+- [[Building cquery]]
 - [[Editor configuration]]
   - [Neovim](Neovim)
   - [Neovim/Vim](Vim)
@@ -11,6 +7,9 @@
   - [[Nuclide]]
   - [[Visual Studio Code]]
   - [[Atom IDE (ide-cquery)]]
+- [[Compilation database]]
+- [[Initialization options]]
+- [[FAQ]]
 - [[Design]]
 - [[Debugging]]
-- [[Style]]
+- [[Contributing]]

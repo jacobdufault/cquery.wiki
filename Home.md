@@ -1,36 +1,21 @@
-## >>>> [[Getting started]] (CLICK HERE) <<<<
+# Getting Started
 
-## [[Build (CMake)]]
+- Build cquery
 
-For more build instructions. And how to build on Windows, FreeBSD, OpenIndiana!
+  cquery uses the CMake build system. For more information on building cquery,
+  see [[Building cquery]].
 
-## [[compile_commands.json]]
+- Setup your editor [[Editor configuration]]
 
-To tell cquery how to find the source tree in your project, you may create either `.cquery` or `compile_commands.json` in your project root. `.cquery` is easy and useful for simple projects. `compile_commands.json` allows for explicit specification of compilation command line for each source file.
+  You need to set up a language client for your editor to use
+  definition/reference/hover/... and for some advanced cquery features some
+  extension is needed.
 
-## [[Editor configuration]]
+- Project setup: generate `compile_commands.json` or `.cquery`
 
-You need to set up a language client for your editor to use definition/reference/hover/... and for some advanced cquery features some extension is needed.
+  cquery needs to know how your project is built so it can resolve includes and
+  provide correct diagnostics. cquery can get this information from multiple
+  sources:
 
-## [[Initialization options]]
-
-Customization of cquery, e.g. indexing comments, using msgpack for cache files.
-
-## [[Formatting]]
-
-Some issues introduce diagnostic methods:
-
-* https://github.com/jacobdufault/cquery/issues/192 `clang_toggleCrashRecovery(0)` before `clang_indexTranslationUnit` to disable crash recovery and get the stack trace from a debugger.
-
-## Contributing
-
-Compile with `CMAKE_BUILD_TYPE=Debug`
-
-```
-# Run doctest tests
-build/debug/bin/cquery --test-unit
-# Run index tests (index_tests/**)
-build/debug/bin/cquery --test-index
-```
-
-Some tips for [[Debugging]]
+  - Clang compilation database
+  - .cquery file

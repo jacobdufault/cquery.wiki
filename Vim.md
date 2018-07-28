@@ -1,4 +1,6 @@
-There are two choices of Vim plugins for language service protocol (LSP) clients. Follow the respective link for information about how to register cquery server with one of them:
+There are two choices of Vim plugins for language service protocol (LSP clients.
+Follow the respective link for information about how to register cquery server
+with one of them:
 
 - [LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim/wiki/cquery)
 - [vim-lsp](https://github.com/prabirshrestha/vim-lsp/wiki/Servers-cquery)

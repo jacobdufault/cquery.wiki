@@ -1,38 +1,40 @@
+# Compilation database
+
 [Guillaume Papin(@Scarcasm)](https://github.com/sarcasm) has [a thorough article about compilation databases](https://sarcasm.github.io/notes/dev/compilation-database.html).
 
-### [CMake](https://cmake.org/)
+## [CMake](https://cmake.org/)
 
-```zsh
-% mkdir build
-% (cd build; cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=YES ..)
-% ln -s build/compile_commands.json
+```sh
+mkdir build
+(cd build; cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=YES ..)
+ln -s build/compile_commands.json
 ```
 
-### [Build EAR](https://github.com/rizsotto/Bear)
+## [Build EAR](https://github.com/rizsotto/Bear)
 
 Bear is a tool that generates a compilation database for clang tooling. It can be used for any project based on `Makefile`.
 
-```zsh
+```sh
 bear make
 # generates compile_commands.json
 ```
 
-### [scan-build](https://github.com/rizsotto/scan-build)
+## [scan-build](https://github.com/rizsotto/scan-build)
 
 scan-build is a python package that can generate a compilation database for clang tooling (uses Bear as a backend). This too can be used for any project based on a `Makefile`.
 
-```zsh
+```sh
 intercept-build make all # generates compile_commands.json from the `make all` ruleset
 ```
 
-### [Ninja](https://ninja-build.org/)
+## [Ninja](https://ninja-build.org/)
 
-```zsh
+```sh
 # Format: ninja -t compdb rule_names... > compile_commands.json
 ninja -C out/Release -t compdb cxx cc > compile_commands.json
 ```
 
-### [Waf](https://waf.io/)
+## [Waf](https://waf.io/)
 
 Load the `clang_compilation_database` tool in your wscript:
 
@@ -40,12 +42,13 @@ Load the `clang_compilation_database` tool in your wscript:
 def configure(conf):
     conf.load('clang_compilation_database')
 ```
-```
+
+```sh
 ./waf configure build
 ln -s build/compile_commands.json
 ```
 
-### stdout of an external command
+## stdout of an external command
 
 You may use the initialization option `"compilationDatabaseCommand"` to provide the JSON compilation database. cquery will read its stdout rather than read `compile_commands.json`. This may be useful when cquery cannot parse the `compile_commands.json` correctly (e.g. MSVC cl.exe, Intel C++ Compiler options)
 
@@ -61,7 +64,8 @@ You may use the initialization option `"compilationDatabaseCommand"` to provide 
 Suppose the project is at `/tmp/c`, `mycompdb /tmp/c` will be executed with stdin=initializationOptions and the stdout should be a JSON compilation database.
 
 You may use this shell script as a starting point:
-```zsh
+
+```sh
 #!/bin/zsh
 # mycompdb /tmp/c
 cat >> /tmp/initialization-options
@@ -72,7 +76,8 @@ e
 ```
 
 An example to scrub Intel C++ Compiler options:
-```zsh
+
+```sh
 #!/usr/bin/env python3
 import json
 import os
@@ -93,7 +98,7 @@ with open(os.path.join(sys.argv[1], 'compile_commands.json')) as f:
 
 ### Linux kernel
 
-```zsh
+```sh
 wget 'https://git.archlinux.org/svntogit/packages.git/plain/trunk/config?h=packages/linux' -O .config
 yes '' | make config
 bear make -j bzImage modules

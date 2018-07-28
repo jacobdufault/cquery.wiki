@@ -12,7 +12,7 @@ The querydb front-end is oblivious to how this file was generated. It will
 simply send it through the import pipeline and begin serving requests based on
 the imported data.
 
-# Import Pipeline / Thread Management
+## Import Pipeline / Thread Management
 
 cquery is split into a number of different threads. Primarily, there are xxx
 (ie, 40) indexer threads which perform a small set of highly parallelizable
@@ -27,7 +27,7 @@ querydb thread needs to do, since any work that happens on querydb is part of
 the critical path and dramatically reduces scalability. The pipeline is as
 follows:
 
-```
+```txt
 1.  indexer:
       - check modification time on existing imported index, if it has not
         changed exit
@@ -41,7 +41,7 @@ follows:
 2a. indexer:
       - load previous index from disk
       - goto step 2 to load local to global ids for previous index
-      
+
 3.  indexer:
       - prepare IndexUpdate, either a full or delta depending on if there is a
         previous index update instance
@@ -55,7 +55,7 @@ idle: when indexer is idle take IndexUpdate instances and merge them together
 This architecture enables near linear scaling to 50+ processors and extremely
 fast restoring from cache.
 
-# IndexFile
+## IndexFile
 
 Each indexer generates a serialized IndexFile representation of a given
 translation unit. The IndexFile for foo.cc contains information only discovered
@@ -69,7 +69,7 @@ sections: types, functions, and variables. If one of these objects (ie,
 functions) is referenced, a reference is added. For example, given this very
 simple code we generate the following index:
 
-```
+```txt
 1: void called() {}
 2: void caller() {
 3:   called();
@@ -105,7 +105,7 @@ cross-references across files.
 
 The index size is much larger than the code size.
 
-## Testing
+### Testing
 
 Testing the indexer is relatively straight-forward and worthwhile. For example,
 changing clang versions often has small changes in what gets indexed, and new
@@ -116,7 +116,7 @@ function prototype. The serialized IndexFile is written below and the test
 runner verifies that the actual serialized state matches the expected serialized
 state.
 
-# Delta Updates
+## Delta Updates
 
 As a user edits the code base, the index actively changes, especially after
 large operations like a git checkout. The existing index that cquery has
@@ -127,7 +127,7 @@ loaded off disk and a delta index update is computed off the querydb thread.
 This delta index update is then applied and the new index is written to disk,
 replacing the previous one.
 
-## Indexer Latency
+### Indexer Latency
 
 Unfortunately, generating an index for an arbitrary file can take anywhere from
 3-20 seconds. It is simply not possible to interactively index a file, so cquery
@@ -142,7 +142,7 @@ Monitoring file changes does not work because there is no guarantee that you
 have access to every file change - a simple example is starting the indexer
 after syncing code.
 
-# Semantic Analysis
+## Semantic Analysis
 
 All semantic analysis operations are performed in either the indexing stage or
 on the querydb thread. All operations which require a deep level of code
@@ -154,7 +154,7 @@ they are stored. This includes things like references, calls, base methods, etc.
 cquery is fast enough to show references above all referenceable types in
 real-time, but this leads to an editor that is too visually-busy.
 
-# Performance
+## Performance
 
 The only way to achieve such fast semantic query performance is to reduce the
 amount of work to the absolute minimum. When looking up a simple semantic
@@ -167,7 +167,7 @@ queries across the querydb data structures instead of a single lookup. However,
 since most everything is stored as a flat array doing so is fast - the only
 performance issues are from cache misses.
 
-# Code Completion
+## Code Completion
 
 Clang provides a number of APIs for code completion which provide good results.
 However, latency is often very high with these APIs (often well over 1s). A
@@ -186,9 +186,9 @@ the completion requests cquery still needs to service code lens requests, as
 vscode will start updating code lens. If cquery takes too long to respond,
 vscode will hide the code lens which will cause a very annoying flickering.
 
-# Project Loading
+## Project Loading
 
-## compile_commands.json
+### compile_commands.json
 
 cquery fetches information about files using the clang compilation database,
 which is just a (very) large JSON file which encodes every translation unit (cc
@@ -199,7 +199,7 @@ clang, ie, arguments is not entirely reliable; for example, in Chrome, gomacc is
 the first argument in the list, which will cause libclang to fail if passed.
 This is addressed by a custom filtering layer.
 
-## .cquery
+### .cquery
 
 If using cquery in a third party project and it is challenging to generate a
 compile_commands.json file from ninja, cmake, or a similar tool, the user can

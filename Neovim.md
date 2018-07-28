@@ -1,20 +1,13 @@
-## Build and Install Cquery
-```bash
-$ git clone https://github.com/cquery-project/cquery --depth=1
-$ cd cquery
-$ git submodule update --init
-$ ./waf configure
-$ ./waf build
-$ sudo ./waf install
-```
-
+# Neovim
 
 ## Install [LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim)
+
 Need [vim-plug](https://github.com/junegunn/vim-plug#unix-1)
 
 ### /home/YOUR_USERNAME/.config/nvim/init.vim
+
 ```vim
-" LanguageClient-neovim 
+" LanguageClient-neovim
 call plug#begin('~/.local/share/nvim/plugged')
 Plug 'autozimu/LanguageClient-neovim', {
     \ 'branch': 'next',
@@ -29,11 +22,13 @@ call plug#end()
 ```
 
 ### bash
+
 ```bash
 nvim +PlugInstall +UpdateRemotePlugins +qa
 ```
 
 ### /home/YOUR_USERNAME/.config/nvim/settings.json
+
 ```json
 {
         "initializationOptions": {
@@ -43,13 +38,14 @@ nvim +PlugInstall +UpdateRemotePlugins +qa
 ```
 
 ### /home/YOUR_USERNAME/.config/nvim/init.vim
+
 ```vim
 let g:LanguageClient_serverCommands = {
     \ 'cpp': ['cquery', '--log-file=/tmp/cq.log'],
     \ 'c': ['cquery', '--log-file=/tmp/cq.log'],
-    \ } 
+    \ }
 
-let g:LanguageClient_loadSettings = 1 " Use an absolute configuration path if you want system-wide settings 
+let g:LanguageClient_loadSettings = 1 " Use an absolute configuration path if you want system-wide settings
 let g:LanguageClient_settingsPath = '/home/YOUR_USERNAME/.config/nvim/settings.json'
 set completefunc=LanguageClient#complete
 set formatexpr=LanguageClient_textDocument_rangeFormatting()
@@ -73,6 +69,6 @@ or
 
 ```bash
 bear gcc x.c -o x
-``` 
+```
 
 or any other

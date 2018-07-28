@@ -1,4 +1,15 @@
-# Naming Convention
+# Contributing
+
+Compile with `CMAKE_BUILD_TYPE=Debug`
+
+```bash
+# Run doctest tests
+build/debug/bin/cquery --test-unit
+# Run index tests (index_tests/**)
+build/debug/bin/cquery --test-index
+```
+
+## Naming Convention
 
 Follow existing style, but generally:
 
@@ -12,7 +23,7 @@ struct MyStruct {
 };
 ```
 
-# Header include order
+## Header include order
 
 Headers should go from most local to most global to expose any accidental
 dependency issues. For example,
