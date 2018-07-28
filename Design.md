@@ -1,4 +1,4 @@
-# Architecture
+## Architecture
 
 cquery is architecturally split into three components: an indexer, a completion
 backend, and a querydb frontend. The querydb frontend implements the language
@@ -12,7 +12,7 @@ The querydb front-end is oblivious to how this file was generated. It will
 simply send it through the import pipeline and begin serving requests based on
 the imported data.
 
-## Import Pipeline / Thread Management
+### Import Pipeline / Thread Management
 
 cquery is split into a number of different threads. Primarily, there are xxx
 (ie, 40) indexer threads which perform a small set of highly parallelizable
@@ -55,7 +55,7 @@ idle: when indexer is idle take IndexUpdate instances and merge them together
 This architecture enables near linear scaling to 50+ processors and extremely
 fast restoring from cache.
 
-## IndexFile
+### IndexFile
 
 Each indexer generates a serialized IndexFile representation of a given
 translation unit. The IndexFile for foo.cc contains information only discovered
@@ -105,7 +105,7 @@ cross-references across files.
 
 The index size is much larger than the code size.
 
-### Testing
+#### Testing
 
 Testing the indexer is relatively straight-forward and worthwhile. For example,
 changing clang versions often has small changes in what gets indexed, and new
@@ -116,7 +116,7 @@ function prototype. The serialized IndexFile is written below and the test
 runner verifies that the actual serialized state matches the expected serialized
 state.
 
-## Delta Updates
+### Delta Updates
 
 As a user edits the code base, the index actively changes, especially after
 large operations like a git checkout. The existing index that cquery has
@@ -127,7 +127,7 @@ loaded off disk and a delta index update is computed off the querydb thread.
 This delta index update is then applied and the new index is written to disk,
 replacing the previous one.
 
-### Indexer Latency
+#### Indexer Latency
 
 Unfortunately, generating an index for an arbitrary file can take anywhere from
 3-20 seconds. It is simply not possible to interactively index a file, so cquery
@@ -142,7 +142,7 @@ Monitoring file changes does not work because there is no guarantee that you
 have access to every file change - a simple example is starting the indexer
 after syncing code.
 
-## Semantic Analysis
+### Semantic Analysis
 
 All semantic analysis operations are performed in either the indexing stage or
 on the querydb thread. All operations which require a deep level of code
@@ -154,7 +154,7 @@ they are stored. This includes things like references, calls, base methods, etc.
 cquery is fast enough to show references above all referenceable types in
 real-time, but this leads to an editor that is too visually-busy.
 
-## Performance
+### Performance
 
 The only way to achieve such fast semantic query performance is to reduce the
 amount of work to the absolute minimum. When looking up a simple semantic
