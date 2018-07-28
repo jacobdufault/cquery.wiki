@@ -10,6 +10,7 @@
 - [[Compilation database]]
 - [[Initialization options]]
 - [[FAQ]]
+- [[Cross compiling]]
 - [[Design]]
 - [[Debugging]]
 - [[Contributing]]

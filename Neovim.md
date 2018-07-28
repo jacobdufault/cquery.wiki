@@ -1,8 +1,7 @@
-# Neovim
+Install
+[LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim)
 
-## Install [LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim)
-
-Need [vim-plug](https://github.com/junegunn/vim-plug#unix-1)
+You also need [vim-plug](https://github.com/junegunn/vim-plug#unix-1)
 
 ### /home/YOUR_USERNAME/.config/nvim/init.vim
 
@@ -31,9 +30,9 @@ nvim +PlugInstall +UpdateRemotePlugins +qa
 
 ```json
 {
-        "initializationOptions": {
-                "cacheDirectory": "/tmp/cquery"
-        }
+  "initializationOptions": {
+    "cacheDirectory": "/tmp/cquery"
+  }
 }
 ```
 
@@ -59,7 +58,8 @@ nnoremap <silent> <F2> :call LanguageClient#textDocument_rename()<CR>
 
 ### In your Project Directory NEED compile_commands.json
 
-[Produce](https://github.com/jacobdufault/cquery/wiki/compile_commands.json) compile_commands.json
+[Produce](https://github.com/jacobdufault/cquery/wiki/compile_commands.json)
+compile_commands.json
 
 ```bash
 bear make #If you like Makefile
