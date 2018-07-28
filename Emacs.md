@@ -64,7 +64,8 @@ To turn on cquery for all C/C++ modes:
 
   (use-package cquery
     :commands lsp-cquery-enable
-    :init (add-hook 'c-mode-common-hook #'cquery//enable))
+    :init (add-hook 'c-mode-hook #'cquery//enable)
+          (add-hook 'c++-mode-hook #'cquery//enable))
 ;; Also see lsp-project-whitelist lsp-project-blacklist cquery-root-matchers
 ```
 
