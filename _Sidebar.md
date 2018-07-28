@@ -11,8 +11,6 @@
   - [[Nuclide]]
   - [[Visual Studio Code]]
   - [[Atom IDE (ide-cquery)]]
-* Clang C++ API
-  - [[Formatting]]
 * [[Design]]
 * [[Debugging]]
 * [[Style]]
