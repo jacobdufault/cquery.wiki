@@ -1,5 +1,3 @@
-# Compilation database
-
 [Guillaume Papin(@Scarcasm)](https://github.com/sarcasm) has [a thorough article about compilation databases](https://sarcasm.github.io/notes/dev/compilation-database.html).
 
 ## [CMake](https://cmake.org/)

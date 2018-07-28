@@ -1,15 +1,15 @@
-# Getting Started
+# Home
 
 - Build cquery
 
   cquery uses the CMake build system. For more information on building cquery,
   see [[Building cquery]].
 
-- Setup your editor [[Editor configuration]]
+- Setup your editor
 
   You need to set up a language client for your editor to use
   definition/reference/hover/... and for some advanced cquery features some
-  extension is needed.
+  extension is needed. See [[Editor configuration]] for more information.
 
 - Project setup: generate `compile_commands.json` or `.cquery`
 
