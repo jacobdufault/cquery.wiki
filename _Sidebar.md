@@ -8,6 +8,7 @@
   - [[Visual Studio Code]]
   - [[Atom IDE (ide-cquery)]]
 - [[Compilation database]]
+- [[.cquery]]
 - [[Initialization options]]
 - [[FAQ]]
 - [[Cross compiling]]
