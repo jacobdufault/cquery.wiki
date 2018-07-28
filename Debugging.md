@@ -1,4 +1,4 @@
-First of all, use a `--variant=debug` [[Build]]. It is compiled with `-O0 -g` while the default `--variant=release` is `-O3 -g`.
+Make sure to build in debug mode by using `-DCMAKE_BUILD_TYPE=Debug`
 
 ### Logs
 
