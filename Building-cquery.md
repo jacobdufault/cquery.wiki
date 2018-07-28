@@ -11,38 +11,25 @@ git submodules using:
 `git clone https://github.com/cquery-project/cquery.git --recursive`
 
 After cloning the repository, open a terminal and navigate to the cquery
-directory. Then, create a build directory which will contain all files related
-to the build. Enter the build directory.
+directory. Following that, create a build directory which will contain all files
+related to the build. Enter the build directory.
 
-From inside the build directory, we can then configure the project to install
-inside the release/ subdir with the following command.
+From inside the build directory, we can configure the project to install inside
+the release/ subdirectory with the following command:
 
-```bash
-cmake .. -DCMAKE_BUILD_TYPE=release -DCMAKE_INSTALL_PREFIX=release -DCMAKE_EXPORT_COMPILE_COMMANDS=YES
+```sh
+cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=release -DCMAKE_EXPORT_COMPILE_COMMANDS=YES
 ```
-
-When building, make sure to run the install target.
-
-```bash
-cmake --build . --target install
-```
-
-[**Why install**] Helper tools like `cquery-clang-format` are only processed in
-the `install` step.
-
-[**Windows**] On Windows you have to explicitly tell CMake to target 64-bit
-architecture by adding the `-DCMAKE_GENERATOR_PLATFORM=x64` option to the cmake
-invocation (`cmake -DCMAKE_GENERATOR_PLATFORM=x64 ..`). 32-bit builds are not
-supported at the moment.
-
-[**Windows**] MSBuild does not support `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`.
-Instead, Ninja should be used to generate compile_commands.json
-[#663](https://github.com/cquery-project/cquery/issues/663)
 
 This command generates project files for your system's default generator (Linux:
 make, Windows: MSBuild). CMake defaults to a Release build and links cquery
 against the libclang library which it downloads from
 [https://releases.llvm.org](https://releases.llvm.org).
+
+[**Windows**] On Windows you have to explicitly tell CMake to target 64-bit
+architecture by adding the `-DCMAKE_GENERATOR_PLATFORM=x64` option to the cmake
+invocation (`cmake -DCMAKE_GENERATOR_PLATFORM=x64 ..`). 32-bit builds are not
+supported.
 
 After CMake configuration cquery can be built from the root of the source tree
 by executing the corresponding generator command (Linux: `make`, Windows:
@@ -56,7 +43,7 @@ step). The command to build then becomes: `cmake --build . --config release`
 Finally, install cquery by executing the install target
 (`cmake --build . --target install`). This step is not optional and cquery might
 not work completely or at all if it is executed from the build directory. By
-default cmake installs to a directory that requires admin privileges to install
+default CMake installs to a directory that requires admin privileges to install
 to but this can be avoided by explicitly specifying the install directory with
 `CMAKE_INSTALL_PREFIX`.
 
@@ -101,9 +88,3 @@ If the 'include' and 'lib' directories reside in two different parent
 directories (possible when building LLVM from source) you will have to add both
 these directories to CMAKE_PREFIX_PATH separated by a ';'
 (`-DCMAKE\_PREFIX\_PATH="<include-parent-dir>;<lib-parent-dir>"`).
-
-# Windows
-
-If using Windows the automatically downloaded LLVM binaries are 64-bit; you
-should build cquery in 64-bit as well. You can tell cmake to build 64-bit using
-`-DCMAKE_GENERATOR_PLATFORM=x64`

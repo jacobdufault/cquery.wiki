@@ -8,6 +8,10 @@ mkdir build
 ln -s build/compile_commands.json
 ```
 
+[**Windows**] MSBuild does not support `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`.
+Instead, Ninja should be used to generate compile_commands.json
+[#663](https://github.com/cquery-project/cquery/issues/663)
+
 ## [Build EAR](https://github.com/rizsotto/Bear)
 
 Bear is a tool that generates a compilation database for clang tooling. It can be used for any project based on `Makefile`.
