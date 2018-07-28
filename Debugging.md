@@ -15,7 +15,8 @@ Alternatively, enable logs and pass the `--log-all-to-stderr` option to the cque
 * VSCode: TODO
 
 You can also use sysdig on Linux:
-```zsh
+
+```sh
 sudo sysdig -As999 --unbuffered -p '%evt.type %proc.name %evt.buffer' "proc.exe contains cquery and fd.type=pipe" | egrep -v '^Content|^$'
 ```
 
@@ -31,7 +32,7 @@ It is recommended to use [[LanguageClient-neovim|Neovim]] for debugging (even if
 nn ,al :LanguageClientStart<cr>
 ```
 
-```zsh
+```sh
 rm -r /tmp/cquery && CQUERY_TRACEME=1 nvim a.cc +'normal ,al'
 ```
 
@@ -39,7 +40,7 @@ The Neovim buffer will hang there because `CQUERY_TRACEME=1` causes the bin/cque
 
 ### Poor man's breakpoint
 
-Insert an infinite loop `volatile static int z=0;while(!z);` somewhere and cquery will stop there. Attach to the cquery process with `gdb -p $(pgrep -fn cquery)`. Set some breakpoints, use `print` commands, and execute `p z=1` for continuing. 
+Insert an infinite loop `volatile static int z=0;while(!z);` somewhere and cquery will stop there. Attach to the cquery process with `gdb -p $(pgrep -fn cquery)`. Set some breakpoints, use `print` commands, and execute `p z=1` for continuing.
 
 When setting breakpoints, if several threads may stop on the same breakpoint (e.g. concurrent indexer threads),
 execute `set scheduler-locking on`.
@@ -55,17 +56,16 @@ Cache files are deleted to avoid possible issues related to stale cache. `CQUERY
 
 `export LIBCLANG_DISABLE_CRASH_RECOVERY=1` disables libclang crash recovery. In case of libclang or indexer callback issues, you will not see `libclang: crash detected` in the log file but get a process crash. And if you attach a debugger before it crashes, you can get the stack trace.
 
-
 ## Developing
 
 ### Diagnose whether requests are handled correctly
 
 Set breakpoints in `src/messages/*` files. They are inbound message handlers.
 
-### Build/Test cycle
+### Run tests
 
-```
-$ ./waf --variant=debug; ./build/${variant}/bin/cquery --test-unit --test-index
+```sh
+./build/cquery --test-unit --test-index
 ```
 
 ### Extension Development / In-Editor Testing
