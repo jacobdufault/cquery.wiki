@@ -14,8 +14,5 @@
 - Setup your Project : generate `compile_commands.json` or `.cquery`
 
   cquery needs to know how your project is built so it can resolve includes and
-  provide correct diagnostics. cquery can get this information from multiple
-  sources:
-
-  - Clang compilation database
-  - .cquery file
+  provide correct diagnostics. cquery can get this information from either one of the 
+  sources. `compile_commands.json` for large build system or `.cquery` to quick testing.
