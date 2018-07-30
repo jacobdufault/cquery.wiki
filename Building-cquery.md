@@ -13,7 +13,8 @@ git clone https://github.com/cquery-project/cquery.git --recursive
 cd cquery
 mkdir build && cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=release -DCMAKE_EXPORT_COMPILE_COMMANDS=YES
-make && make install
+cmake --build .
+cmake --build . --target install
 ```
 
 Change the `-DCMAKE_INSTALL_PREFIX=<dir to your choice>` to install the binary to a place you want. 
