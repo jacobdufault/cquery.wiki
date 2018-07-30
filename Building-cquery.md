@@ -7,21 +7,17 @@ To get started building cquery, first install the required dependencies:
   - MSVC 2017 or higher (included with VS2017 Build Tools)
 
 After installing the required dependencies, clone the repository along with its
-git submodules using:
-`git clone https://github.com/cquery-project/cquery.git --recursive`
-
-After cloning the repository, open a terminal and navigate to the cquery
-directory. Following that, create a build directory which will contain all files
-related to the build. Enter the build directory.
-
-From inside the build directory, we can configure the project to install inside
-the release/ subdirectory with the following command:
+git submodules and run the following commands:
 
 ```sh
+git clone https://github.com/cquery-project/cquery.git --recursive
+cd cquery
+mkdir build && cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=release -DCMAKE_EXPORT_COMPILE_COMMANDS=YES
+make && make install
 ```
 
-`-DCMAKE_INSTALL_PREFIX=<dir to your choice>` change the directory here and run `make && make install` in the build directory to install the binary to a place you want. 
+Change the `-DCMAKE_INSTALL_PREFIX=<dir to your choice>` to install the binary to a place you want. 
 
 This command generates project files for your system's default generator (Linux:
 make, Windows: MSBuild). CMake defaults to a Release build and links cquery
