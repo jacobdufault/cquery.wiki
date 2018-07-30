@@ -11,7 +11,7 @@
   definition/reference/hover/... and for some advanced cquery features some
   extension is needed. See [[Editor configuration]] for more information.
 
-- Project setup: generate `compile_commands.json` or `.cquery`
+- Setup your Project : generate `compile_commands.json` or `.cquery`
 
   cquery needs to know how your project is built so it can resolve includes and
   provide correct diagnostics. cquery can get this information from multiple
