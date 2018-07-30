@@ -1,7 +1,9 @@
 Install
 [LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim) using [vim-plug](https://github.com/junegunn/vim-plug#unix-1)
 
-### For vim user, the config file is `~/.vimrc`, for neovim user, use `~/.config/nvim/init.vim`
+### Config file for neovim/vim 
+
+For vim user, the config file is `~/.vimrc` for neovim user, use `~/.config/nvim/init.vim`
 
 ```vim
 " LanguageClient-neovim
