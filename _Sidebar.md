@@ -1,8 +1,8 @@
 - [[Home]]
 - [[Building cquery]]
 - [[Editor configuration]]
-  - [Neovim/Vim](Neovim)
-  - [Neovim/Vim](Vim)
+  - [Neovim/Vim - LanguageClient](Neovim)
+  - [Neovim/Vim - vim-lsp](Vim)
   - [[Emacs]]
   - [[Nuclide]]
   - [[Visual Studio Code]]
