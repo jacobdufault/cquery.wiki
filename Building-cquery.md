@@ -6,8 +6,7 @@ To get started building cquery, first install the required dependencies:
   - GCC 5 or higher
   - MSVC 2017 or higher (included with VS2017 Build Tools)
 
-After installing the required dependencies, clone the repository along with its
-git submodules and run the following commands:
+After installing the required dependencies, open your terminal and run the following commands:
 
 ```sh
 git clone https://github.com/cquery-project/cquery.git --recursive
@@ -50,7 +49,7 @@ to but this can be avoided by explicitly specifying the install directory with
 When using MSBuild we have to add the release config when
 installing as well: `cmake --build . --target install --config release`
 
-## CMake Options
+## Cquery CMake Options
 
 CMake options can be specified when running CMake to change its behaviour.
 Options are passed to CMake via the command line by prepending them with -D. For
