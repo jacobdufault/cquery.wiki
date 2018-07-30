@@ -24,7 +24,9 @@ make, Windows: MSBuild). CMake defaults to a Release build and links cquery
 against the libclang library which it downloads from
 [https://releases.llvm.org](https://releases.llvm.org).
 
-[**Windows**] On Windows you have to explicitly tell CMake to target 64-bit
+[**Windows**] 
+
+On Windows you have to explicitly tell CMake to target 64-bit
 architecture by adding the `-DCMAKE_GENERATOR_PLATFORM=x64` option to the cmake
 invocation (`cmake -DCMAKE_GENERATOR_PLATFORM=x64 ..`). 32-bit builds are not
 supported.
@@ -33,7 +35,7 @@ After CMake configuration cquery can be built from the root of the source tree
 by executing the corresponding generator command (Linux: `make`, Windows:
 `MSBuild.exe`) or the generic CMake build command (`cmake --build .`).
 
-[**Windows**] Due to how MSBuild works you it is impossible to default to a
+Due to how MSBuild works you it is impossible to default to a
 release build when MSBuild is used as the CMake generator. Instead the config
 has to be specified to MSBuild when building the project (after the configure
 step). The command to build then becomes: `cmake --build . --config release`
@@ -43,9 +45,9 @@ Finally, install cquery by executing the install target
 not work completely or at all if it is executed from the build directory. By
 default CMake installs to a directory that requires admin privileges to install
 to but this can be avoided by explicitly specifying the install directory with
-`CMAKE_INSTALL_PREFIX`.
+`CMAKE_INSTALL_PREFIX`
 
-[**Windows**] When using MSBuild we have to add the release config when
+When using MSBuild we have to add the release config when
 installing as well: `cmake --build . --target install --config release`
 
 ## CMake Options
