@@ -21,6 +21,8 @@ the release/ subdirectory with the following command:
 cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=release -DCMAKE_EXPORT_COMPILE_COMMANDS=YES
 ```
 
+`-DCMAKE_INSTALL_PREFIX=<dir to your choice>` change the directory here and run `make && make install` in the build directory to install the binary to a place you want. 
+
 This command generates project files for your system's default generator (Linux:
 make, Windows: MSBuild). CMake defaults to a Release build and links cquery
 against the libclang library which it downloads from
