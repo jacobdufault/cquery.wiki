@@ -1,7 +1,7 @@
 - [[Home]]
 - [[Building cquery]]
 - [[Editor configuration]]
-  - [Neovim](Neovim)
+  - [Neovim/Vim](Neovim)
   - [Neovim/Vim](Vim)
   - [[Emacs]]
   - [[Nuclide]]
