@@ -1,5 +1,23 @@
 [Guillaume Papin(@Scarcasm)](https://github.com/sarcasm) has [a thorough article about compilation databases](https://sarcasm.github.io/notes/dev/compilation-database.html).
 
+## Clang
+Clang’s `-MJ` option generates a compilation database entry per input (requires Clang >= 5.0).
+
+Usage:
+```sh
+clang++ -MJ a.o.json -Wall -std=c++11 -o a.o -c a.cpp
+clang++ -MJ b.o.json -Wall -std=c++11 -o b.o -c b.cpp
+```
+To merge the compilation database entries into a valid compilation database, it is possible to use sed:
+```
+sed -e '1s/^/[\n/' -e '$s/,$/\n]/' *.o.json > compile_commands.json
+```
+This sed invocation does the following:
+ - insert the opening bracket: [
+ - concatenate the entries
+ - remove the trailing comma of the last entry (to be JSON compliant)
+ - insert the closing bracket: ]
+
 ## [CMake](https://cmake.org/)
 
 ```sh
