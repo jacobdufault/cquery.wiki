@@ -1,18 +1,41 @@
-cquery can be customized. For a list and description of all options, see [src/config.h](https://github.com/cquery-project/cquery/blob/master/src/config.h).
+## Overview
 
-You can also pass options through the cquery command line option `--init`:
+cquery can be customized. Typically these options go through the [initialize](https://microsoft.github.io/language-server-protocol/specification#initialize) request, but clients frequently do not expose this customization knob. As a result, cquery provides `cquery --init ...`.
 
-* cquery command line: `--init='{"index": {"comments": 2}}'` . Single quotes are used to escape words in bash/zsh.
-* VSCode: `"cquery.launch.args": ["--init={\"index\": {\"comments\": 2}}"],`
-* Emacs: `(setq cquery-extra-init-params '(:index (:comments 2) :cacheFormat "msgpack"))` `(setq cquery-extra-init-params '(:extraClangArguments ("--driver-mode=cl"))`
+For a list and description of all options, see [src/config.h](https://github.com/cquery-project/cquery/blob/master/src/config.h).
 
-You can also use a script
+## Usage Examples
 
+Here are some examples for how to use the `--init` command line parameter:
+
+**Command line**
 ```sh
-#!/bin/sh
-# Example 0
-exec ~/Dev/Util/cquery/build/release/bin/cquery --init='{"index": {"comments": 1}}' "$@"
+cquery --init='{"index": {"comments": 2}}'
+```
+Single quotes are used to escape words in bash/zsh.
 
-# Example 1
-exec ~/Dev/Util/cquery/build/release/bin/cquery --log-file=/tmp/cquery_log.txt '--init={"extraClangArguments":["-fno-ms-compatibility", "-fno-delayed-template-parsing"]}' "$@"
+**Visual Studio Code**
+```json
+"cquery.launch.args": ["--init={\"index\": {\"comments\": 2}}"]
+```
+
+**Emacs**
+
+```elisp
+(setq cquery-extra-init-params
+    '(:index (:comments 2) :cacheFormat "msgpack"))
+
+(setq cquery-extra-init-params
+    '(:extraClangArguments ("--driver-mode=cl"))
+```
+
+**Shell Script**
+
+`$ cat ~/path/start_cquery.sh`
+```sh
+#!/usr/bin/env sh
+cquery --log-file /tmp/cquery_log.txt --init='{
+  "cacheDirectory": "/work/cquery-cache/chrome/",
+  "progressReportFrequencyMs": -1
+}'
 ```
