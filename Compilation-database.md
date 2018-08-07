@@ -1,5 +1,8 @@
 [Guillaume Papin(@Scarcasm)](https://github.com/sarcasm) has [a thorough article about compilation databases](https://sarcasm.github.io/notes/dev/compilation-database.html).
 
+## `compile_commands.json`
+`compile_commands.json` should reside in the project root because Emacs/VSCode plugins use it to indicate the project root, which will be used to initialize `InitializeParams.rootUri`.
+
 ## Clang
 Clang’s `-MJ` option generates a compilation database entry per input (requires Clang >= 5.0).
 
@@ -126,4 +129,3 @@ bear make -j bzImage modules
 
 ## Misc
 
-`compile_commands.json` should reside in the project root because Emacs/VSCode plugins use it to indicate the project root, which will be used to initialize `InitializeParams.rootUri`.
