@@ -155,13 +155,12 @@ them, but with different priorities.
 ### cquery cross-reference extension
 
 Aside from definitions/references/workspace symbol, cquery provides some LSP
-extensions that find base/derived classes/methods, vars of a type, callers of a
+extensions that find base classes/methods, vars of a type, callers of a
 function. You may call:
 
 ```elisp
 (cquery-xref-find-custom "$cquery/base")
 (cquery-xref-find-custom "$cquery/callers")
-(cquery-xref-find-custom "$cquery/derived")
 (cquery-xref-find-custom "$cquery/vars")
 
 ;; Alternatively, use lsp-ui-peek interface
@@ -169,6 +168,8 @@ function. You may call:
 (lsp-ui-peek-find-custom 'callers "$cquery/callers")
 (lsp-ui-peek-find-custom 'random "$cquery/random") ;; jump to a random declaration
 ```
+
+`"$cquery/derived"` has been [removed](https://github.com/cquery-project/cquery/commit/7d4b7e2e5280bffb3c9683d83283b2c3785341fc). To find derived classes/methods, use `lsp-goto-implementation` or `lsp-ui-peek-find-implementation`.
 
 ### Documentation (comments)
 
