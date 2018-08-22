@@ -181,12 +181,6 @@ lsp-ui-doc.el renders comments in a child frame (Emacs >= 26) or inline (< 26).
     (setq lsp-ui-sideline-show-symbol nil)  ; don't show symbol on the right of info
 ```
 
-Check out
-[MaskRay's config](https://github.com/MaskRay/Config/blob/master/home/.emacs.d/private/%2Bmy/my-code/packages.el)
-for some (ab)use, e.g. a hydra for next/prev arbitrary/read/write reference. The
-`"role"` is highly experimental, and you need a trunk libclang (>= 7.0.0) for
-the role feature.
-
 ### Completion
 
 Install [company-lsp](https://github.com/tigersoldier/company-lsp) and add
