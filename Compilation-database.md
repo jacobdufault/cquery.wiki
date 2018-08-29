@@ -21,6 +21,10 @@ This sed invocation does the following:
  - remove the trailing comma of the last entry (to be JSON compliant)
  - insert the closing bracket: ]
 
+Note: This will not work when merging multiple compile_commands.json together (which already contain a []).
+In such case, a possible workaround is:
+$ cat ./**/compile_commands.json > compile_commands.json && sed -i -e 's/\]\n\n\[/,/' compile_commands.json
+
 ## [CMake](https://cmake.org/)
 
 ```sh
