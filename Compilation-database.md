@@ -23,8 +23,9 @@ This sed invocation does the following:
 
 Note: This will not work when merging multiple compile_commands.json together (which already contain a []).
 In such case, a possible workaround is:
+```sh
 $ cat ./**/compile_commands.json > compile_commands.json && sed -i -e 's/\]\n\n\[/,/' compile_commands.json
-
+```
 ## [CMake](https://cmake.org/)
 
 ```sh
