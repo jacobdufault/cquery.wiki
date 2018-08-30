@@ -24,7 +24,7 @@ This sed invocation does the following:
 Note: This will not work when merging multiple `compile_commands.json` together (which already start and end with `[]`).
 For such case, a possible workaround is:
 ```sh
-cat ./**/compile_commands.json > compile_commands.json && sed -i -e ':a;N;$!ba;s/\]\n\n\[/,/' compile_commands.json
+cat ./**/compile_commands.json > compile_commands.json && sed -i -e ':a;N;$!ba;s/\]\n\n\[/,/g' compile_commands.json
 ```
 ## [CMake](https://cmake.org/)
 
