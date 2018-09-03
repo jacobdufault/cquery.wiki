@@ -55,6 +55,17 @@ scan-build is a python package that can generate a compilation database for clan
 intercept-build make all # generates compile_commands.json from the `make all` ruleset
 ```
 
+## [compiledb-generator](https://github.com/nickdiego/compiledb-generator)
+
+Tool for generating Clang's JSON Compilation Database files for make-based build systems. Implemented as a Python package + CLI Tool, focused on make-based build systems and designed to be fast (doesn't need clean builds) and cross-compiling friendly, also supporting incremental update of the `compile_commands.json` file.
+
+```sh
+compiledb -n make # extract compile commands without executing the actual build
+
+make -w | tee build_log.txt 
+compiledb < build_log.txt # extract compile commands from the build log previously generated
+```
+
 ## [Ninja](https://ninja-build.org/)
 
 ```sh
