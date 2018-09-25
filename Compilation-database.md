@@ -91,7 +91,7 @@ ln -s build/compile_commands.json
 
 ```sh
 buck build :helloworld#compilation-database
-ln -s ( buck targets --show-output :helloworld#compilation-database | cut -d ' ' -f 2 )
+ln -s $(buck targets --show-output :helloworld#compilation-database | cut -d ' ' -f 2)
 ```
 
 ## stdout of an external command
