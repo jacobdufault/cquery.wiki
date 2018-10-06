@@ -58,8 +58,7 @@ nnoremap <silent> <F2> :call LanguageClient#textDocument_rename()<CR>
 
 ### In your Project Directory NEED compile_commands.json
 
-[Produce](https://github.com/jacobdufault/cquery/wiki/compile_commands.json)
-compile_commands.json
+Produce compile_commands.json
 
 ```bash
 bear make #If you like Makefile
