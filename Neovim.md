@@ -56,18 +56,5 @@ nnoremap <silent> gs :call LanguageClient#textDocument_documentSymbol()<CR>
 nnoremap <silent> <F2> :call LanguageClient#textDocument_rename()<CR>
 ```
 
-### In your Project Directory NEED compile_commands.json
-
-Produce compile_commands.json
-
-```bash
-bear make #If you like Makefile
-```
-
-or
-
-```bash
-bear gcc x.c -o x
-```
-
-or any other
+### Your project directory need to contain compile_commands.json
+Produce [compile_commands.json](https://github.com/cquery-project/cquery/wiki/Compilation-database)
