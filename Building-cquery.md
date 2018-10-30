@@ -9,9 +9,8 @@ To get started building cquery, first install the required dependencies:
 After installing the required dependencies, open your terminal and run the following commands:
 
 ```sh
-git clone https://github.com/cquery-project/cquery.git --recursive
+git clone --recursive https://github.com/cquery-project/cquery.git
 cd cquery
-git submodule update --init
 mkdir build && cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=release -DCMAKE_EXPORT_COMPILE_COMMANDS=YES
 cmake --build .
