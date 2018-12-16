@@ -4,8 +4,7 @@
 3.  Open a source file where either [[.cquery]] or
     [[compile_commands.json|Compilation database]] is in the project root (it
     may work without them, though not recommended)
-4.  `M-x lsp-cquery-enable`. Don't invoke `M-x lsp-mode`. `lsp-cquery-enable`
-    will turn on `lsp-mode` for you
+4.  `M-x lsp`.
 
 ### Install [emacs-cquery](https://github.com/cquery-project/emacs-cquery)
 
