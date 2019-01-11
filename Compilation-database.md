@@ -134,7 +134,7 @@ with open(os.path.join(sys.argv[1], 'compile_commands.json')) as f:
         args = entry['arguments']
         try:
             # Intel C++ Compiler option that is unknown to clang
-            args.remove('-xHost')
+            args.remove('-xHOST')
         except ValueError:
             pass
     json.dump(db, sys.stdout)
