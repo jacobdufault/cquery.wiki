@@ -4,6 +4,7 @@ with one of them:
 
 - [LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim/wiki/cquery)
 - [vim-lsp](https://github.com/prabirshrestha/vim-lsp/wiki/Servers-cquery)
+- [vim-lsc](https://github.com/natebosch/vim-lsc/wiki/Language-Servers)
 
 Below are further customization examples for each of them.
 
