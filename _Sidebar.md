@@ -1,8 +1,8 @@
 - [[Home]]
 - [[Building cquery]]
 - [[Editor configuration]]
-  - [Neovim/Vim](Neovim)
-  - [Neovim/Vim alt](Vim)
+  - [Neovim](Neovim)
+  - [Neovim/Vim](Vim)
   - [[Emacs]]
   - [[Nuclide]]
   - [[Visual Studio Code]]
