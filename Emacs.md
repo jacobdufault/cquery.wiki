@@ -34,7 +34,7 @@ and more features.
 
 #### Projects with subprojects
 
-For each source file that has turned on `lsp-cquery-enable`, variable
+For each source file that has turned on `lsp`, variable
 `cquery-project-roots`, projectile, `compile_commands.json` are consulted to
 locate the project root and the associated lsp-mode workspace. If your project
 has subprojects, `(projectile-project-root)` may think files in the subproject
@@ -58,11 +58,11 @@ To turn on cquery for all C/C++ modes:
 ```elisp
 (defun cquery//enable ()
   (condition-case nil
-      (lsp-cquery-enable)
+      (lsp)
     (user-error nil)))
 
   (use-package cquery
-    :commands lsp-cquery-enable
+    :commands lsp
     :init (add-hook 'c-mode-hook #'cquery//enable)
           (add-hook 'c++-mode-hook #'cquery//enable))
 ;; Also see lsp-project-whitelist lsp-project-blacklist cquery-root-matchers
@@ -92,7 +92,7 @@ false, `:json-null` for null.
 
 `xref-find-definitions` (default: `M-.`) should work out-of-box. If not, check
 if `M-: xref-backend-functions` is `(lsp--xref-backend)`, which should be set by
-lsp-mode when you execute `(lsp-cquery-enable)`.
+lsp-mode when you execute `(lsp)`.
 
 There is heuristic to make `textDocument/definition` work in comments and macro
 replacement-list, which does something similar to `rtags-find-symbol-at-point`
